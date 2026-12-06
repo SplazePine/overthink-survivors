@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autistic Survivors</title>
+<meta name="description" content="A 17+ parody survivors game. Every press is a decision, and the decisions tangle. Play the Milestone 1 slices in the browser.">
+<meta property="og:title" content="Autistic Survivors">
+<meta property="og:description" content="A 17+ parody survivors game from Splazetown. Walk free, freeze into turns, and pick cards that leave threads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://splazepine.github.io/autistic-survivors/">
+<meta property="og:image" content="https://splazepine.github.io/autistic-survivors/slices/m1-slice-3/shots/turn-1280x720.png">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #07090d;
+    --bg-2: #0b0f16;
+    --panel: rgba(16, 14, 18, 0.92);
+    --line: rgba(194, 178, 164, 0.14);
+    --text: #f3ece4;
+    --muted: #c2b2a4;
+    --dim: rgba(194, 178, 164, 0.62);
+    --accent: #f4a15a;
+    --accent-soft: rgba(244, 161, 90, 0.16);
+    --rose: #ff9b8b;
+    --green: #7ed9a8;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  body {
+    min-height: 100%;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(244, 161, 90, 0.10), transparent 55%),
+      radial-gradient(700px 420px at 80% 20%, rgba(26, 35, 48, 0.8), transparent 60%),
+      linear-gradient(180deg, #0a0d13 0%, #07090d 40%, #05070a 100%);
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0 8px; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  .brand-name {
+    font-size: 12px; letter-spacing: 0.2em; font-weight: 650; text-transform: uppercase;
+    color: var(--text);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+    color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px; font-weight: 650;
+  }
+  .badge b { color: var(--accent); font-weight: 750; }
+  hero, .hero { padding: 54px 0 28px; }
+  .kicker {
+    color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase;
+    font-size: 11px; font-weight: 700; margin: 0 0 16px;
+  }
+  h1 {
+    margin: 0 0 16px; font-size: clamp(40px, 7vw, 80px); line-height: 0.95;
+    letter-spacing: -0.03em; font-weight: 700;
+  }
+  .lede {
+    max-width: 38rem; color: var(--muted); font-size: 18px; line-height: 1.55; margin: 0 0 28px;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    text-decoration: none; border-radius: 999px; padding: 12px 18px; font-weight: 700;
+    letter-spacing: 0.02em; border: 1px solid transparent; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #1a1108; }
+  .btn-primary:hover { background: #ffb56f; }
+  .btn-ghost { background: transparent; border-color: var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: rgba(244,161,90,0.45); background: var(--accent-soft); }
+  .note { color: var(--dim); font-size: 13px; margin: 16px 0 0; }
+  .slices { padding: 12px 0 80px; }
+  .section-title {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin: 0 0 18px;
+  }
+  .section-title h2 { margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); font-weight: 700; }
+  .card {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
+    gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+    overflow: hidden; box-shadow: var(--shadow); margin: 0 0 22px;
+  }
+  .card:first-of-type { border-color: rgba(244, 161, 90, 0.28); }
+  .shot { position: relative; background: #05070a; min-height: 240px; }
+  .shot img {
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%;
+  }
+  .body { padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 12px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 750;
+    padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim);
+  }
+  .pill.now { color: #1a1108; background: var(--accent); border-color: transparent; }
+  h3 { margin: 0; font-size: 26px; letter-spacing: -0.03em; line-height: 1.15; }
+  .add { margin: 0; color: var(--muted); line-height: 1.55; font-size: 15.5px; }
+  .body .cta-row { margin-top: auto; padding-top: 8px; }
+  footer {
+    border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--dim); font-size: 13px;
+  }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+  footer a { color: var(--muted); text-underline-offset: 3px; }
+  @media (max-width: 820px) {
+    .card { grid-template-columns: 1fr; }
+    .shot { min-height: 200px; }
+    header { padding-top: 16px; }
+    .hero { padding-top: 36px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="">
+        <span class="brand-name">Autistic Survivors</span>
+      </a>
+      <span class="badge"><b>17+</b> Rated · darkness creeps in</span>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">A Splazetown game · Milestone 1</p>
+      <h1>Autistic Survivors</h1>
+      <p class="lede">A 17+ parody of survivors games, where every press is a decision and those decisions spiderweb into later ones. Walk the meat locker free, freeze into turns when a creature enters your range, and pick cards that leave threads.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="slices/m1-slice-3/">Play the latest slice</a>
+        <a class="btn btn-ghost" href="https://github.com/SplazePine/autistic-survivors">View the repo</a>
+      </div>
+      <p class="note">PROPOSED, not DONE. No sound yet. Chrome or Edge. WASD or arrows to move, Space to wait, Q to target, 1–6 to pick a card, M for the web, Esc to back out.</p>
+    </section>
+
+    <section class="slices">
+      <div class="section-title"><h2>Playable slices</h2><span class="note" style="margin:0">Newest first</span></div>
+
+      <article class="card">
+        <a class="shot" href="slices/m1-slice-3/" aria-label="Play slice 3: Choices">
+          <img src="slices/m1-slice-3/shots/turn-1280x720.png" alt="Slice 3: a held three-card pick in the meat locker, with the shadow and Hold the knife in the web." width="1280" height="720">
+        </a>
+        <div class="body">
+          <div class="meta"><span class="pill now">Latest</span><span class="pill">Milestone 1 · Slice 3</span></div>
+          <h3>Choices</h3>
+          <p class="add">Three-card picks now arrive at six moments in a fight, and some leave threads — the hooded shadow, on credit, and Hold the knife — that tangle later. Press M to see the web.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="slices/m1-slice-3/">Play slice 3</a>
+            <a class="btn btn-ghost" href="https://github.com/SplazePine/autistic-survivors/blob/main/slices/m1-slice-3/README.md">Notes</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="slices/m1-slice-2/" aria-label="Play slice 2: the Blind Mice">
+          <img src="slices/m1-slice-2/shots/turn-1280x720.png" alt="Slice 2: frozen turns on a 9 by 6 board, with the Three Blind Mice trailing the Butcher." width="1280" height="720">
+        </a>
+        <div class="body">
+          <div class="meta"><span class="pill">Milestone 1 · Slice 2</span></div>
+          <h3>The Blind Mice</h3>
+          <p class="add">Fewer, bigger tiles (a 9×6 locker), melee-only strikes, and the Three Blind Mice, who step onto the tile you just left while the Sausage Link keeps slithering in.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="slices/m1-slice-2/">Play slice 2</a>
+            <a class="btn btn-ghost" href="https://github.com/SplazePine/autistic-survivors/blob/main/slices/m1-slice-2/README.md">Notes</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="slices/m1-slice-1/" aria-label="Play slice 1: one creature">
+          <img src="slices/m1-slice-1/shots/turn-1280x720.png" alt="Slice 1: the Butcher frozen against one Sausage Link, choosing Cleave or Skewer." width="1280" height="720">
+        </a>
+        <div class="body">
+          <div class="meta"><span class="pill">Milestone 1 · Slice 1</span></div>
+          <h3>One creature</h3>
+          <p class="add">The Butcher walks the meat locker until one Sausage Link enters his range. The board freezes into turns, the sausage shows its plan, and you pick how to hit it.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="slices/m1-slice-1/">Play slice 1</a>
+            <a class="btn btn-ghost" href="https://github.com/SplazePine/autistic-survivors/blob/main/slices/m1-slice-1/README.md">Notes</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div class="wrap" style="width:100%;margin:0;padding:0">
+        <div>
+          Autistic Survivors is 17+. Slices are playable and <em>PROPOSED</em>, not DONE.<br>
+          Starting heroes: the Butcher, the Baker and the Candlestick Maker. These slices are the Butcher’s first fights.
+        </div>
+        <div>
+          <a href="https://github.com/SplazePine/autistic-survivors">github.com/SplazePine/autistic-survivors</a><br>
+          How to add a slice: <a href="https://github.com/SplazePine/autistic-survivors/blob/main/PUBLISHING.md">PUBLISHING.md</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

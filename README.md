@@ -1,0 +1,23 @@
+# Autistic Survivors
+
+A 17+ parody survivors game from Splazetown (alt name floated: OCD Survivors). Starting heroes: the Butcher, the Baker and the Candlestick Maker. Mission: build it, then make it even deeper and more complex. Every press is a decision, and those decisions spiderweb into later ones.
+
+**Play in the browser:** [splazepine.github.io/autistic-survivors](https://splazepine.github.io/autistic-survivors/)
+
+This public repo is the playable GitHub Pages site. Slices are *PROPOSED*, not DONE. There is no sound yet (audio is on hold). Chrome or Edge work best.
+
+## Playable slices (newest first)
+
+- **[Slice 3 — Choices](https://splazepine.github.io/autistic-survivors/slices/m1-slice-3/)** — three-card picks at six moments in a fight, plus threads (the hooded shadow, on credit, Hold the knife) and the web (M).
+- **[Slice 2 — The Blind Mice](https://splazepine.github.io/autistic-survivors/slices/m1-slice-2/)** — a 9×6 locker with bigger tiles, melee-only strikes, and the Three Blind Mice, who follow the tile you just left.
+- **[Slice 1 — One creature](https://splazepine.github.io/autistic-survivors/slices/m1-slice-1/)** — the Butcher vs one Sausage Link: walk free, freeze into turns, pick how to hit it.
+
+Each slice folder has the one-file game (`index.html`), screenshots (`shots/`), `README.md`, `NUMBERS.md`, `GAPS.md`, and the game source under `src/`.
+
+## Controls
+
+WASD or arrows to move, Space to wait, Q to target, 1–6 to pick a card, M for the web (slice 3), Esc or right-click to back out, R to replay a finished fight.
+
+## Publishing
+
+See [PUBLISHING.md](PUBLISHING.md) for how to add a new slice and push. This site is served from the `main` branch, root folder, by GitHub Pages.
