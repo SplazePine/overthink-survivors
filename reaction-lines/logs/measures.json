@@ -1,0 +1,1921 @@
+{
+  "takes": [
+    {
+      "id": "good-good-job-eve",
+      "group": "good",
+      "slug": "good-job",
+      "voice": "eve",
+      "text": "Good job!",
+      "sent": "<loud>Good job!</loud>",
+      "speed": 1.15,
+      "raw": {
+        "peak": 0.4431,
+        "rms": 0.09751,
+        "crest": 4.54,
+        "active_s": 0.882,
+        "len_s": 1.488,
+        "centroid_hz": 1773,
+        "zcr": 0.0682
+      },
+      "trim": {
+        "onset_s": 0.16,
+        "tail_s": 0.446,
+        "active_s": 0.882,
+        "threshold": 0.0137,
+        "raw_s": 1.488,
+        "empty": false
+      },
+      "before_norm_peak": 0.4431,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.24725,
+        "crest": 3.6,
+        "active_s": 0.882,
+        "len_s": 0.934,
+        "centroid_hz": 1773,
+        "zcr": 0.0682
+      },
+      "flags": [],
+      "file": "lines/good-good-job-eve.mp3"
+    },
+    {
+      "id": "good-nice-pick-mate-eve",
+      "group": "good",
+      "slug": "nice-pick-mate",
+      "voice": "eve",
+      "text": "Nice pick, mate!",
+      "sent": "<loud>Nice pick, mate!</loud>",
+      "speed": 1.12,
+      "raw": {
+        "peak": 0.4276,
+        "rms": 0.10628,
+        "crest": 4.02,
+        "active_s": 1.016,
+        "len_s": 1.536,
+        "centroid_hz": 2122,
+        "zcr": 0.097
+      },
+      "trim": {
+        "onset_s": 0.133,
+        "tail_s": 0.387,
+        "active_s": 1.016,
+        "threshold": 0.01293,
+        "raw_s": 1.536,
+        "empty": false
+      },
+      "before_norm_peak": 0.4276,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.2653,
+        "crest": 3.35,
+        "active_s": 1.016,
+        "len_s": 1.068,
+        "centroid_hz": 2122,
+        "zcr": 0.097
+      },
+      "flags": [],
+      "file": "lines/good-nice-pick-mate-eve.mp3"
+    },
+    {
+      "id": "good-ooh-clever-eve",
+      "group": "good",
+      "slug": "ooh-clever",
+      "voice": "eve",
+      "text": "Ooh, clever.",
+      "sent": "<higher-pitch>Ooh, clever.</higher-pitch>",
+      "speed": 1.1,
+      "raw": {
+        "peak": 0.4488,
+        "rms": 0.11751,
+        "crest": 3.82,
+        "active_s": 0.949,
+        "len_s": 1.56,
+        "centroid_hz": 927,
+        "zcr": 0.0436
+      },
+      "trim": {
+        "onset_s": 0.185,
+        "tail_s": 0.425,
+        "active_s": 0.95,
+        "threshold": 0.01578,
+        "raw_s": 1.56,
+        "empty": false
+      },
+      "before_norm_peak": 0.4488,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.29082,
+        "crest": 3.06,
+        "active_s": 0.949,
+        "len_s": 1.002,
+        "centroid_hz": 927,
+        "zcr": 0.0436
+      },
+      "flags": [],
+      "file": "lines/good-ooh-clever-eve.mp3"
+    },
+    {
+      "id": "good-now-thats-a-choice-eve",
+      "group": "good",
+      "slug": "now-thats-a-choice",
+      "voice": "eve",
+      "text": "Now that's a choice.",
+      "sent": "<emphasis>Now that's a choice.</emphasis>",
+      "speed": 1.08,
+      "raw": {
+        "peak": 0.4403,
+        "rms": 0.07087,
+        "crest": 6.21,
+        "active_s": 1.143,
+        "len_s": 1.584,
+        "centroid_hz": 2967,
+        "zcr": 0.1627
+      },
+      "trim": {
+        "onset_s": 0.136,
+        "tail_s": 0.305,
+        "active_s": 1.143,
+        "threshold": 0.012,
+        "raw_s": 1.584,
+        "empty": false
+      },
+      "before_norm_peak": 0.4403,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.16491,
+        "crest": 5.4,
+        "active_s": 1.157,
+        "len_s": 1.195,
+        "centroid_hz": 2975,
+        "zcr": 0.1684
+      },
+      "flags": [],
+      "file": "lines/good-now-thats-a-choice-eve.mp3"
+    },
+    {
+      "id": "good-look-at-you-go-eve",
+      "group": "good",
+      "slug": "look-at-you-go",
+      "voice": "eve",
+      "text": "Look at you go!",
+      "sent": "<loud>Look at you go!</loud>",
+      "speed": 1.15,
+      "raw": {
+        "peak": 0.4473,
+        "rms": 0.10307,
+        "crest": 4.34,
+        "active_s": 1.244,
+        "len_s": 1.776,
+        "centroid_hz": 1203,
+        "zcr": 0.0451
+      },
+      "trim": {
+        "onset_s": 0.127,
+        "tail_s": 0.404,
+        "active_s": 1.244,
+        "threshold": 0.01373,
+        "raw_s": 1.776,
+        "empty": false
+      },
+      "before_norm_peak": 0.4473,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.24005,
+        "crest": 3.71,
+        "active_s": 1.244,
+        "len_s": 1.296,
+        "centroid_hz": 1203,
+        "zcr": 0.0451
+      },
+      "flags": [],
+      "file": "lines/good-look-at-you-go-eve.mp3"
+    },
+    {
+      "id": "good-smart-very-smart-eve",
+      "group": "good",
+      "slug": "smart-very-smart",
+      "voice": "eve",
+      "text": "Smart. Very smart.",
+      "sent": "<emphasis>Smart. Very smart.</emphasis>",
+      "speed": 1.05,
+      "raw": {
+        "peak": 0.4382,
+        "rms": 0.07478,
+        "crest": 5.86,
+        "active_s": 1.482,
+        "len_s": 2.232,
+        "centroid_hz": 2056,
+        "zcr": 0.1325
+      },
+      "trim": {
+        "onset_s": 0.179,
+        "tail_s": 0.571,
+        "active_s": 1.482,
+        "threshold": 0.01388,
+        "raw_s": 2.232,
+        "empty": false
+      },
+      "before_norm_peak": 0.4382,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.18318,
+        "crest": 4.86,
+        "active_s": 1.482,
+        "len_s": 1.534,
+        "centroid_hz": 2056,
+        "zcr": 0.1325
+      },
+      "flags": [],
+      "file": "lines/good-smart-very-smart-eve.mp3"
+    },
+    {
+      "id": "bad-oh-no-eve",
+      "group": "bad",
+      "slug": "oh-no",
+      "voice": "eve",
+      "text": "Oh no.",
+      "sent": "[chuckle] Oh no.",
+      "speed": 0.98,
+      "raw": {
+        "peak": 0.4595,
+        "rms": 0.10722,
+        "crest": 4.29,
+        "active_s": 1.428,
+        "len_s": 2.064,
+        "centroid_hz": 949,
+        "zcr": 0.0729
+      },
+      "trim": {
+        "onset_s": 0.157,
+        "tail_s": 0.48,
+        "active_s": 1.428,
+        "threshold": 0.01609,
+        "raw_s": 2.064,
+        "empty": false
+      },
+      "before_norm_peak": 0.4595,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.24524,
+        "crest": 3.63,
+        "active_s": 1.428,
+        "len_s": 1.48,
+        "centroid_hz": 949,
+        "zcr": 0.0729
+      },
+      "flags": [],
+      "file": "lines/bad-oh-no-eve.mp3"
+    },
+    {
+      "id": "bad-why-would-you-pick-that-eve",
+      "group": "bad",
+      "slug": "why-would-you-pick-that",
+      "voice": "eve",
+      "text": "Why would you pick that?",
+      "sent": "<emphasis>Why would you pick that?</emphasis>",
+      "speed": 1.0,
+      "raw": {
+        "peak": 0.4658,
+        "rms": 0.09606,
+        "crest": 4.85,
+        "active_s": 1.131,
+        "len_s": 1.656,
+        "centroid_hz": 1628,
+        "zcr": 0.0569
+      },
+      "trim": {
+        "onset_s": 0.075,
+        "tail_s": 0.449,
+        "active_s": 1.131,
+        "threshold": 0.01541,
+        "raw_s": 1.656,
+        "empty": false
+      },
+      "before_norm_peak": 0.4658,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.21712,
+        "crest": 4.1,
+        "active_s": 1.131,
+        "len_s": 1.183,
+        "centroid_hz": 1628,
+        "zcr": 0.0569
+      },
+      "flags": [],
+      "file": "lines/bad-why-would-you-pick-that-eve.mp3"
+    },
+    {
+      "id": "bad-youre-gonna-regret-that-eve",
+      "group": "bad",
+      "slug": "youre-gonna-regret-that",
+      "voice": "eve",
+      "text": "You're gonna regret that...",
+      "sent": "<slow>You're gonna regret that...</slow>",
+      "speed": 0.92,
+      "raw": {
+        "peak": 0.424,
+        "rms": 0.0979,
+        "crest": 4.33,
+        "active_s": 1.816,
+        "len_s": 2.544,
+        "centroid_hz": 840,
+        "zcr": 0.028
+      },
+      "trim": {
+        "onset_s": 0.151,
+        "tail_s": 0.577,
+        "active_s": 1.816,
+        "threshold": 0.012,
+        "raw_s": 2.544,
+        "empty": false
+      },
+      "before_norm_peak": 0.424,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.23983,
+        "crest": 3.71,
+        "active_s": 1.816,
+        "len_s": 1.868,
+        "centroid_hz": 840,
+        "zcr": 0.028
+      },
+      "flags": [],
+      "file": "lines/bad-youre-gonna-regret-that-eve.mp3"
+    },
+    {
+      "id": "bad-bold-stupid-but-bold-eve",
+      "group": "bad",
+      "slug": "bold-stupid-but-bold",
+      "voice": "eve",
+      "text": "Bold. Stupid, but bold.",
+      "sent": "<emphasis>Bold. Stupid, but bold.</emphasis>",
+      "speed": 1.0,
+      "raw": {
+        "peak": 0.45,
+        "rms": 0.068,
+        "crest": 6.62,
+        "active_s": 2.509,
+        "len_s": 2.928,
+        "centroid_hz": 4320,
+        "zcr": 0.0991
+      },
+      "trim": {
+        "onset_s": 0.091,
+        "tail_s": 0.328,
+        "active_s": 2.509,
+        "threshold": 0.01285,
+        "raw_s": 2.928,
+        "empty": false
+      },
+      "before_norm_peak": 0.45,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.1438,
+        "crest": 6.19,
+        "active_s": 2.509,
+        "len_s": 2.561,
+        "centroid_hz": 4320,
+        "zcr": 0.0991
+      },
+      "flags": [],
+      "file": "lines/bad-bold-stupid-but-bold-eve.mp3"
+    },
+    {
+      "id": "bad-oh-i-wouldnt-have-eve",
+      "group": "bad",
+      "slug": "oh-i-wouldnt-have",
+      "voice": "eve",
+      "text": "Oh, I wouldn't have.",
+      "sent": "<soft>Oh, I wouldn't have.</soft>",
+      "speed": 0.95,
+      "raw": {
+        "peak": 0.378,
+        "rms": 0.08293,
+        "crest": 4.56,
+        "active_s": 1.402,
+        "len_s": 2.112,
+        "centroid_hz": 1236,
+        "zcr": 0.0503
+      },
+      "trim": {
+        "onset_s": 0.2,
+        "tail_s": 0.511,
+        "active_s": 1.402,
+        "threshold": 0.01297,
+        "raw_s": 2.112,
+        "empty": false
+      },
+      "before_norm_peak": 0.378,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.23534,
+        "crest": 3.78,
+        "active_s": 1.402,
+        "len_s": 1.454,
+        "centroid_hz": 1236,
+        "zcr": 0.0503
+      },
+      "flags": [],
+      "file": "lines/bad-oh-i-wouldnt-have-eve.mp3"
+    },
+    {
+      "id": "bad-mmm-well-see-eve",
+      "group": "bad",
+      "slug": "mmm-well-see",
+      "voice": "eve",
+      "text": "Mmm. We'll see.",
+      "sent": "<slow>Mmm. We'll see.</slow>",
+      "speed": 0.92,
+      "raw": {
+        "peak": 0.4639,
+        "rms": 0.11058,
+        "crest": 4.2,
+        "active_s": 2.754,
+        "len_s": 3.24,
+        "centroid_hz": 2253,
+        "zcr": 0.079
+      },
+      "trim": {
+        "onset_s": 0.181,
+        "tail_s": 0.306,
+        "active_s": 2.754,
+        "threshold": 0.01502,
+        "raw_s": 3.24,
+        "empty": false
+      },
+      "before_norm_peak": 0.4639,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.22796,
+        "crest": 3.9,
+        "active_s": 2.754,
+        "len_s": 2.806,
+        "centroid_hz": 2253,
+        "zcr": 0.079
+      },
+      "flags": [
+        "longer_than_expected_2.75s_vs_0.56-2.29_tags_may_have_been_spoken"
+      ],
+      "file": "lines/bad-mmm-well-see-eve.mp3"
+    },
+    {
+      "id": "dread-good-good-keep-feeding-it-eve",
+      "group": "dread",
+      "slug": "good-good-keep-feeding-it",
+      "voice": "eve",
+      "text": "Good... good. Keep feeding it.",
+      "sent": "<whisper><slow>Good... good. Keep feeding it.</slow></whisper>",
+      "speed": 0.8,
+      "raw": {
+        "peak": 0.3769,
+        "rms": 0.034,
+        "crest": 11.09,
+        "active_s": 3.811,
+        "len_s": 4.512,
+        "centroid_hz": 3216,
+        "zcr": 0.0948
+      },
+      "trim": {
+        "onset_s": 0.187,
+        "tail_s": 0.514,
+        "active_s": 3.811,
+        "threshold": 0.012,
+        "raw_s": 4.512,
+        "empty": false
+      },
+      "before_norm_peak": 0.3769,
+      "trimmed": {
+        "peak": 0.72,
+        "rms": 0.07006,
+        "crest": 10.28,
+        "active_s": 3.812,
+        "len_s": 3.878,
+        "centroid_hz": 3216,
+        "zcr": 0.0948
+      },
+      "flags": [],
+      "file": "lines/dread-good-good-keep-feeding-it-eve.mp3"
+    },
+    {
+      "id": "dread-good-good-keep-feeding-it-eve-warped",
+      "group": "dread-warped",
+      "slug": "good-good-keep-feeding-it",
+      "voice": "eve-warped",
+      "text": "Good... good. Keep feeding it.",
+      "trimmed": {
+        "peak": 0.68,
+        "rms": 0.07154,
+        "crest": 9.5,
+        "active_s": 5.32,
+        "len_s": 6.393,
+        "centroid_hz": 975,
+        "zcr": 0.0302
+      },
+      "file": "lines/dread-good-good-keep-feeding-it-eve-warped.mp3",
+      "flags": [],
+      "note": "code-warped (lower, slight L/R detune, dark reverb); no extra TTS"
+    },
+    {
+      "id": "dread-it-liked-that-one-eve",
+      "group": "dread",
+      "slug": "it-liked-that-one",
+      "voice": "eve",
+      "text": "It liked that one.",
+      "sent": "<whisper><lower-pitch>It liked that one.</lower-pitch></whisper>",
+      "speed": 0.82,
+      "raw": {
+        "peak": 0.2938,
+        "rms": 0.01783,
+        "crest": 16.47,
+        "active_s": 1.439,
+        "len_s": 2.064,
+        "centroid_hz": 2315,
+        "zcr": 0.1078
+      },
+      "trim": {
+        "onset_s": 0.191,
+        "tail_s": 0.434,
+        "active_s": 1.439,
+        "threshold": 0.012,
+        "raw_s": 2.064,
+        "empty": false
+      },
+      "before_norm_peak": 0.2938,
+      "trimmed": {
+        "peak": 0.72,
+        "rms": 0.05098,
+        "crest": 14.12,
+        "active_s": 1.485,
+        "len_s": 1.506,
+        "centroid_hz": 2315,
+        "zcr": 0.1087
+      },
+      "flags": [
+        "duration_outlier_vs_siblings_1.506s_med_0.83"
+      ],
+      "file": "lines/dread-it-liked-that-one-eve.mp3"
+    },
+    {
+      "id": "dread-it-liked-that-one-eve-warped",
+      "group": "dread-warped",
+      "slug": "it-liked-that-one",
+      "voice": "eve-warped",
+      "text": "It liked that one.",
+      "trimmed": {
+        "peak": 0.68,
+        "rms": 0.05276,
+        "crest": 12.89,
+        "active_s": 2.819,
+        "len_s": 3.482,
+        "centroid_hz": 1284,
+        "zcr": 0.0997
+      },
+      "file": "lines/dread-it-liked-that-one-eve-warped.mp3",
+      "flags": [],
+      "note": "code-warped (lower, slight L/R detune, dark reverb); no extra TTS"
+    },
+    {
+      "id": "dread-you-knew-you-picked-it-anyway-eve",
+      "group": "dread",
+      "slug": "you-knew-you-picked-it-anyway",
+      "voice": "eve",
+      "text": "You knew. You picked it anyway.",
+      "sent": "<whisper><slow>You knew. You picked it anyway.</slow></whisper>",
+      "speed": 0.8,
+      "raw": {
+        "peak": 0.399,
+        "rms": 0.07119,
+        "crest": 5.6,
+        "active_s": 3.903,
+        "len_s": 4.512,
+        "centroid_hz": 2059,
+        "zcr": 0.047
+      },
+      "trim": {
+        "onset_s": 0.186,
+        "tail_s": 0.423,
+        "active_s": 3.903,
+        "threshold": 0.01201,
+        "raw_s": 4.512,
+        "empty": false
+      },
+      "before_norm_peak": 0.399,
+      "trimmed": {
+        "peak": 0.72,
+        "rms": 0.13693,
+        "crest": 5.26,
+        "active_s": 3.903,
+        "len_s": 3.97,
+        "centroid_hz": 2059,
+        "zcr": 0.047
+      },
+      "flags": [],
+      "file": "lines/dread-you-knew-you-picked-it-anyway-eve.mp3"
+    },
+    {
+      "id": "dread-you-knew-you-picked-it-anyway-eve-warped",
+      "group": "dread-warped",
+      "slug": "you-knew-you-picked-it-anyway",
+      "voice": "eve-warped",
+      "text": "You knew. You picked it anyway.",
+      "trimmed": {
+        "peak": 0.68,
+        "rms": 0.09288,
+        "crest": 7.32,
+        "active_s": 5.827,
+        "len_s": 6.506,
+        "centroid_hz": 695,
+        "zcr": 0.0195
+      },
+      "file": "lines/dread-you-knew-you-picked-it-anyway-eve-warped.mp3",
+      "flags": [],
+      "note": "code-warped (lower, slight L/R detune, dark reverb); no extra TTS"
+    },
+    {
+      "id": "good-good-job-ara",
+      "group": "good",
+      "slug": "good-job",
+      "voice": "ara",
+      "text": "Good job!",
+      "sent": "<loud>Good job!</loud>",
+      "speed": 1.15,
+      "raw": {
+        "peak": 0.4632,
+        "rms": 0.09183,
+        "crest": 5.04,
+        "active_s": 0.902,
+        "len_s": 1.2,
+        "centroid_hz": 2053,
+        "zcr": 0.0793
+      },
+      "trim": {
+        "onset_s": 0.11,
+        "tail_s": 0.188,
+        "active_s": 0.902,
+        "threshold": 0.012,
+        "raw_s": 1.2,
+        "empty": false
+      },
+      "before_norm_peak": 0.4632,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.19784,
+        "crest": 4.5,
+        "active_s": 0.902,
+        "len_s": 0.954,
+        "centroid_hz": 2052,
+        "zcr": 0.0793
+      },
+      "flags": [],
+      "file": "lines/good-good-job-ara.mp3"
+    },
+    {
+      "id": "good-nice-pick-mate-ara",
+      "group": "good",
+      "slug": "nice-pick-mate",
+      "voice": "ara",
+      "text": "Nice pick, mate!",
+      "sent": "<loud>Nice pick, mate!</loud>",
+      "speed": 1.12,
+      "raw": {
+        "peak": 0.4135,
+        "rms": 0.07089,
+        "crest": 5.83,
+        "active_s": 0.902,
+        "len_s": 1.536,
+        "centroid_hz": 2844,
+        "zcr": 0.1476
+      },
+      "trim": {
+        "onset_s": 0.193,
+        "tail_s": 0.441,
+        "active_s": 0.903,
+        "threshold": 0.012,
+        "raw_s": 1.536,
+        "empty": false
+      },
+      "before_norm_peak": 0.4135,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.19354,
+        "crest": 4.6,
+        "active_s": 0.906,
+        "len_s": 0.955,
+        "centroid_hz": 2842,
+        "zcr": 0.1472
+      },
+      "flags": [],
+      "file": "lines/good-nice-pick-mate-ara.mp3"
+    },
+    {
+      "id": "good-ooh-clever-ara",
+      "group": "good",
+      "slug": "ooh-clever",
+      "voice": "ara",
+      "text": "Ooh, clever.",
+      "sent": "<higher-pitch>Ooh, clever.</higher-pitch>",
+      "speed": 1.1,
+      "raw": {
+        "peak": 0.5295,
+        "rms": 0.07113,
+        "crest": 7.44,
+        "active_s": 0.796,
+        "len_s": 1.248,
+        "centroid_hz": 1448,
+        "zcr": 0.0703
+      },
+      "trim": {
+        "onset_s": 0.216,
+        "tail_s": 0.236,
+        "active_s": 0.796,
+        "threshold": 0.012,
+        "raw_s": 1.248,
+        "empty": false
+      },
+      "before_norm_peak": 0.5295,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.145,
+        "crest": 6.14,
+        "active_s": 0.798,
+        "len_s": 0.848,
+        "centroid_hz": 1448,
+        "zcr": 0.0701
+      },
+      "flags": [],
+      "file": "lines/good-ooh-clever-ara.mp3"
+    },
+    {
+      "id": "good-now-thats-a-choice-ara",
+      "group": "good",
+      "slug": "now-thats-a-choice",
+      "voice": "ara",
+      "text": "Now that's a choice.",
+      "sent": "<emphasis>Now that's a choice.</emphasis>",
+      "speed": 1.08,
+      "raw": {
+        "peak": 0.4975,
+        "rms": 0.05074,
+        "crest": 9.81,
+        "active_s": 1.2,
+        "len_s": 1.584,
+        "centroid_hz": 2695,
+        "zcr": 0.2036
+      },
+      "trim": {
+        "onset_s": 0.135,
+        "tail_s": 0.248,
+        "active_s": 1.2,
+        "threshold": 0.012,
+        "raw_s": 1.584,
+        "empty": false
+      },
+      "before_norm_peak": 0.4975,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.10208,
+        "crest": 8.72,
+        "active_s": 1.211,
+        "len_s": 1.252,
+        "centroid_hz": 2691,
+        "zcr": 0.2052
+      },
+      "flags": [],
+      "file": "lines/good-now-thats-a-choice-ara.mp3"
+    },
+    {
+      "id": "good-look-at-you-go-ara",
+      "group": "good",
+      "slug": "look-at-you-go",
+      "voice": "ara",
+      "text": "Look at you go!",
+      "sent": "<loud>Look at you go!</loud>",
+      "speed": 1.15,
+      "raw": {
+        "peak": 0.5002,
+        "rms": 0.08593,
+        "crest": 5.82,
+        "active_s": 1.149,
+        "len_s": 1.488,
+        "centroid_hz": 2010,
+        "zcr": 0.0616
+      },
+      "trim": {
+        "onset_s": 0.131,
+        "tail_s": 0.208,
+        "active_s": 1.149,
+        "threshold": 0.012,
+        "raw_s": 1.488,
+        "empty": false
+      },
+      "before_norm_peak": 0.5002,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.17023,
+        "crest": 5.23,
+        "active_s": 1.149,
+        "len_s": 1.201,
+        "centroid_hz": 2010,
+        "zcr": 0.0616
+      },
+      "flags": [],
+      "file": "lines/good-look-at-you-go-ara.mp3"
+    },
+    {
+      "id": "good-smart-very-smart-ara",
+      "group": "good",
+      "slug": "smart-very-smart",
+      "voice": "ara",
+      "text": "Smart. Very smart.",
+      "sent": "<emphasis>Smart. Very smart.</emphasis>",
+      "speed": 1.05,
+      "raw": {
+        "peak": 0.474,
+        "rms": 0.06325,
+        "crest": 7.49,
+        "active_s": 1.476,
+        "len_s": 1.92,
+        "centroid_hz": 2156,
+        "zcr": 0.1707
+      },
+      "trim": {
+        "onset_s": 0.139,
+        "tail_s": 0.304,
+        "active_s": 1.476,
+        "threshold": 0.012,
+        "raw_s": 1.92,
+        "empty": false
+      },
+      "before_norm_peak": 0.474,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.13312,
+        "crest": 6.69,
+        "active_s": 1.478,
+        "len_s": 1.528,
+        "centroid_hz": 2158,
+        "zcr": 0.171
+      },
+      "flags": [],
+      "file": "lines/good-smart-very-smart-ara.mp3"
+    },
+    {
+      "id": "bad-oh-no-ara",
+      "group": "bad",
+      "slug": "oh-no",
+      "voice": "ara",
+      "text": "Oh no.",
+      "sent": "[chuckle] Oh no.",
+      "speed": 0.98,
+      "raw": {
+        "peak": 0.5001,
+        "rms": 0.07205,
+        "crest": 6.94,
+        "active_s": 1.463,
+        "len_s": 2.064,
+        "centroid_hz": 1438,
+        "zcr": 0.0803
+      },
+      "trim": {
+        "onset_s": 0.296,
+        "tail_s": 0.305,
+        "active_s": 1.463,
+        "threshold": 0.01238,
+        "raw_s": 2.064,
+        "empty": false
+      },
+      "before_norm_peak": 0.5001,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.1496,
+        "crest": 5.95,
+        "active_s": 1.463,
+        "len_s": 1.515,
+        "centroid_hz": 1438,
+        "zcr": 0.0803
+      },
+      "flags": [],
+      "file": "lines/bad-oh-no-ara.mp3"
+    },
+    {
+      "id": "bad-why-would-you-pick-that-ara",
+      "group": "bad",
+      "slug": "why-would-you-pick-that",
+      "voice": "ara",
+      "text": "Why would you pick that?",
+      "sent": "<emphasis>Why would you pick that?</emphasis>",
+      "speed": 1.0,
+      "raw": {
+        "peak": 0.5223,
+        "rms": 0.07432,
+        "crest": 7.03,
+        "active_s": 1.137,
+        "len_s": 1.656,
+        "centroid_hz": 1827,
+        "zcr": 0.06
+      },
+      "trim": {
+        "onset_s": 0.145,
+        "tail_s": 0.373,
+        "active_s": 1.137,
+        "threshold": 0.012,
+        "raw_s": 1.656,
+        "empty": false
+      },
+      "before_norm_peak": 0.5223,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.14943,
+        "crest": 5.96,
+        "active_s": 1.14,
+        "len_s": 1.189,
+        "centroid_hz": 1825,
+        "zcr": 0.0599
+      },
+      "flags": [],
+      "file": "lines/bad-why-would-you-pick-that-ara.mp3"
+    },
+    {
+      "id": "bad-youre-gonna-regret-that-ara",
+      "group": "bad",
+      "slug": "youre-gonna-regret-that",
+      "voice": "ara",
+      "text": "You're gonna regret that...",
+      "sent": "<slow>You're gonna regret that...</slow>",
+      "speed": 0.92,
+      "raw": {
+        "peak": 0.4403,
+        "rms": 0.0543,
+        "crest": 8.11,
+        "active_s": 1.477,
+        "len_s": 2.184,
+        "centroid_hz": 1272,
+        "zcr": 0.0549
+      },
+      "trim": {
+        "onset_s": 0.184,
+        "tail_s": 0.523,
+        "active_s": 1.477,
+        "threshold": 0.012,
+        "raw_s": 2.184,
+        "empty": false
+      },
+      "before_norm_peak": 0.4403,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.13118,
+        "crest": 6.78,
+        "active_s": 1.497,
+        "len_s": 1.529,
+        "centroid_hz": 1277,
+        "zcr": 0.0554
+      },
+      "flags": [],
+      "file": "lines/bad-youre-gonna-regret-that-ara.mp3"
+    },
+    {
+      "id": "bad-bold-stupid-but-bold-ara",
+      "group": "bad",
+      "slug": "bold-stupid-but-bold",
+      "voice": "ara",
+      "text": "Bold. Stupid, but bold.",
+      "sent": "<emphasis>Bold. Stupid, but bold.</emphasis>",
+      "speed": 1.0,
+      "raw": {
+        "peak": 0.4725,
+        "rms": 0.06932,
+        "crest": 6.82,
+        "active_s": 2.594,
+        "len_s": 2.928,
+        "centroid_hz": 4390,
+        "zcr": 0.0994
+      },
+      "trim": {
+        "onset_s": 0.105,
+        "tail_s": 0.229,
+        "active_s": 2.594,
+        "threshold": 0.01396,
+        "raw_s": 2.928,
+        "empty": false
+      },
+      "before_norm_peak": 0.4725,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.1373,
+        "crest": 6.48,
+        "active_s": 2.594,
+        "len_s": 2.646,
+        "centroid_hz": 4390,
+        "zcr": 0.0994
+      },
+      "flags": [],
+      "file": "lines/bad-bold-stupid-but-bold-ara.mp3"
+    },
+    {
+      "id": "bad-oh-i-wouldnt-have-ara",
+      "group": "bad",
+      "slug": "oh-i-wouldnt-have",
+      "voice": "ara",
+      "text": "Oh, I wouldn't have.",
+      "sent": "<soft>Oh, I wouldn't have.</soft>",
+      "speed": 0.95,
+      "raw": {
+        "peak": 0.1731,
+        "rms": 0.03106,
+        "crest": 5.57,
+        "active_s": 0.996,
+        "len_s": 1.776,
+        "centroid_hz": 1240,
+        "zcr": 0.0487
+      },
+      "trim": {
+        "onset_s": 0.219,
+        "tail_s": 0.561,
+        "active_s": 0.996,
+        "threshold": 0.012,
+        "raw_s": 1.776,
+        "empty": false
+      },
+      "before_norm_peak": 0.1731,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.20754,
+        "crest": 4.29,
+        "active_s": 1.03,
+        "len_s": 1.048,
+        "centroid_hz": 1239,
+        "zcr": 0.0493
+      },
+      "flags": [],
+      "file": "lines/bad-oh-i-wouldnt-have-ara.mp3"
+    },
+    {
+      "id": "bad-mmm-well-see-ara",
+      "group": "bad",
+      "slug": "mmm-well-see",
+      "voice": "ara",
+      "text": "Mmm. We'll see.",
+      "sent": "<slow>Mmm. We'll see.</slow>",
+      "speed": 0.92,
+      "raw": {
+        "peak": 0.3811,
+        "rms": 0.06122,
+        "crest": 6.22,
+        "active_s": 2.233,
+        "len_s": 2.88,
+        "centroid_hz": 4656,
+        "zcr": 0.089
+      },
+      "trim": {
+        "onset_s": 0.176,
+        "tail_s": 0.471,
+        "active_s": 2.233,
+        "threshold": 0.012,
+        "raw_s": 2.88,
+        "empty": false
+      },
+      "before_norm_peak": 0.3811,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.1605,
+        "crest": 5.55,
+        "active_s": 2.239,
+        "len_s": 2.285,
+        "centroid_hz": 4675,
+        "zcr": 0.0889
+      },
+      "flags": [],
+      "file": "lines/bad-mmm-well-see-ara.mp3"
+    },
+    {
+      "id": "dread-good-good-keep-feeding-it-ara",
+      "group": "dread",
+      "slug": "good-good-keep-feeding-it",
+      "voice": "ara",
+      "text": "Good... good. Keep feeding it.",
+      "sent": "<whisper><slow>Good... good. Keep feeding it.</slow></whisper>",
+      "speed": 0.8,
+      "raw": {
+        "peak": 0.4717,
+        "rms": 0.01363,
+        "crest": 34.6,
+        "active_s": 3.337,
+        "len_s": 4.104,
+        "centroid_hz": 4249,
+        "zcr": 0.1573
+      },
+      "trim": {
+        "onset_s": 0.233,
+        "tail_s": 0.534,
+        "active_s": 3.337,
+        "threshold": 0.012,
+        "raw_s": 4.104,
+        "empty": false
+      },
+      "before_norm_peak": 0.4717,
+      "trimmed": {
+        "peak": 0.72,
+        "rms": 0.02274,
+        "crest": 31.66,
+        "active_s": 3.376,
+        "len_s": 3.404,
+        "centroid_hz": 4290,
+        "zcr": 0.1585
+      },
+      "flags": [],
+      "file": "lines/dread-good-good-keep-feeding-it-ara.mp3"
+    },
+    {
+      "id": "dread-good-good-keep-feeding-it-ara-warped",
+      "group": "dread-warped",
+      "slug": "good-good-keep-feeding-it",
+      "voice": "ara-warped",
+      "text": "Good... good. Keep feeding it.",
+      "trimmed": {
+        "peak": 0.68,
+        "rms": 0.02658,
+        "crest": 25.58,
+        "active_s": 4.737,
+        "len_s": 5.811,
+        "centroid_hz": 1774,
+        "zcr": 0.131
+      },
+      "file": "lines/dread-good-good-keep-feeding-it-ara-warped.mp3",
+      "flags": [],
+      "note": "code-warped (lower, slight L/R detune, dark reverb); no extra TTS"
+    },
+    {
+      "id": "dread-it-liked-that-one-ara",
+      "group": "dread",
+      "slug": "it-liked-that-one",
+      "voice": "ara",
+      "text": "It liked that one.",
+      "sent": "<whisper><lower-pitch>It liked that one.</lower-pitch></whisper>",
+      "speed": 0.82,
+      "raw": {
+        "peak": 0.1806,
+        "rms": 0.00998,
+        "crest": 18.11,
+        "active_s": 0.743,
+        "len_s": 2.448,
+        "centroid_hz": 3139,
+        "zcr": 0.1721
+      },
+      "trim": {
+        "onset_s": 0.96,
+        "tail_s": 0.745,
+        "active_s": 0.743,
+        "threshold": 0.012,
+        "raw_s": 2.448,
+        "empty": false
+      },
+      "before_norm_peak": 0.1806,
+      "trimmed": {
+        "peak": 0.72,
+        "rms": 0.06745,
+        "crest": 10.68,
+        "active_s": 0.783,
+        "len_s": 0.81,
+        "centroid_hz": 3165,
+        "zcr": 0.1693
+      },
+      "flags": [
+        "shorter_than_expected_0.78s_vs_0.83-3.43"
+      ],
+      "file": "lines/dread-it-liked-that-one-ara.mp3"
+    },
+    {
+      "id": "dread-it-liked-that-one-ara-warped",
+      "group": "dread-warped",
+      "slug": "it-liked-that-one",
+      "voice": "ara-warped",
+      "text": "It liked that one.",
+      "trimmed": {
+        "peak": 0.68,
+        "rms": 0.06563,
+        "crest": 10.36,
+        "active_s": 2.378,
+        "len_s": 2.629,
+        "centroid_hz": 1502,
+        "zcr": 0.1261
+      },
+      "file": "lines/dread-it-liked-that-one-ara-warped.mp3",
+      "flags": [],
+      "note": "code-warped (lower, slight L/R detune, dark reverb); no extra TTS"
+    },
+    {
+      "id": "dread-you-knew-you-picked-it-anyway-ara",
+      "group": "dread",
+      "slug": "you-knew-you-picked-it-anyway",
+      "voice": "ara",
+      "text": "You knew. You picked it anyway.",
+      "sent": "<whisper><slow>You knew. You picked it anyway.</slow></whisper>",
+      "speed": 0.8,
+      "raw": {
+        "peak": 0.3898,
+        "rms": 0.01315,
+        "crest": 29.65,
+        "active_s": 2.879,
+        "len_s": 4.104,
+        "centroid_hz": 3601,
+        "zcr": 0.0872
+      },
+      "trim": {
+        "onset_s": 0.371,
+        "tail_s": 0.853,
+        "active_s": 2.879,
+        "threshold": 0.012,
+        "raw_s": 4.104,
+        "empty": false
+      },
+      "before_norm_peak": 0.3898,
+      "trimmed": {
+        "peak": 0.72,
+        "rms": 0.02818,
+        "crest": 25.55,
+        "active_s": 2.893,
+        "len_s": 2.946,
+        "centroid_hz": 3607,
+        "zcr": 0.0875
+      },
+      "flags": [],
+      "file": "lines/dread-you-knew-you-picked-it-anyway-ara.mp3"
+    },
+    {
+      "id": "dread-you-knew-you-picked-it-anyway-ara-warped",
+      "group": "dread-warped",
+      "slug": "you-knew-you-picked-it-anyway",
+      "voice": "ara-warped",
+      "text": "You knew. You picked it anyway.",
+      "trimmed": {
+        "peak": 0.68,
+        "rms": 0.06479,
+        "crest": 10.5,
+        "active_s": 4.696,
+        "len_s": 5.25,
+        "centroid_hz": 1404,
+        "zcr": 0.0688
+      },
+      "file": "lines/dread-you-knew-you-picked-it-anyway-ara-warped.mp3",
+      "flags": [],
+      "note": "code-warped (lower, slight L/R detune, dark reverb); no extra TTS"
+    },
+    {
+      "id": "good-good-job-rex",
+      "group": "good",
+      "slug": "good-job",
+      "voice": "rex",
+      "text": "Good job!",
+      "sent": "<loud>Good job!</loud>",
+      "speed": 1.15,
+      "raw": {
+        "peak": 0.6006,
+        "rms": 0.1203,
+        "crest": 4.99,
+        "active_s": 0.658,
+        "len_s": 1.2,
+        "centroid_hz": 2080,
+        "zcr": 0.0788
+      },
+      "trim": {
+        "onset_s": 0.254,
+        "tail_s": 0.287,
+        "active_s": 0.659,
+        "threshold": 0.0188,
+        "raw_s": 1.2,
+        "empty": false
+      },
+      "before_norm_peak": 0.6006,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.23153,
+        "crest": 3.84,
+        "active_s": 0.658,
+        "len_s": 0.711,
+        "centroid_hz": 2080,
+        "zcr": 0.0788
+      },
+      "flags": [],
+      "file": "lines/good-good-job-rex.mp3"
+    },
+    {
+      "id": "good-nice-pick-mate-rex",
+      "group": "good",
+      "slug": "nice-pick-mate",
+      "voice": "rex",
+      "text": "Nice pick, mate!",
+      "sent": "<loud>Nice pick, mate!</loud>",
+      "speed": 1.12,
+      "raw": {
+        "peak": 0.581,
+        "rms": 0.07606,
+        "crest": 7.64,
+        "active_s": 0.727,
+        "len_s": 1.248,
+        "centroid_hz": 2300,
+        "zcr": 0.0822
+      },
+      "trim": {
+        "onset_s": 0.123,
+        "tail_s": 0.398,
+        "active_s": 0.728,
+        "threshold": 0.01358,
+        "raw_s": 1.248,
+        "empty": false
+      },
+      "before_norm_peak": 0.581,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.14743,
+        "crest": 6.04,
+        "active_s": 0.727,
+        "len_s": 0.779,
+        "centroid_hz": 2300,
+        "zcr": 0.0822
+      },
+      "flags": [],
+      "file": "lines/good-nice-pick-mate-rex.mp3"
+    },
+    {
+      "id": "good-ooh-clever-rex",
+      "group": "good",
+      "slug": "ooh-clever",
+      "voice": "rex",
+      "text": "Ooh, clever.",
+      "sent": "<higher-pitch>Ooh, clever.</higher-pitch>",
+      "speed": 1.1,
+      "raw": {
+        "peak": 0.53,
+        "rms": 0.07801,
+        "crest": 6.79,
+        "active_s": 0.899,
+        "len_s": 1.56,
+        "centroid_hz": 1158,
+        "zcr": 0.0576
+      },
+      "trim": {
+        "onset_s": 0.177,
+        "tail_s": 0.483,
+        "active_s": 0.899,
+        "threshold": 0.01366,
+        "raw_s": 1.56,
+        "empty": false
+      },
+      "before_norm_peak": 0.53,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.16773,
+        "crest": 5.31,
+        "active_s": 0.899,
+        "len_s": 0.951,
+        "centroid_hz": 1158,
+        "zcr": 0.0576
+      },
+      "flags": [],
+      "file": "lines/good-ooh-clever-rex.mp3"
+    },
+    {
+      "id": "good-now-thats-a-choice-rex",
+      "group": "good",
+      "slug": "now-thats-a-choice",
+      "voice": "rex",
+      "text": "Now that's a choice.",
+      "sent": "<emphasis>Now that's a choice.</emphasis>",
+      "speed": 1.08,
+      "raw": {
+        "peak": 0.5519,
+        "rms": 0.04419,
+        "crest": 12.49,
+        "active_s": 1.143,
+        "len_s": 1.584,
+        "centroid_hz": 3853,
+        "zcr": 0.1663
+      },
+      "trim": {
+        "onset_s": 0.17,
+        "tail_s": 0.27,
+        "active_s": 1.143,
+        "threshold": 0.012,
+        "raw_s": 1.584,
+        "empty": false
+      },
+      "before_norm_peak": 0.5519,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.08198,
+        "crest": 10.86,
+        "active_s": 1.164,
+        "len_s": 1.196,
+        "centroid_hz": 3868,
+        "zcr": 0.1744
+      },
+      "flags": [],
+      "file": "lines/good-now-thats-a-choice-rex.mp3"
+    },
+    {
+      "id": "good-look-at-you-go-rex",
+      "group": "good",
+      "slug": "look-at-you-go",
+      "voice": "rex",
+      "text": "Look at you go!",
+      "sent": "<loud>Look at you go!</loud>",
+      "speed": 1.15,
+      "raw": {
+        "peak": 0.5557,
+        "rms": 0.10976,
+        "crest": 5.06,
+        "active_s": 0.813,
+        "len_s": 1.2,
+        "centroid_hz": 1736,
+        "zcr": 0.0442
+      },
+      "trim": {
+        "onset_s": 0.121,
+        "tail_s": 0.266,
+        "active_s": 0.813,
+        "threshold": 0.01461,
+        "raw_s": 1.2,
+        "empty": false
+      },
+      "before_norm_peak": 0.5557,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.20699,
+        "crest": 4.3,
+        "active_s": 0.813,
+        "len_s": 0.865,
+        "centroid_hz": 1736,
+        "zcr": 0.0442
+      },
+      "flags": [],
+      "file": "lines/good-look-at-you-go-rex.mp3"
+    },
+    {
+      "id": "good-smart-very-smart-rex",
+      "group": "good",
+      "slug": "smart-very-smart",
+      "voice": "rex",
+      "text": "Smart. Very smart.",
+      "sent": "<emphasis>Smart. Very smart.</emphasis>",
+      "speed": 1.05,
+      "raw": {
+        "peak": 0.5834,
+        "rms": 0.06576,
+        "crest": 8.87,
+        "active_s": 1.434,
+        "len_s": 1.92,
+        "centroid_hz": 2390,
+        "zcr": 0.1657
+      },
+      "trim": {
+        "onset_s": 0.176,
+        "tail_s": 0.311,
+        "active_s": 1.434,
+        "threshold": 0.01214,
+        "raw_s": 1.92,
+        "empty": false
+      },
+      "before_norm_peak": 0.5834,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.11403,
+        "crest": 7.8,
+        "active_s": 1.434,
+        "len_s": 1.486,
+        "centroid_hz": 2390,
+        "zcr": 0.1657
+      },
+      "flags": [],
+      "file": "lines/good-smart-very-smart-rex.mp3"
+    },
+    {
+      "id": "bad-oh-no-rex",
+      "group": "bad",
+      "slug": "oh-no",
+      "voice": "rex",
+      "text": "Oh no.",
+      "sent": "[chuckle] Oh no.",
+      "speed": 0.98,
+      "raw": {
+        "peak": 0.5945,
+        "rms": 0.07537,
+        "crest": 7.89,
+        "active_s": 1.605,
+        "len_s": 2.064,
+        "centroid_hz": 928,
+        "zcr": 0.0584
+      },
+      "trim": {
+        "onset_s": 0.14,
+        "tail_s": 0.319,
+        "active_s": 1.605,
+        "threshold": 0.01503,
+        "raw_s": 2.064,
+        "empty": false
+      },
+      "before_norm_peak": 0.5945,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.1259,
+        "crest": 7.07,
+        "active_s": 1.605,
+        "len_s": 1.657,
+        "centroid_hz": 928,
+        "zcr": 0.0584
+      },
+      "flags": [],
+      "file": "lines/bad-oh-no-rex.mp3"
+    },
+    {
+      "id": "bad-why-would-you-pick-that-rex",
+      "group": "bad",
+      "slug": "why-would-you-pick-that",
+      "voice": "rex",
+      "text": "Why would you pick that?",
+      "sent": "<emphasis>Why would you pick that?</emphasis>",
+      "speed": 1.0,
+      "raw": {
+        "peak": 0.5591,
+        "rms": 0.08116,
+        "crest": 6.89,
+        "active_s": 1.084,
+        "len_s": 1.656,
+        "centroid_hz": 1833,
+        "zcr": 0.0559
+      },
+      "trim": {
+        "onset_s": 0.11,
+        "tail_s": 0.462,
+        "active_s": 1.084,
+        "threshold": 0.01217,
+        "raw_s": 1.656,
+        "empty": false
+      },
+      "before_norm_peak": 0.5591,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.15599,
+        "crest": 5.71,
+        "active_s": 1.084,
+        "len_s": 1.136,
+        "centroid_hz": 1833,
+        "zcr": 0.0559
+      },
+      "flags": [],
+      "file": "lines/bad-why-would-you-pick-that-rex.mp3"
+    },
+    {
+      "id": "bad-youre-gonna-regret-that-rex",
+      "group": "bad",
+      "slug": "youre-gonna-regret-that",
+      "voice": "rex",
+      "text": "You're gonna regret that...",
+      "sent": "<slow>You're gonna regret that...</slow>",
+      "speed": 0.92,
+      "raw": {
+        "peak": 0.5329,
+        "rms": 0.07151,
+        "crest": 7.45,
+        "active_s": 1.323,
+        "len_s": 2.184,
+        "centroid_hz": 943,
+        "zcr": 0.0431
+      },
+      "trim": {
+        "onset_s": 0.209,
+        "tail_s": 0.652,
+        "active_s": 1.323,
+        "threshold": 0.012,
+        "raw_s": 2.184,
+        "empty": false
+      },
+      "before_norm_peak": 0.5329,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.15046,
+        "crest": 5.92,
+        "active_s": 1.325,
+        "len_s": 1.375,
+        "centroid_hz": 943,
+        "zcr": 0.043
+      },
+      "flags": [],
+      "file": "lines/bad-youre-gonna-regret-that-rex.mp3"
+    },
+    {
+      "id": "bad-bold-stupid-but-bold-rex",
+      "group": "bad",
+      "slug": "bold-stupid-but-bold",
+      "voice": "rex",
+      "text": "Bold. Stupid, but bold.",
+      "sent": "<emphasis>Bold. Stupid, but bold.</emphasis>",
+      "speed": 1.0,
+      "raw": {
+        "peak": 0.5496,
+        "rms": 0.07371,
+        "crest": 7.46,
+        "active_s": 2.165,
+        "len_s": 2.928,
+        "centroid_hz": 3944,
+        "zcr": 0.0864
+      },
+      "trim": {
+        "onset_s": 0.217,
+        "tail_s": 0.545,
+        "active_s": 2.165,
+        "threshold": 0.01559,
+        "raw_s": 2.928,
+        "empty": false
+      },
+      "before_norm_peak": 0.5496,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.1371,
+        "crest": 6.49,
+        "active_s": 2.165,
+        "len_s": 2.217,
+        "centroid_hz": 3944,
+        "zcr": 0.0864
+      },
+      "flags": [],
+      "file": "lines/bad-bold-stupid-but-bold-rex.mp3"
+    },
+    {
+      "id": "bad-oh-i-wouldnt-have-rex",
+      "group": "bad",
+      "slug": "oh-i-wouldnt-have",
+      "voice": "rex",
+      "text": "Oh, I wouldn't have.",
+      "sent": "<soft>Oh, I wouldn't have.</soft>",
+      "speed": 0.95,
+      "raw": {
+        "peak": 0.4228,
+        "rms": 0.03703,
+        "crest": 11.42,
+        "active_s": 1.017,
+        "len_s": 1.776,
+        "centroid_hz": 1272,
+        "zcr": 0.0602
+      },
+      "trim": {
+        "onset_s": 0.167,
+        "tail_s": 0.592,
+        "active_s": 1.017,
+        "threshold": 0.012,
+        "raw_s": 1.776,
+        "empty": false
+      },
+      "before_norm_peak": 0.4228,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.1002,
+        "crest": 8.88,
+        "active_s": 1.02,
+        "len_s": 1.069,
+        "centroid_hz": 1271,
+        "zcr": 0.0604
+      },
+      "flags": [],
+      "file": "lines/bad-oh-i-wouldnt-have-rex.mp3"
+    },
+    {
+      "id": "bad-mmm-well-see-rex",
+      "group": "bad",
+      "slug": "mmm-well-see",
+      "voice": "rex",
+      "text": "Mmm. We'll see.",
+      "sent": "<slow>Mmm. We'll see.</slow>",
+      "speed": 0.92,
+      "raw": {
+        "peak": 0.5624,
+        "rms": 0.08068,
+        "crest": 6.97,
+        "active_s": 1.881,
+        "len_s": 2.544,
+        "centroid_hz": 2645,
+        "zcr": 0.0904
+      },
+      "trim": {
+        "onset_s": 0.168,
+        "tail_s": 0.495,
+        "active_s": 1.881,
+        "threshold": 0.01604,
+        "raw_s": 2.544,
+        "empty": false
+      },
+      "before_norm_peak": 0.5624,
+      "trimmed": {
+        "peak": 0.89,
+        "rms": 0.14642,
+        "crest": 6.08,
+        "active_s": 1.881,
+        "len_s": 1.933,
+        "centroid_hz": 2645,
+        "zcr": 0.0904
+      },
+      "flags": [],
+      "file": "lines/bad-mmm-well-see-rex.mp3"
+    },
+    {
+      "id": "dread-good-good-keep-feeding-it-rex",
+      "group": "dread",
+      "slug": "good-good-keep-feeding-it",
+      "voice": "rex",
+      "text": "Good... good. Keep feeding it.",
+      "sent": "<whisper><slow>Good... good. Keep feeding it.</slow></whisper>",
+      "speed": 0.8,
+      "raw": {
+        "peak": 0.5216,
+        "rms": 0.05157,
+        "crest": 10.12,
+        "active_s": 3.197,
+        "len_s": 4.104,
+        "centroid_hz": 2650,
+        "zcr": 0.0923
+      },
+      "trim": {
+        "onset_s": 0.3,
+        "tail_s": 0.607,
+        "active_s": 3.197,
+        "threshold": 0.01452,
+        "raw_s": 4.104,
+        "empty": false
+      },
+      "before_norm_peak": 0.5216,
+      "trimmed": {
+        "peak": 0.72,
+        "rms": 0.07975,
+        "crest": 9.03,
+        "active_s": 3.197,
+        "len_s": 3.264,
+        "centroid_hz": 2650,
+        "zcr": 0.0923
+      },
+      "flags": [],
+      "file": "lines/dread-good-good-keep-feeding-it-rex.mp3"
+    },
+    {
+      "id": "dread-good-good-keep-feeding-it-rex-warped",
+      "group": "dread-warped",
+      "slug": "good-good-keep-feeding-it",
+      "voice": "rex-warped",
+      "text": "Good... good. Keep feeding it.",
+      "trimmed": {
+        "peak": 0.68,
+        "rms": 0.07315,
+        "crest": 9.3,
+        "active_s": 5.188,
+        "len_s": 5.64,
+        "centroid_hz": 797,
+        "zcr": 0.0337
+      },
+      "file": "lines/dread-good-good-keep-feeding-it-rex-warped.mp3",
+      "flags": [],
+      "note": "code-warped (lower, slight L/R detune, dark reverb); no extra TTS"
+    },
+    {
+      "id": "dread-it-liked-that-one-rex",
+      "group": "dread",
+      "slug": "it-liked-that-one",
+      "voice": "rex",
+      "text": "It liked that one.",
+      "sent": "<whisper><lower-pitch>It liked that one.</lower-pitch></whisper>",
+      "speed": 0.82,
+      "raw": {
+        "peak": 0.0943,
+        "rms": 0.00836,
+        "crest": 11.28,
+        "active_s": 0.759,
+        "len_s": 2.064,
+        "centroid_hz": 4240,
+        "zcr": 0.1511
+      },
+      "trim": {
+        "onset_s": 0.606,
+        "tail_s": 0.699,
+        "active_s": 0.759,
+        "threshold": 0.012,
+        "raw_s": 2.064,
+        "empty": false
+      },
+      "before_norm_peak": 0.0943,
+      "trimmed": {
+        "peak": 0.72,
+        "rms": 0.09744,
+        "crest": 7.39,
+        "active_s": 0.817,
+        "len_s": 0.826,
+        "centroid_hz": 4157,
+        "zcr": 0.1483
+      },
+      "flags": [
+        "shorter_than_expected_0.82s_vs_0.83-3.43"
+      ],
+      "file": "lines/dread-it-liked-that-one-rex.mp3"
+    },
+    {
+      "id": "dread-it-liked-that-one-rex-warped",
+      "group": "dread-warped",
+      "slug": "it-liked-that-one",
+      "voice": "rex-warped",
+      "text": "It liked that one.",
+      "trimmed": {
+        "peak": 0.68,
+        "rms": 0.07095,
+        "crest": 9.58,
+        "active_s": 2.265,
+        "len_s": 2.649,
+        "centroid_hz": 1221,
+        "zcr": 0.087
+      },
+      "file": "lines/dread-it-liked-that-one-rex-warped.mp3",
+      "flags": [],
+      "note": "code-warped (lower, slight L/R detune, dark reverb); no extra TTS"
+    },
+    {
+      "id": "dread-you-knew-you-picked-it-anyway-rex",
+      "group": "dread",
+      "slug": "you-knew-you-picked-it-anyway",
+      "voice": "rex",
+      "text": "You knew. You picked it anyway.",
+      "sent": "<whisper><slow>You knew. You picked it anyway.</slow></whisper>",
+      "speed": 0.8,
+      "raw": {
+        "peak": 0.6138,
+        "rms": 0.05128,
+        "crest": 11.97,
+        "active_s": 3.516,
+        "len_s": 4.512,
+        "centroid_hz": 1950,
+        "zcr": 0.0628
+      },
+      "trim": {
+        "onset_s": 0.251,
+        "tail_s": 0.745,
+        "active_s": 3.516,
+        "threshold": 0.01209,
+        "raw_s": 4.512,
+        "empty": false
+      },
+      "before_norm_peak": 0.6138,
+      "trimmed": {
+        "peak": 0.72,
+        "rms": 0.06747,
+        "crest": 10.67,
+        "active_s": 3.516,
+        "len_s": 3.583,
+        "centroid_hz": 1950,
+        "zcr": 0.0628
+      },
+      "flags": [],
+      "file": "lines/dread-you-knew-you-picked-it-anyway-rex.mp3"
+    },
+    {
+      "id": "dread-you-knew-you-picked-it-anyway-rex-warped",
+      "group": "dread-warped",
+      "slug": "you-knew-you-picked-it-anyway",
+      "voice": "rex-warped",
+      "text": "You knew. You picked it anyway.",
+      "trimmed": {
+        "peak": 0.68,
+        "rms": 0.06122,
+        "crest": 11.11,
+        "active_s": 5.023,
+        "len_s": 6.031,
+        "centroid_hz": 718,
+        "zcr": 0.0274
+      },
+      "file": "lines/dread-you-knew-you-picked-it-anyway-rex-warped.mp3",
+      "flags": [],
+      "note": "code-warped (lower, slight L/R detune, dark reverb); no extra TTS"
+    }
+  ],
+  "flagged": [
+    {
+      "id": "bad-mmm-well-see-eve",
+      "flags": [
+        "longer_than_expected_2.75s_vs_0.56-2.29_tags_may_have_been_spoken"
+      ]
+    },
+    {
+      "id": "dread-it-liked-that-one-ara",
+      "flags": [
+        "shorter_than_expected_0.78s_vs_0.83-3.43"
+      ]
+    },
+    {
+      "id": "dread-it-liked-that-one-rex",
+      "flags": [
+        "shorter_than_expected_0.82s_vs_0.83-3.43"
+      ]
+    },
+    {
+      "id": "dread-it-liked-that-one-eve",
+      "flags": [
+        "duration_outlier_vs_siblings_1.506s_med_0.83"
+      ]
+    }
+  ],
+  "flagged_count": 4,
+  "note": "Judged by measurement only; no listening. Flags are proxies, not ear verdicts."
+}

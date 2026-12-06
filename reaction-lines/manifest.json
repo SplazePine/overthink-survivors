@@ -1,0 +1,434 @@
+[
+  {
+    "id": "good-good-job-eve",
+    "group": "good",
+    "text": "Good job!",
+    "voice": "eve",
+    "file": "lines/good-good-job-eve.mp3",
+    "durationSec": 0.934
+  },
+  {
+    "id": "good-nice-pick-mate-eve",
+    "group": "good",
+    "text": "Nice pick, mate!",
+    "voice": "eve",
+    "file": "lines/good-nice-pick-mate-eve.mp3",
+    "durationSec": 1.068
+  },
+  {
+    "id": "good-ooh-clever-eve",
+    "group": "good",
+    "text": "Ooh, clever.",
+    "voice": "eve",
+    "file": "lines/good-ooh-clever-eve.mp3",
+    "durationSec": 1.002
+  },
+  {
+    "id": "good-now-thats-a-choice-eve",
+    "group": "good",
+    "text": "Now that's a choice.",
+    "voice": "eve",
+    "file": "lines/good-now-thats-a-choice-eve.mp3",
+    "durationSec": 1.195
+  },
+  {
+    "id": "good-look-at-you-go-eve",
+    "group": "good",
+    "text": "Look at you go!",
+    "voice": "eve",
+    "file": "lines/good-look-at-you-go-eve.mp3",
+    "durationSec": 1.296
+  },
+  {
+    "id": "good-smart-very-smart-eve",
+    "group": "good",
+    "text": "Smart. Very smart.",
+    "voice": "eve",
+    "file": "lines/good-smart-very-smart-eve.mp3",
+    "durationSec": 1.534
+  },
+  {
+    "id": "bad-oh-no-eve",
+    "group": "bad",
+    "text": "Oh no.",
+    "voice": "eve",
+    "file": "lines/bad-oh-no-eve.mp3",
+    "durationSec": 1.48
+  },
+  {
+    "id": "bad-why-would-you-pick-that-eve",
+    "group": "bad",
+    "text": "Why would you pick that?",
+    "voice": "eve",
+    "file": "lines/bad-why-would-you-pick-that-eve.mp3",
+    "durationSec": 1.183
+  },
+  {
+    "id": "bad-youre-gonna-regret-that-eve",
+    "group": "bad",
+    "text": "You're gonna regret that...",
+    "voice": "eve",
+    "file": "lines/bad-youre-gonna-regret-that-eve.mp3",
+    "durationSec": 1.868
+  },
+  {
+    "id": "bad-bold-stupid-but-bold-eve",
+    "group": "bad",
+    "text": "Bold. Stupid, but bold.",
+    "voice": "eve",
+    "file": "lines/bad-bold-stupid-but-bold-eve.mp3",
+    "durationSec": 2.561
+  },
+  {
+    "id": "bad-oh-i-wouldnt-have-eve",
+    "group": "bad",
+    "text": "Oh, I wouldn't have.",
+    "voice": "eve",
+    "file": "lines/bad-oh-i-wouldnt-have-eve.mp3",
+    "durationSec": 1.454
+  },
+  {
+    "id": "bad-mmm-well-see-eve",
+    "group": "bad",
+    "text": "Mmm. We'll see.",
+    "voice": "eve",
+    "file": "lines/bad-mmm-well-see-eve.mp3",
+    "durationSec": 2.806
+  },
+  {
+    "id": "dread-good-good-keep-feeding-it-eve",
+    "group": "dread",
+    "text": "Good... good. Keep feeding it.",
+    "voice": "eve",
+    "file": "lines/dread-good-good-keep-feeding-it-eve.mp3",
+    "durationSec": 3.878
+  },
+  {
+    "id": "dread-good-good-keep-feeding-it-eve-warped",
+    "group": "dread-warped",
+    "text": "Good... good. Keep feeding it.",
+    "voice": "eve-warped",
+    "file": "lines/dread-good-good-keep-feeding-it-eve-warped.mp3",
+    "durationSec": 6.393
+  },
+  {
+    "id": "dread-it-liked-that-one-eve",
+    "group": "dread",
+    "text": "It liked that one.",
+    "voice": "eve",
+    "file": "lines/dread-it-liked-that-one-eve.mp3",
+    "durationSec": 1.506
+  },
+  {
+    "id": "dread-it-liked-that-one-eve-warped",
+    "group": "dread-warped",
+    "text": "It liked that one.",
+    "voice": "eve-warped",
+    "file": "lines/dread-it-liked-that-one-eve-warped.mp3",
+    "durationSec": 3.482
+  },
+  {
+    "id": "dread-you-knew-you-picked-it-anyway-eve",
+    "group": "dread",
+    "text": "You knew. You picked it anyway.",
+    "voice": "eve",
+    "file": "lines/dread-you-knew-you-picked-it-anyway-eve.mp3",
+    "durationSec": 3.97
+  },
+  {
+    "id": "dread-you-knew-you-picked-it-anyway-eve-warped",
+    "group": "dread-warped",
+    "text": "You knew. You picked it anyway.",
+    "voice": "eve-warped",
+    "file": "lines/dread-you-knew-you-picked-it-anyway-eve-warped.mp3",
+    "durationSec": 6.506
+  },
+  {
+    "id": "good-good-job-ara",
+    "group": "good",
+    "text": "Good job!",
+    "voice": "ara",
+    "file": "lines/good-good-job-ara.mp3",
+    "durationSec": 0.954
+  },
+  {
+    "id": "good-nice-pick-mate-ara",
+    "group": "good",
+    "text": "Nice pick, mate!",
+    "voice": "ara",
+    "file": "lines/good-nice-pick-mate-ara.mp3",
+    "durationSec": 0.955
+  },
+  {
+    "id": "good-ooh-clever-ara",
+    "group": "good",
+    "text": "Ooh, clever.",
+    "voice": "ara",
+    "file": "lines/good-ooh-clever-ara.mp3",
+    "durationSec": 0.848
+  },
+  {
+    "id": "good-now-thats-a-choice-ara",
+    "group": "good",
+    "text": "Now that's a choice.",
+    "voice": "ara",
+    "file": "lines/good-now-thats-a-choice-ara.mp3",
+    "durationSec": 1.252
+  },
+  {
+    "id": "good-look-at-you-go-ara",
+    "group": "good",
+    "text": "Look at you go!",
+    "voice": "ara",
+    "file": "lines/good-look-at-you-go-ara.mp3",
+    "durationSec": 1.201
+  },
+  {
+    "id": "good-smart-very-smart-ara",
+    "group": "good",
+    "text": "Smart. Very smart.",
+    "voice": "ara",
+    "file": "lines/good-smart-very-smart-ara.mp3",
+    "durationSec": 1.528
+  },
+  {
+    "id": "bad-oh-no-ara",
+    "group": "bad",
+    "text": "Oh no.",
+    "voice": "ara",
+    "file": "lines/bad-oh-no-ara.mp3",
+    "durationSec": 1.515
+  },
+  {
+    "id": "bad-why-would-you-pick-that-ara",
+    "group": "bad",
+    "text": "Why would you pick that?",
+    "voice": "ara",
+    "file": "lines/bad-why-would-you-pick-that-ara.mp3",
+    "durationSec": 1.189
+  },
+  {
+    "id": "bad-youre-gonna-regret-that-ara",
+    "group": "bad",
+    "text": "You're gonna regret that...",
+    "voice": "ara",
+    "file": "lines/bad-youre-gonna-regret-that-ara.mp3",
+    "durationSec": 1.529
+  },
+  {
+    "id": "bad-bold-stupid-but-bold-ara",
+    "group": "bad",
+    "text": "Bold. Stupid, but bold.",
+    "voice": "ara",
+    "file": "lines/bad-bold-stupid-but-bold-ara.mp3",
+    "durationSec": 2.646
+  },
+  {
+    "id": "bad-oh-i-wouldnt-have-ara",
+    "group": "bad",
+    "text": "Oh, I wouldn't have.",
+    "voice": "ara",
+    "file": "lines/bad-oh-i-wouldnt-have-ara.mp3",
+    "durationSec": 1.048
+  },
+  {
+    "id": "bad-mmm-well-see-ara",
+    "group": "bad",
+    "text": "Mmm. We'll see.",
+    "voice": "ara",
+    "file": "lines/bad-mmm-well-see-ara.mp3",
+    "durationSec": 2.285
+  },
+  {
+    "id": "dread-good-good-keep-feeding-it-ara",
+    "group": "dread",
+    "text": "Good... good. Keep feeding it.",
+    "voice": "ara",
+    "file": "lines/dread-good-good-keep-feeding-it-ara.mp3",
+    "durationSec": 3.404
+  },
+  {
+    "id": "dread-good-good-keep-feeding-it-ara-warped",
+    "group": "dread-warped",
+    "text": "Good... good. Keep feeding it.",
+    "voice": "ara-warped",
+    "file": "lines/dread-good-good-keep-feeding-it-ara-warped.mp3",
+    "durationSec": 5.811
+  },
+  {
+    "id": "dread-it-liked-that-one-ara",
+    "group": "dread",
+    "text": "It liked that one.",
+    "voice": "ara",
+    "file": "lines/dread-it-liked-that-one-ara.mp3",
+    "durationSec": 0.81
+  },
+  {
+    "id": "dread-it-liked-that-one-ara-warped",
+    "group": "dread-warped",
+    "text": "It liked that one.",
+    "voice": "ara-warped",
+    "file": "lines/dread-it-liked-that-one-ara-warped.mp3",
+    "durationSec": 2.629
+  },
+  {
+    "id": "dread-you-knew-you-picked-it-anyway-ara",
+    "group": "dread",
+    "text": "You knew. You picked it anyway.",
+    "voice": "ara",
+    "file": "lines/dread-you-knew-you-picked-it-anyway-ara.mp3",
+    "durationSec": 2.946
+  },
+  {
+    "id": "dread-you-knew-you-picked-it-anyway-ara-warped",
+    "group": "dread-warped",
+    "text": "You knew. You picked it anyway.",
+    "voice": "ara-warped",
+    "file": "lines/dread-you-knew-you-picked-it-anyway-ara-warped.mp3",
+    "durationSec": 5.25
+  },
+  {
+    "id": "good-good-job-rex",
+    "group": "good",
+    "text": "Good job!",
+    "voice": "rex",
+    "file": "lines/good-good-job-rex.mp3",
+    "durationSec": 0.711
+  },
+  {
+    "id": "good-nice-pick-mate-rex",
+    "group": "good",
+    "text": "Nice pick, mate!",
+    "voice": "rex",
+    "file": "lines/good-nice-pick-mate-rex.mp3",
+    "durationSec": 0.779
+  },
+  {
+    "id": "good-ooh-clever-rex",
+    "group": "good",
+    "text": "Ooh, clever.",
+    "voice": "rex",
+    "file": "lines/good-ooh-clever-rex.mp3",
+    "durationSec": 0.951
+  },
+  {
+    "id": "good-now-thats-a-choice-rex",
+    "group": "good",
+    "text": "Now that's a choice.",
+    "voice": "rex",
+    "file": "lines/good-now-thats-a-choice-rex.mp3",
+    "durationSec": 1.196
+  },
+  {
+    "id": "good-look-at-you-go-rex",
+    "group": "good",
+    "text": "Look at you go!",
+    "voice": "rex",
+    "file": "lines/good-look-at-you-go-rex.mp3",
+    "durationSec": 0.865
+  },
+  {
+    "id": "good-smart-very-smart-rex",
+    "group": "good",
+    "text": "Smart. Very smart.",
+    "voice": "rex",
+    "file": "lines/good-smart-very-smart-rex.mp3",
+    "durationSec": 1.486
+  },
+  {
+    "id": "bad-oh-no-rex",
+    "group": "bad",
+    "text": "Oh no.",
+    "voice": "rex",
+    "file": "lines/bad-oh-no-rex.mp3",
+    "durationSec": 1.657
+  },
+  {
+    "id": "bad-why-would-you-pick-that-rex",
+    "group": "bad",
+    "text": "Why would you pick that?",
+    "voice": "rex",
+    "file": "lines/bad-why-would-you-pick-that-rex.mp3",
+    "durationSec": 1.136
+  },
+  {
+    "id": "bad-youre-gonna-regret-that-rex",
+    "group": "bad",
+    "text": "You're gonna regret that...",
+    "voice": "rex",
+    "file": "lines/bad-youre-gonna-regret-that-rex.mp3",
+    "durationSec": 1.375
+  },
+  {
+    "id": "bad-bold-stupid-but-bold-rex",
+    "group": "bad",
+    "text": "Bold. Stupid, but bold.",
+    "voice": "rex",
+    "file": "lines/bad-bold-stupid-but-bold-rex.mp3",
+    "durationSec": 2.217
+  },
+  {
+    "id": "bad-oh-i-wouldnt-have-rex",
+    "group": "bad",
+    "text": "Oh, I wouldn't have.",
+    "voice": "rex",
+    "file": "lines/bad-oh-i-wouldnt-have-rex.mp3",
+    "durationSec": 1.069
+  },
+  {
+    "id": "bad-mmm-well-see-rex",
+    "group": "bad",
+    "text": "Mmm. We'll see.",
+    "voice": "rex",
+    "file": "lines/bad-mmm-well-see-rex.mp3",
+    "durationSec": 1.933
+  },
+  {
+    "id": "dread-good-good-keep-feeding-it-rex",
+    "group": "dread",
+    "text": "Good... good. Keep feeding it.",
+    "voice": "rex",
+    "file": "lines/dread-good-good-keep-feeding-it-rex.mp3",
+    "durationSec": 3.264
+  },
+  {
+    "id": "dread-good-good-keep-feeding-it-rex-warped",
+    "group": "dread-warped",
+    "text": "Good... good. Keep feeding it.",
+    "voice": "rex-warped",
+    "file": "lines/dread-good-good-keep-feeding-it-rex-warped.mp3",
+    "durationSec": 5.64
+  },
+  {
+    "id": "dread-it-liked-that-one-rex",
+    "group": "dread",
+    "text": "It liked that one.",
+    "voice": "rex",
+    "file": "lines/dread-it-liked-that-one-rex.mp3",
+    "durationSec": 0.826
+  },
+  {
+    "id": "dread-it-liked-that-one-rex-warped",
+    "group": "dread-warped",
+    "text": "It liked that one.",
+    "voice": "rex-warped",
+    "file": "lines/dread-it-liked-that-one-rex-warped.mp3",
+    "durationSec": 2.649
+  },
+  {
+    "id": "dread-you-knew-you-picked-it-anyway-rex",
+    "group": "dread",
+    "text": "You knew. You picked it anyway.",
+    "voice": "rex",
+    "file": "lines/dread-you-knew-you-picked-it-anyway-rex.mp3",
+    "durationSec": 3.583
+  },
+  {
+    "id": "dread-you-knew-you-picked-it-anyway-rex-warped",
+    "group": "dread-warped",
+    "text": "You knew. You picked it anyway.",
+    "voice": "rex-warped",
+    "file": "lines/dread-you-knew-you-picked-it-anyway-rex-warped.mp3",
+    "durationSec": 6.031
+  }
+]

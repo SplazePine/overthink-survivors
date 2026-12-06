@@ -7,6 +7,7 @@ A 17+ parody survivors game from Splazetown. Renamed from Autistic Survivors on 
 This public repo is the playable GitHub Pages site. Slices are *PROPOSED*, not DONE. Slice 5.1 adds a painted world, fast music and a dread scale. Slice 5.0 explains each mechanic the first time it shows up (storybook tale pages); slices 4.1, 5.0 and 5.1 have sound (all coded; no narrator yet, narration is on hold); slices 1-4 are silent. Chrome or Edge work best.
 
 - **[YAY!s and Boos](https://splazepine.github.io/overthink-survivors/crowd-yay-boo-samples/)** — crowd cheers and jeers for the fanfare, from three Grok Voices (Eve, Ara, Rex) layered in code. Samples only; not in the game yet. Zagan (the narrator) was not used.
+- **[Reaction lines](https://splazepine.github.io/overthink-survivors/reaction-lines/)** — Eve, Ara and Rex as a peanut gallery on good and bad picks, plus quiet high-dread lines and a code-warped dread version. Samples for slice 5.2; not wired into a slice yet. Zagan was not used.
 
 ## Playable slices (newest first)
 

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction lines — Overthink Survivors</title>
+<meta name="description" content="Pick-reaction voice lines for Overthink Survivors: Eve, Ara and Rex as a cheeky peanut gallery, plus quiet dread takes. Samples for slice 5.2.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #07090d;
+    --panel: rgba(16, 14, 18, 0.92);
+    --line: rgba(194, 178, 164, 0.14);
+    --text: #f3ece4;
+    --muted: #c2b2a4;
+    --dim: rgba(194, 178, 164, 0.62);
+    --accent: #f4a15a;
+    --rose: #ff9b8b;
+    --green: #7ed9a8;
+    --violet: #b9a6ff;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    --serif: Georgia, "DejaVu Serif", "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  body {
+    min-height: 100%;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(244, 161, 90, 0.10), transparent 55%),
+      radial-gradient(700px 420px at 80% 8%, rgba(185, 166, 255, 0.08), transparent 50%),
+      linear-gradient(180deg, #0a0d13 0%, #07090d 40%, #05070a 100%);
+  }
+  a { color: inherit; }
+  .wrap { width: min(880px, calc(100% - 40px)); margin: 0 auto; padding-bottom: 72px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0 8px; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-name { font-size: 12px; letter-spacing: 0.2em; font-weight: 650; text-transform: uppercase; }
+  .badge {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+    color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px; font-weight: 650;
+  }
+  .badge b { color: var(--accent); font-weight: 750; }
+  .kicker { color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase; font-size: 11px; font-weight: 700; margin: 28px 0 14px; }
+  h1 { margin: 0 0 16px; font-size: clamp(36px, 6vw, 64px); line-height: 0.95; letter-spacing: -0.03em; }
+  .lede { max-width: 42rem; color: var(--muted); font-size: 17px; line-height: 1.55; margin: 0 0 14px; }
+  .quote { font-family: var(--serif); font-style: italic; font-size: 22px; color: #e9dccf; margin: 0 0 22px; font-weight: 500; }
+  .note { color: var(--dim); font-size: 13px; line-height: 1.55; margin: 0 0 8px; }
+  h2 { margin: 42px 0 8px; font-size: 22px; letter-spacing: -0.02em; }
+  h3 { margin: 22px 0 10px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); font-weight: 700; }
+  h2 .tag { margin-left: 10px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .section-lede { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 16px; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto auto;
+    align-items: center; gap: 10px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 12px 14px;
+  }
+  .row.playing { border-color: rgba(244, 161, 90, 0.55); box-shadow: 0 0 0 1px rgba(244, 161, 90, 0.2); }
+  .row.bad.playing { border-color: rgba(255, 155, 139, 0.55); box-shadow: 0 0 0 1px rgba(255, 155, 139, 0.2); }
+  .row.dread.playing { border-color: rgba(185, 166, 255, 0.55); box-shadow: 0 0 0 1px rgba(185, 166, 255, 0.2); }
+  .meta { min-width: 0; }
+  .title { font-weight: 700; font-size: 15px; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 2px; line-height: 1.4; }
+  .dur { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 12px; min-width: 4.5em; text-align: right; }
+  button {
+    font: inherit; cursor: pointer; border-radius: 999px;
+    padding: 8px 14px; font-weight: 700; letter-spacing: 0.02em;
+    border: 1px solid transparent; color: #1a1108; background: var(--accent);
+  }
+  button:hover { background: #ffb56f; }
+  button.stop { background: var(--rose); color: #2a1010; }
+  .voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 16px 0 8px; }
+  .vcard { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .vcard .name { font-weight: 800; font-size: 18px; }
+  .vcard .who { color: var(--accent); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .vcard p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .flags { margin: 0 0 16px; padding: 14px 16px; border-left: 3px solid var(--accent); color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .flags ul { margin: 8px 0 0; padding-left: 1.2em; }
+  .flags li { margin: 4px 0; }
+  footer { margin-top: 48px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  code { font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../">
+        <span class="brand-name">Overthink Survivors</span>
+      </a>
+      <span class="badge"><b>17+</b> Samples · for slice 5.2</span>
+    </header>
+
+    <p class="kicker">Pick reactions · Grok Voice</p>
+    <h1>Reaction lines</h1>
+    <p class="quote">A little peanut gallery, watching every pick.</p>
+    <p class="lede">Eve, Ara and Rex each say the approved good, bad and high-dread lines — 15 lines, 45 takes. Good picks get an excited, cheeky cheer. Bad picks get teased. At high dread the same three voices go quiet and creepy, and a coded warp lowers them, detunes them a little and puts them in a dark room.</p>
+    <p class="note">Splaze approved the line list and these three voices (t402s1546). Zagan is reserved as the narrator and is not used. The YAYs and Boos stay out of this set. These files are for slice 5.2 to wire from <code>manifest.json</code>; this page does not change any slice folder.</p>
+    <p class="note">I cannot hear the files. Levels, lengths and whether a take is silent are measured. Whether a line sounds excited, teasing or flat is for your ears.</p>
+
+    <h2>The three voices</h2>
+    <p class="section-lede">The same three as the crowd samples, kept as a small peanut gallery rather than a stadium. Two women and one man, high / warm / low.</p>
+    <div class="voices">
+      <div class="vcard">
+        <div class="who">Female · energetic</div>
+        <div class="name">Eve</div>
+        <p>Bright and high — the one most likely to sound like a cheer or a poke.</p>
+      </div>
+      <div class="vcard">
+        <div class="who">Female · warm</div>
+        <div class="name">Ara</div>
+        <p>A softer timbre than Eve, so the second voice isn’t a copy of the first.</p>
+      </div>
+      <div class="vcard">
+        <div class="who">Male · confident</div>
+        <div class="name">Rex</div>
+        <p>Lower body in a compliment or a tease, so the gallery doesn’t sound like one person.</p>
+      </div>
+    </div>
+
+    <h2>Good picks <span class="tag">excited</span></h2>
+    <p class="section-lede">Lively and cheeky. Speech tags are <span style="font-family:monospace">loud</span>, <span style="font-family:monospace">higher-pitch</span> or <span style="font-family:monospace">emphasis</span>, with a slightly quicker speed.</p>
+    <div class="list" id="good"></div>
+
+    <h2>Bad picks <span class="tag">teasing</span></h2>
+    <p class="section-lede">A wince, a poke, a knowing aside. “Oh no.” starts with a <span style="font-family:monospace">[chuckle]</span>. The slower lines use <span style="font-family:monospace">slow</span> or <span style="font-family:monospace">soft</span>.</p>
+    <div class="list" id="bad"></div>
+
+    <h2>High dread <span class="tag">creepy and quiet</span></h2>
+    <p class="section-lede">The same approved words, whispered and slowed. Clean takes first, then a code-warped copy of each (lower, a bit detuned, reverby). The warp is DSP only — no extra API calls.</p>
+    <h3>Clean whispers</h3>
+    <div class="list" id="dread"></div>
+    <h3>Code-warped</h3>
+    <div class="list" id="dread-warped"></div>
+
+    <h2>What the measurements say</h2>
+    <div class="flags">
+      <p>All 45 requests returned valid MP3s. None were silent. Leading and trailing pad from the API (usually 0.11–0.30s, longer on a few whispers) is trimmed here. Speech tags were not spoken as words — if they had been, the files would be much longer than the spoken line.</p>
+      <ul>
+        <li><b>The chuckle worked.</b> “Oh no.” lasts 1.48–1.66s across all three voices, longer than a bare two-word line, so <span style="font-family:monospace">[chuckle]</span> added a prefix the way <span style="font-family:monospace">[laugh]</span> did on the YAY takes.</li>
+        <li><b>Eve’s “Mmm. We’ll see.”</b> is the longest take in that trio (2.81s, against Ara 2.29s and Rex 1.93s). Peak and loudness are healthy, so this is probably a drawn-out “Mmm” under <span style="font-family:monospace">slow</span>, not a spoken tag. Worth a listen in case it feels sleepy.</li>
+        <li><b>“It liked that one.”</b> Ara and Rex are short, tight whispers (0.81s and 0.83s). Eve is almost twice as long (1.51s). None are silent; the short two are just barely under a conservative duration floor, not failures.</li>
+        <li><b>“Bold. Stupid, but bold.”</b> is long on purpose-looking deliveries (2.22–2.65s) with a bright spectrum, consistent across the three voices — likely a beat between the two sentences.</li>
+        <li><b>Ara’s longer dread whispers</b> have a very high crest (a loud peak over a quiet body). After matching the peak they may still sound thinner than Eve or Rex. Ears will settle that.</li>
+      </ul>
+    </div>
+
+    <footer>
+      <p>1,785 characters sent to xAI TTS this job, about $0.0268 at $15 per 1M characters, under the $0.05 cap. No ElevenLabs. Zagan was not used. Voices: Eve, Ara, Rex.</p>
+      <p>Work folder: <code>04-builds/reaction-lines/</code>. Trimmed takes and warped copies in <code>lines/</code>. The manifest the slice can wire is <code>manifest.json</code> (54 entries: 45 clean takes + 9 warped). These samples are not wired into a slice by this page.</p>
+      <p><a href="../">Back to the play site</a> · <a href="../crowd-yay-boo-samples/">YAY!s and Boos</a> · <a href="../audio-samples/">Narrator and other audio samples</a> · <a href="../slices/m1-slice-5-1/">Play slice 5.1</a></p>
+    </footer>
+  </div>
+  <script>
+    const DATA = {"good": [{"slug": "good-job", "group": "good", "title": "Good job!", "sub": "Wrapped in <loud>, speed 1.15.", "durs": ["0.93s", "0.95s", "0.71s"], "warped": false}, {"slug": "nice-pick-mate", "group": "good", "title": "Nice pick, mate!", "sub": "Wrapped in <loud>, speed 1.12.", "durs": ["1.07s", "0.95s", "0.78s"], "warped": false}, {"slug": "ooh-clever", "group": "good", "title": "Ooh, clever.", "sub": "Wrapped in <higher-pitch>, speed 1.10.", "durs": ["1.00s", "0.85s", "0.95s"], "warped": false}, {"slug": "now-thats-a-choice", "group": "good", "title": "Now that's a choice.", "sub": "Wrapped in <emphasis>, speed 1.08.", "durs": ["1.20s", "1.25s", "1.20s"], "warped": false}, {"slug": "look-at-you-go", "group": "good", "title": "Look at you go!", "sub": "Wrapped in <loud>, speed 1.15.", "durs": ["1.30s", "1.20s", "0.86s"], "warped": false}, {"slug": "smart-very-smart", "group": "good", "title": "Smart. Very smart.", "sub": "Wrapped in <emphasis>, speed 1.05.", "durs": ["1.53s", "1.53s", "1.49s"], "warped": false}], "bad": [{"slug": "oh-no", "group": "bad", "title": "Oh no.", "sub": "[chuckle] then the line, speed 0.98. Longer than a plain Oh no, so the chuckle tag did something.", "durs": ["1.48s", "1.51s", "1.66s"], "warped": false}, {"slug": "why-would-you-pick-that", "group": "bad", "title": "Why would you pick that?", "sub": "Wrapped in <emphasis>, speed 1.00.", "durs": ["1.18s", "1.19s", "1.14s"], "warped": false}, {"slug": "youre-gonna-regret-that", "group": "bad", "title": "You're gonna regret that...", "sub": "Wrapped in <slow>, speed 0.92.", "durs": ["1.87s", "1.53s", "1.38s"], "warped": false}, {"slug": "bold-stupid-but-bold", "group": "bad", "title": "Bold. Stupid, but bold.", "sub": "Wrapped in <emphasis>, speed 1.00. The longest bad line — probably a beat between the two sentences.", "durs": ["2.56s", "2.65s", "2.22s"], "warped": false}, {"slug": "oh-i-wouldnt-have", "group": "bad", "title": "Oh, I wouldn't have.", "sub": "Wrapped in <soft>, speed 0.95.", "durs": ["1.45s", "1.05s", "1.07s"], "warped": false}, {"slug": "mmm-well-see", "group": "bad", "title": "Mmm. We'll see.", "sub": "Wrapped in <slow>, speed 0.92. Eve's take is the longest of the set (2.81s); worth a listen.", "durs": ["2.81s", "2.29s", "1.93s"], "warped": false}], "dread": [{"slug": "good-good-keep-feeding-it", "group": "dread", "title": "Good... good. Keep feeding it.", "sub": "Whisper + slow, speed 0.80.", "durs": ["3.88s", "3.40s", "3.26s"], "warped": false}, {"slug": "it-liked-that-one", "group": "dread", "title": "It liked that one.", "sub": "Whisper + lower-pitch, speed 0.82. Eve is longer than Ara and Rex; those two are short, tight whispers.", "durs": ["1.51s", "0.81s", "0.83s"], "warped": false}, {"slug": "you-knew-you-picked-it-anyway", "group": "dread", "title": "You knew. You picked it anyway.", "sub": "Whisper + slow, speed 0.80.", "durs": ["3.97s", "2.95s", "3.58s"], "warped": false}], "dreadWarped": [{"slug": "good-good-keep-feeding-it", "group": "dread", "title": "Good... good. Keep feeding it.", "sub": "Lower, a slight left/right detune, and a dark room. No extra TTS.", "durs": ["6.39s", "5.81s", "5.64s"], "warped": true}, {"slug": "it-liked-that-one", "group": "dread", "title": "It liked that one.", "sub": "Lower, a slight left/right detune, and a dark room. No extra TTS.", "durs": ["3.48s", "2.63s", "2.65s"], "warped": true}, {"slug": "you-knew-you-picked-it-anyway", "group": "dread", "title": "You knew. You picked it anyway.", "sub": "Lower, a slight left/right detune, and a dark room. No extra TTS.", "durs": ["6.51s", "5.25s", "6.03s"], "warped": true}]};
+    const current = { audio: null, btn: null, row: null };
+    function stopAll() {
+      if (current.audio) { current.audio.pause(); current.audio = null; }
+      if (current.btn) { current.btn.textContent = "Play"; current.btn.classList.remove("stop"); }
+      if (current.row) current.row.classList.remove("playing");
+      current.btn = current.row = null;
+    }
+    function playFile(row, btn, src) {
+      if (current.btn === btn && current.audio) { stopAll(); return; }
+      stopAll();
+      current.row = row; current.btn = btn;
+      row.classList.add("playing");
+      btn.textContent = "Stop"; btn.classList.add("stop");
+      const a = new Audio(src);
+      current.audio = a;
+      a.addEventListener("ended", () => { if (current.audio === a) stopAll(); });
+      a.addEventListener("error", () => { btn.textContent = "Missing"; });
+      a.play();
+    }
+    function render(section, items, kind) {
+      const host = document.getElementById(section);
+      items.forEach((it) => {
+        const row = document.createElement("div");
+        row.className = "row " + kind;
+        row.innerHTML = '<div class="meta"><div class="title"></div><div class="sub"></div></div><div class="dur"></div><div class="btns"></div>';
+        row.querySelector(".title").textContent = it.title;
+        row.querySelector(".sub").textContent = it.sub;
+        row.querySelector(".dur").textContent = it.dur;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Play";
+        btn.addEventListener("click", () => playFile(row, btn, it.file));
+        row.querySelector(".btns").appendChild(btn);
+        host.appendChild(row);
+      });
+    }
+    const names = ["Eve","Ara","Rex"];
+    const voices = ["eve","ara","rex"];
+    function expand(group, items) {
+      const out = [];
+      items.forEach((it) => {
+        voices.forEach((v, i) => {
+          const file = it.warped
+            ? ("lines/dread-" + it.slug + "-" + v + "-warped.mp3")
+            : ("lines/" + it.group + "-" + it.slug + "-" + v + ".mp3");
+          out.push({
+            file,
+            title: "“" + it.title + "” — " + names[i] + (it.warped ? " · warped" : ""),
+            sub: it.sub,
+            dur: it.durs[i]
+          });
+        });
+      });
+      return out;
+    }
+    render("good", expand("good", DATA.good), "good");
+    render("bad", expand("bad", DATA.bad), "bad");
+    render("dread", expand("dread", DATA.dread), "dread");
+    render("dread-warped", expand("dread", DATA.dreadWarped), "dread");
+  </script>
+</body>
+</html>
