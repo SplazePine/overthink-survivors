@@ -470,7 +470,7 @@ function render() {
   g.screens.draw(ctx, { view: L.v });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // title + mode banner
-  text("AUTISTIC SURVIVORS", 28 * K, 20 * K, 15 * K, "rgba(246,237,228,0.55)", { weight: "700" });
+  text("OVERTHINK SURVIVORS", 28 * K, 20 * K, 15 * K, "rgba(246,237,228,0.55)", { weight: "700" });
   text("The Butcher  \u00b7  Meat Locker  \u00b7  slice 3: choices", 28 * K, 40 * K, 13 * K, "rgba(194,178,164,0.6)", { weight: "500" });
   drawPanel(hud, time);
   const modeTxt = turn ? "FROZEN  \u00b7  TURN " + (st.turn + 1) : "FREE WALK";

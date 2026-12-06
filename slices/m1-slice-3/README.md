@@ -1,4 +1,4 @@
-# Autistic Survivors — Milestone 1, slice 3: CHOICES (PROPOSED, not DONE)
+# Overthink Survivors — Milestone 1, slice 3: CHOICES (PROPOSED, not DONE)
 
 Splaze (pt334u, Dec 6, 2026): *"lets have several decisions, not just at lvl up. Just like traditional survivors games when you lvl up the 3 cards
 come up and you make a choice, except this game is all about those choices."* This slice keeps the slice 2 fight (the Butcher, the Sausage Link

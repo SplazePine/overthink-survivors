@@ -1,4 +1,4 @@
-# Autistic Survivors — Milestone 1, slice 2: the Butcher vs the Sausage Link and the Three Blind Mice (PROPOSED, not DONE)
+# Overthink Survivors — Milestone 1, slice 2: the Butcher vs the Sausage Link and the Three Blind Mice (PROPOSED, not DONE)
 
 Splaze picked this slice ("go slice 2", with the Blind Mice and melee reach) and asked for **bigger, fewer tiles** (t331u,
 Dec 6, 2026). Slice 1 is untouched, in `../m1-slice-1-butcher-one-creature/`. Only Splaze calls it DONE or keeps it.

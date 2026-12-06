@@ -1,4 +1,4 @@
-# Autistic Survivors — Milestone 1, slice 1: the Butcher vs one Sausage Link (PROPOSED, not DONE)
+# Overthink Survivors — Milestone 1, slice 1: the Butcher vs one Sausage Link (PROPOSED, not DONE)
 
 This is the first small playable slice of Milestone 1. Splaze said "go" (t329u, Dec 6, 2026, 1:46 AM CST), working to his rhythm:
 "build a little and then tweak". Only Splaze calls it DONE or keeps it.

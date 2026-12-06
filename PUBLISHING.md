@@ -1,9 +1,9 @@
-# Publishing Autistic Survivors
+# Publishing Overthink Survivors
 
-The live site is the `main` branch of [SplazePine/autistic-survivors](https://github.com/SplazePine/autistic-survivors), served by GitHub Pages from the repository root.
+The live site is the `main` branch of [SplazePine/overthink-survivors](https://github.com/SplazePine/overthink-survivors), served by GitHub Pages from the repository root.
 
-- **Repo:** https://github.com/SplazePine/autistic-survivors
-- **Play:** https://splazepine.github.io/autistic-survivors/
+- **Repo:** https://github.com/SplazePine/overthink-survivors
+- **Play:** https://splazepine.github.io/overthink-survivors/
 - **Local working copy:** `/workspace/newmann/game-studies/autistic-survivors/05-site/`
 
 Do not edit the folders under `04-builds/`. Those are the built slices. Copy from them into this site folder, then push.
