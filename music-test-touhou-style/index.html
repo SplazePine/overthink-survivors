@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hooks Look Back — Touhou-style test — Overthink Survivors</title>
+<meta name="description" content="One original Touhou-style test song for Overthink Survivors. A side test, not a replacement for the slice 5.1 music, and not a cover of any ZUN tune.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#07090d; --panel:rgba(16,14,18,.92); --line:rgba(194,178,164,.14); --text:#f3ece4; --muted:#c2b2a4; --dim:rgba(194,178,164,.62); --accent:#f4a15a; --rose:#ff9b8b; --green:#7ed9a8; --violet:#b9a6ff; --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif; --serif:Georgia,"DejaVu Serif","Times New Roman",serif; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:var(--font); }
+  body { min-height:100%; background: radial-gradient(900px 500px at 50% -10%, rgba(244,161,90,.10), transparent 55%), radial-gradient(700px 420px at 85% 8%, rgba(185,166,255,.08), transparent 55%), linear-gradient(180deg,#0a0d13 0%,#07090d 40%,#05070a 100%); }
+  a { color:var(--accent); }
+  .wrap { width:min(820px, calc(100% - 40px)); margin:0 auto; padding-bottom:72px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0 8px; gap:16px; }
+  .brand { font-size:12px; letter-spacing:.2em; font-weight:650; text-transform:uppercase; text-decoration:none; color:var(--text); }
+  .badge { border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:6px 10px; border-radius:999px; font-weight:650; }
+  .badge b { color:var(--accent); }
+  .kicker { color:var(--accent); letter-spacing:.22em; text-transform:uppercase; font-size:11px; font-weight:700; margin:28px 0 14px; }
+  h1 { margin:0 0 16px; font-size:clamp(34px,5.4vw,58px); line-height:.98; letter-spacing:-.03em; }
+  h2 { margin:40px 0 8px; font-size:22px; letter-spacing:-.02em; }
+  .lede { max-width:46rem; color:var(--muted); font-size:17px; line-height:1.55; margin:0 0 18px; }
+  p, li { color:var(--muted); font-size:15px; line-height:1.6; }
+  .note { color:var(--dim); font-size:13px; line-height:1.55; }
+  .player { margin:22px 0 8px; padding:18px 18px 16px; background:var(--panel); border:1px solid var(--line); border-radius:18px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  button { font:inherit; cursor:pointer; border-radius:999px; padding:8px 14px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); font-weight:650; }
+  button:hover { border-color:rgba(244,161,90,.45); background:rgba(244,161,90,.10); }
+  button.primary { background:var(--accent); color:#1a1108; border-color:transparent; }
+  button.primary:hover { background:#ffb56f; }
+  button.on { border-color:rgba(244,161,90,.7); color:var(--accent); }
+  .time { margin-left:auto; color:var(--dim); font-variant-numeric:tabular-nums; font-size:13px; }
+  .rail { position:relative; height:18px; margin:16px 0 6px; }
+  .rail .bar { position:absolute; left:0; right:0; top:6px; height:6px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .rail .fill { height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--rose)); }
+  .rail input { position:absolute; inset:0; width:100%; margin:0; opacity:0; cursor:pointer; }
+  .marks { position:absolute; inset:0; pointer-events:none; }
+  .mark { position:absolute; top:0; width:2px; height:18px; background:rgba(194,178,164,.35); transform:translateX(-1px); }
+  .mark.loop { background:var(--green); width:3px; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 14px; margin:8px 0 0; }
+  .legend button { padding:4px 8px; font-size:12px; font-weight:600; letter-spacing:.02em; background:transparent; }
+  .legend button.now { color:var(--accent); border-color:rgba(244,161,90,.5); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); color:var(--muted); }
+  th { color:var(--dim); font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+  .facts { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0; }
+  @media (max-width:640px){ .facts{ grid-template-columns:1fr 1fr; } }
+  .fact { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  .fact b { display:block; color:var(--dim); font-size:11px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:4px; }
+  .fact span { color:var(--text); font-size:16px; font-weight:650; }
+  .warn { margin:16px 0; padding:14px 16px; border-left:3px solid var(--violet); background:rgba(185,166,255,.06); border-radius:0 12px 12px 0; }
+  .warn p { color:#e6e0f6; }
+  footer { margin-top:48px; color:var(--dim); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">Overthink Survivors</a>
+    <span class="badge">Side test · <b>not</b> the 5.1 music</span>
+  </header>
+
+  <p class="kicker">Music test · Touhou style</p>
+  <h1>The Hooks Look Back</h1>
+  <p class="lede">One original song, coded for this game, written in a Touhou Project style. Fast piano lead, octave-pumping bass, busy arpeggios, a soaring chorus and a key lift. A music-box countermelody and toy bells keep it in the Overthink Survivors family. This is a side test, not a replacement for the slice 5.1 fast music, and not a cover of any ZUN tune.</p>
+
+  <div class="player" id="player">
+    <div class="row">
+      <button class="primary" id="play" type="button">Play</button>
+      <button id="loop" type="button" title="Play the intro once, then loop from the A section">Loop from A</button>
+      <button id="toA" type="button">Jump to A</button>
+      <span class="time" id="clock">0:00 / 1:12</span>
+    </div>
+    <div class="rail">
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div class="marks" id="marks"></div>
+      <input id="seek" type="range" min="0" max="72" step="0.01" value="0" aria-label="Seek">
+    </div>
+    <div class="legend" id="legend"></div>
+    <audio id="audio" src="the-hooks-look-back.mp3" preload="auto"></audio>
+  </div>
+  <p class="note">Loop from A starts the song at 0:00, then when it reaches the end it jumps to 0:12, the start of the A section, so the intro plays once. I cannot hear this; levels and timing were checked by measurement, not by ear. You may want to turn it up a little: it measures at −17.1 LUFS, with headroom rather than a loud master.</p>
+
+  <div class="facts">
+    <div class="fact"><b>Length</b><span>72.0 s</span></div>
+    <div class="fact"><b>Tempo</b><span>160 bpm</span></div>
+    <div class="fact"><b>Key</b><span>D minor → E minor</span></div>
+    <div class="fact"><b>Loop point</b><span>12.0 s</span></div>
+  </div>
+
+  <h2>Structure</h2>
+  <table>
+    <thead><tr><th>Section</th><th>Time</th><th>Key</th></tr></thead>
+    <tbody>
+      <tr><td>Intro</td><td>0:00 – 0:12</td><td>D minor, music box first, drums build</td></tr>
+      <tr><td>A section</td><td>0:12 – 0:24</td><td>D minor, i–VI–VII. The loop lands here.</td></tr>
+      <tr><td>B section</td><td>0:24 – 0:36</td><td>D minor, brighter turns, climb into the chorus</td></tr>
+      <tr><td>Chorus</td><td>0:36 – 0:48</td><td>D minor, i–VI–III–VII, a soaring high D then F</td></tr>
+      <tr><td>Interlude</td><td>0:48 – 0:54</td><td>A short breather, then a run up into the lift</td></tr>
+      <tr><td>Chorus, key lift</td><td>0:54 – 1:06</td><td>E minor, a whole step up, same shape</td></tr>
+      <tr><td>Turnaround</td><td>1:06 – 1:12</td><td>Walks back to A, the dominant of D minor, ready to loop</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Style traits in this test</h2>
+  <ul>
+    <li>Fast 160 bpm drive, in the usual Touhou 150–170 range.</li>
+    <li>A strong, ornamented piano lead with 16th-note runs and grace notes, doubled in the choruses by a trumpet-like synth.</li>
+    <li>A driving octave-pumping bass, low then high, on every eighth note.</li>
+    <li>Busy plucked arpeggios and a bowed string pad (the pad pulses in the choruses).</li>
+    <li>Punchy drums: four-on-the-floor kick, snare on 2 and 4, hats, crashes, and tom builds into the big sections.</li>
+    <li>Minor-key dramatic chords (i–VI–VII and i–VI–III–VII) and a last-chorus key lift.</li>
+    <li>An Overthink Survivors flavor: a music-box countermelody and a toy-bell layer, using the same coded tine as the rest of the game’s music.</li>
+  </ul>
+
+  <div class="warn">
+    <p><b>Original, and checked by measurement, not by ear.</b> The melody, chords and arrangement were written for this test. They aim at general style traits only. Nothing here is a copy or reconstruction of a ZUN piece. The file is 72.00 seconds at a measured 160.00 bpm, peak 0.800, true peak −1.9 dBFS, integrated loudness −17.1 LUFS. Whether it actually <i>feels</i> like a Touhou song is for you to judge.</p>
+  </div>
+
+  <p class="note">100% coded in Python from sines, noise and filters, extending the slice 5.1 synth. No recorded samples and no outside instruments. ffmpeg only packed the WAV into this MP3. The current fast music-box for slice 5.1 is unchanged.</p>
+
+  <footer>Overthink Survivors · Touhou-style music test · side test only.</footer>
+</div>
+<script>
+const SECTIONS = [
+  { id:"intro", name:"Intro", t:0, end:12 },
+  { id:"A", name:"A section", t:12, end:24 },
+  { id:"B", name:"B section", t:24, end:36 },
+  { id:"chorus", name:"Chorus", t:36, end:48 },
+  { id:"interlude", name:"Interlude", t:48, end:54 },
+  { id:"chorus2", name:"Chorus lift", t:54, end:66 },
+  { id:"turn", name:"Turnaround", t:66, end:72 },
+];
+const LOOP = 12;
+const DUR = 72;
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("play");
+const loopBtn = document.getElementById("loop");
+const toA = document.getElementById("toA");
+const clock = document.getElementById("clock");
+const fill = document.getElementById("fill");
+const seek = document.getElementById("seek");
+const marks = document.getElementById("marks");
+const legend = document.getElementById("legend");
+let loopFromA = false, seeking = false;
+
+SECTIONS.forEach((s) => {
+  const m = document.createElement("div");
+  m.className = "mark" + (s.t === LOOP ? " loop" : "");
+  m.style.left = (s.t / DUR * 100) + "%";
+  marks.appendChild(m);
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = s.name;
+  b.addEventListener("click", () => { audio.currentTime = s.t; if (audio.paused) audio.play(); sync(); });
+  legend.appendChild(b);
+  s.btn = b;
+});
+
+function fmt(t) {
+  t = Math.max(0, Math.min(DUR, t));
+  const m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return m + ":" + String(s).padStart(2, "0");
+}
+function sync() {
+  const t = audio.currentTime || 0;
+  if (!seeking) {
+    fill.style.width = (t / DUR * 100) + "%";
+    seek.value = t;
+  }
+  clock.textContent = fmt(t) + " / 1:12";
+  playBtn.textContent = audio.paused ? "Play" : "Pause";
+  SECTIONS.forEach((s) => s.btn.classList.toggle("now", t >= s.t && t < s.end));
+  if (loopFromA && !audio.paused && t >= DUR - 0.07) {
+    audio.currentTime = LOOP;
+  }
+}
+function toggle() {
+  if (audio.paused) audio.play(); else audio.pause();
+  sync();
+}
+playBtn.addEventListener("click", toggle);
+loopBtn.addEventListener("click", () => {
+  loopFromA = !loopFromA;
+  loopBtn.classList.toggle("on", loopFromA);
+  audio.loop = false;
+});
+toA.addEventListener("click", () => { audio.currentTime = LOOP; if (audio.paused) audio.play(); sync(); });
+seek.addEventListener("input", () => { seeking = true; fill.style.width = (seek.value / DUR * 100) + "%"; clock.textContent = fmt(+seek.value) + " / 1:12"; });
+seek.addEventListener("change", () => { audio.currentTime = +seek.value; seeking = false; sync(); });
+audio.addEventListener("timeupdate", sync);
+audio.addEventListener("play", sync);
+audio.addEventListener("pause", sync);
+audio.addEventListener("ended", () => {
+  if (loopFromA) { audio.currentTime = LOOP; audio.play(); }
+  sync();
+});
+setInterval(sync, 80);
+</script>
+</body>
+</html>
