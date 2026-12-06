@@ -8,6 +8,7 @@ This public repo is the playable GitHub Pages site. Slices are *PROPOSED*, not D
 
 ## Playable slices (newest first)
 
+- **[Slice 3.2 — Cartoon cards & new HUD](https://splazepine.github.io/overthink-survivors/slices/m1-slice-3-2/)** — every card painted in the bold modern cartoon style (35 paintings of the same mustached Butcher: 33 picks + Cleave + Skewer), a gain | cost icon row and thread seal on every card, HP as a rail of hanging meat, breath as a butcher's scale dial. Same rules.
 - **[Slice 3.1 — Polish](https://splazepine.github.io/overthink-survivors/slices/m1-slice-3-1/)** — a title screen, rewritten cards with flavor lines and costs that tangle threads, juice (hit flash, shake, damage numbers, wind-ups, freeze beat, card deals) and a new look (lamp and rim light, floor mist).
 - **[Slice 3 — Choices](https://splazepine.github.io/overthink-survivors/slices/m1-slice-3/)** — three-card picks at six moments in a fight, plus threads (the hooded shadow, on credit, Hold the knife) and the web (M).
 - **[Slice 2 — The Blind Mice](https://splazepine.github.io/overthink-survivors/slices/m1-slice-2/)** — a 9×6 locker with bigger tiles, melee-only strikes, and the Three Blind Mice, who follow the tile you just left.
