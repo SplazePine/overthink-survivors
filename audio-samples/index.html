@@ -102,6 +102,10 @@
     <p class="lede">These are first samples for Splaze to hear, not the finished bank. The narrator is Grok Voice (xAI text-to-speech). Every sound effect, the music box, and the fanfare ladder are written in code — no ElevenLabs, no library sounds, no outside audio tools.</p>
     <p class="note">PROPOSED samples, not done, not in the playable slices yet. Press a Play button (audio starts after a click). Playing one clip stops the last. “From code” live-plays the Web Audio recipe; the file button is the rendered take.</p>
 
+    <h2>Zagan: narrator pick <span class="tag">Splaze · t374u</span></h2>
+    <p class="section-lede">Zagan is the narrator pick. The clean take is the existing title-line sample, not a new API call. The three dread versions are a code-only pass on that same file: Room 1 barely off, Room 2 lower and echoing, Room 3 dragging with a detuned double voice and the spring winding down. The full narrator script is waiting on approval before any new lines are generated.</p>
+    <div class="list" id="zagan"></div>
+
     <h2>Narrator <span class="tag">Grok Voice</span></h2>
     <p class="section-lede">Title line in all five public voices, styled like a grandparent reading a bedtime story that is going wrong: a pause, then a whisper on “It will remember.” For the two voices that feel closest to that, a real card rhyme from slice 4 — Count to Three: “One for the knife, two for the floor, three for the thing behind the door.”</p>
     <div class="rank">
@@ -423,6 +427,14 @@
         }
 ];
 
+    const ZAGAN = [
+        { file: "narrator/title-zagan.mp3", title: "Zagan — clean (title)", sub: "The existing title-line take. No warp. This is the voice.", dur: "4.0s" },
+        { file: "narrator/title-zagan-room1.mp3", title: "Zagan — Room 1 dread", sub: "Barely off: slight pitch drift, faint music-box crackle.", dur: "4.0s" },
+        { file: "narrator/title-zagan-room2.mp3", title: "Zagan — Room 2 dread", sub: "Lower pitch, a little warble, a small room echo.", dur: "4.2s" },
+        { file: "narrator/title-zagan-room3.mp3", title: "Zagan — Room 3 dread", sub: "Dragging, a detuned double voice, the spring winding down at the end.", dur: "4.7s" }
+    ];
+
+    render("zagan", ZAGAN);
     render("narrator", ITEMS.narrator);
     render("voices-female", VOICES_FEMALE);
     render("voices-male", VOICES_MALE);
