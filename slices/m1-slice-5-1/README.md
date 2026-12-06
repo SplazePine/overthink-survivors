@@ -1,0 +1,196 @@
+# Overthink Survivors — M1 slice 5.1: dread, paint and fast music (PROPOSED, not DONE)
+
+Slice 5.1 is slice 5.0 plus three things. Splaze picked them on card t385s1479:
+
+1. **A painted world.** The three rooms are painted in the Floor B style: a dark slate floor and its own walls for each room. The Butcher, the mice, the Sausage Link and the Shadow are painted cutouts moved by code. They squash and stretch, bob, lunge when they hit and flinch when they are hit. The Shadow has a pale rim light. Every info layer is still drawn by code on top of the paint: plans, striped hit blocks, SAFE / LOOT, the trail, labels and the HP rail. It reads in all 3 rooms at 1280x720 and 1920x1080.
+2. **The dread dial.** One number from 0 to 10 that **only choices move**; time never moves it. A small hanging **spring scale** shows it on the left wall above the breath dial. The HUD did not move. The scale has a red floor tick, a flicker when the floor bumps, and small "+0.3" pops. Two first-time tales explain the scale and the floor bump. (See "What dread does now" below.)
+3. **Fast music.** In rooms, the music box is a **live scheduler** that plans 2 beats at a time from the game state. The melody is the same 4.1 waltz at 176 bpm, 2x the 88 bpm title. Free walk plays the full arrangement. A frozen turn or an open card screen plays the riff plus a tick. When the Shadow is 2 steps away or closer, or breath is 1 or less in a turn, the music goes **urgent** at about 200 bpm, 2.28x the title, with 16th hats. The dial adds detune, tempo drag, dropped and wrong notes, and a broken-spring wind-down. The wave break plays the slow sad waltz, and the title keeps the clean music box.
+
+## What dread does now (dial 0-10)
+| | Storybook 0-3 | Off 3-6 | Spoiled 6-8.5 | Dread 8.5-10 |
+|---|---|---|---|---|
+| **Moves it** | each card's own value (dark +0.1 to +0.5, feeding or bargaining with the shadow +0.3, kind picks -0.1 to -0.2); Hold the Knife +0.1; a chain pulled to 3 +0.3; a combo +0.6 (x3) / +1.0 (x4), It Fights for You +0.4 more; a debt paid to 0 -0.3; a room cleared without a hit -0.4 | same | same | same |
+| **Limits** | Room 1 ceiling 2.5 | door into Room 2: floor 3, ceiling 6 | door into Room 3: floor 6, ceiling 9.5; level 6 also sets a floor of 6 | |
+| **Nudge** | after 3 picks in a room, below 1.5 / 4.5 / 7 (Room 1 / 2 / 3): every pick deals one dark card | | | |
+| **World tint** | clean paint (the tint starts at 1) | the paint loses colour and light bit by bit | about 35% less colour, about 20% darker; ash mixes into the fanfare pops | down to 50% colour, 70% light, hue turned 16°; all ash at 9 |
+| **Music** | clean | detune 8-25 cents, wow, timing wobble, slight drag | + one wrong note per pass, the waltz's own 3 notes drop out, bass and hats thin, about 168 bpm | + random misses, hats land late, detune 60-70 cents, a spring wind-down at the end of each pass, about 152-160 bpm |
+| **Fanfare** | clean | clean | T3 / T5 sour from 6.0; the last note dips from 3.0 (T2-T5) | from 8.5 the phrase stops one note early and the drum lands 0.12 s late |
+| **Card text** | the normal caption | "one word too many" lines | whispers in brackets; some names change ("Feed Him", "Count to Four"); numbers never change | the card speaks back about last time ("You fed me last time. I'm hungrier now."); cards you skipped say "You skipped this last time. It noticed." |
+| **Shadow** | as 5.0 | as 5.0 | a held pick that comes back moves it 1 step closer; it stands still when you do; its eyes rise when a card is open | + it wants a pick at 2 steps (not 1); every combo except It Fights for You brings it 1 closer; it copies your steps 24 frames late and wears the Butcher's outline |
+| **Meter** | spring scale, number, tier word; the red floor tick; flicker plus "floor" pop when a door or level 6 bumps it | | | |
+
+## Bots: slice 5.1 vs 5.0 (Turn Checker Bot, seeds 1-3, whole 3-room runs; `results/`)
+| | 5.0 | 5.1 |
+|---|---|---|
+| pro full runs won | 3/3 | 3/3 (same turns and HP in every room) |
+| rookie full runs won | 1/3 | 1/3 (only change: seed 2 room 3 ends on 2 HP, was 4) |
+| idle full runs won | 0/3 | 0/3 |
+| per-room verdicts | all 3 rooms BEATABLE (pro 3/3, rookie 2/3) | all 3 rooms BEATABLE (pro 3/3, rookie 2/3) |
+| pro dial at room ends | (no dial) | Room 1: 1.2-2.2, Room 2: 4.2-6, Room 3: 9.5 (the ceiling) |
+
+Tuning note: a first try let the Shadow want a pick at 2 steps from Spoiled. That dropped the rookie from 1/3 full runs to 0/3, and the Room 3 pro check from 3/3 to 2/3. It now happens only at Dread (8.5+).
+
+## Shots (`shots/`)
+- Rooms at low and high dread, both sizes: `room1-low` (0) / `room1-high` (2.5), `room2-low` (3) / `room2-high` (6), `room3-low` (6) / `room3-high` (9.5), each `-1280x720` and `-1920x1080`. A **shot set-up carry** sets the starting dial, labelled here. The room's floor and ceiling still clamp it, and the pick leans light or dark.
+- Meter tales: `tale-dread-scale-*`, `tale-dread-floor-*`. The 5.0 tales are also there, plus free, turn, title, freeze, end, strike, combo, web, break, cleared and summary.
+
+## Run it / check it
+Open `index.html` (one file, works offline). Test: `bash verify.sh`. It needs node and a headless Chrome, and writes only to /tmp. Rebuild with `node tools/build.mjs`. The art is made by `../art-source/prep_world.py` from the Grok paints in `../art-source/raw/` and the step-1 cutouts.
+Shot modes: `#shot=room&room=N&dread=X&lean=low|high[&pick]`, `#shot=tale&tale=dread-scale` and the others.
+
+## Rules kept
+Book tools and the 18 blocks only. Every bit of glue is listed in GAPS.md. No Toolman proposal was built. No mesh, rig or image-to-3D. Art and music are 100% Grok tools plus code. No ElevenLabs, no narrator, no TTS. 17+: gore implied only, no sexual content, no real groups, no self-harm shown. Slice 5.0 and earlier were not edited.
+
+---
+
+# (history) Slice 5.0 README
+# Overthink Survivors — M1 slice 5.0: same game, new bones, and first-time tales (PROPOSED, not DONE)
+
+Slice 5.0 is slice 4.1 with two new things under it, and nothing else changed:
+
+1. **New bones: the decision signal and the decision web.** Every decision (a 3-card pick, a strike, a frozen-turn step, Hold the Knife, a combo, a room) is now one event shape sent through the Event system (block 13): an **offer** when it shows, **resolved** when you choose, and **world** for moments (the freeze, the first plan drawn, a thread appearing...). The decision web keeps a table of every thread tied to you (kind, tag, due point, which decision tied it and which settled it). The fanfare ladder T1-T5 now listens to the signal's weight instead of being called directly, and plays exactly the same as 4.1.
+2. **First-time tales.** The first time a mechanic shows up, a little storybook page (R2 painted art, cream card, red ribbon) explains it in one or two lines. The world waits while a page is up. **Any key or click turns the page; Esc skips** (two Esc skips in one run turn tales off). Every page is shown once per browser profile; the seen-flags are kept by the Save system (block 12). **Sound panel (O): Tales ON/OFF and Reset tales.**
+
+`src/slice-game.js` is byte-identical to slice 4's, so the rules, seeds, bot results and Replay codes are the same as slice 4 / 4.1. Tales are display only and are OFF for the bots, the Turn Checker, replays and the shot modes.
+
+Not in 5.0 (later rows of the sketch): the dread meter, threads coming back due, the pouch, new decision types, creature changes.
+
+## The 27 tales (slice 1-4.1 mechanics)
+| # | Mechanic (slice) | Trigger (first time) | Line | Art |
+|---|---|---|---|---|
+| 1 | Free walk (1) | world: the first frame of a run | Walk where you like. The locker is quiet, until something comes close enough to touch your circle. | push-on |
+| 2 | The freeze (1) | world: the first freeze (FREE to TURN) | When something steps too near, the whole room holds its breath. Now it is turns: one step for you, one for each of them. | hold-breath |
+| 3 | Breath (1) | resolved: the first frozen turn with a step | Every step costs a breath, and you only have six. Standing still or striking is free, and a quiet turn gives one back. | deep-breath |
+| 4 | Shown plans (1) | world: the first plan drawn | Everything shows what it means to do next. The red striped blocks are where it will hurt you when the turn ends. | bare-teeth |
+| 5 | Target and strike (1) | offer: the first strike screen | Pick who, then pick how. Every blow is a choice. | strike-cleave |
+| 6 | COUNTERS (1) | offer: the first strike card with COUNTERS | Some blows undo a plan. Hit it the right way and the thing it meant to do never happens. | strike-skewer |
+| 7 | Melee only (2) | world: the first Q with nothing beside you | The cleaver only reaches what is right next to you. Walk closer. It will let you. | lean-in |
+| 8 | The trail (2) | world: the first shown plan that "follows the trail" | The blind mice cannot see you. They follow where you have been, one little nose at a time. | cautious |
+| 9 | SAFE blocks (3) | world: the first SAFE block drawn | A green ringed block is safe. Nothing can hurt you there. For now. | hide |
+| 10 | LOOT blocks (3) | world: the first LOOT block drawn | Gold blocks hold something. Step on one and it asks you to choose. | cleaver-oil |
+| 11 | The 3-card pick (3) | offer: the first 3-card pick | Three cards. Take one. Every card gives something and costs something. The other two go back in the dark. | barter |
+| 12 | Stances (3) | offer: the first stance pick | How do you face it? Each way bends the next stretch of the fight, and costs a little. | steady |
+| 13 | Gems and XP (3) | resolved: the first kill pick taken (not held) | Gems fall when it dies. Gems are how you grow: every one you take fills the bar, and the bar becomes a level. | take-gems |
+| 14 | Level up (3) | offer: the first level-up pick | You are more than you were. Choose what you become. | whetstone |
+| 15 | Threads (the little seals) (3) | offer: the first card wearing a thread seal | The little seal on a card is a thread. Pull the same thread again and again, and it tightens. | twine |
+| 16 | The shadow (3) | world: the shadow first steps closer, or the first shadow pick | Something follows you, six steps back. Some choices bring it closer. When it reaches you, it takes two. | face |
+| 17 | Credit and locked cards (3) | offer: the first pick with a locked card while you owe | You took what you could not pay for, so the best card on every pick is locked until you pay. It keeps count. | salt-pouch |
+| 18 | Hold the Knife (3) | offer: the first pick with Hold the Knife | Not yet. Put the pick off a turn. It comes back stronger, with one more card, and the shadow steps one closer. Twice at most. | hold-knife |
+| 19 | Out of breath (3) | offer: the first gasp pick | You asked too much of your lungs. Everything has a price now. Choose how to pay it. | panic |
+| 20 | Steel yourself (3) | offer: the first Steel yourself pick | Every sixth frozen turn, the room asks how you face it again. | thick-apron |
+| 21 | The web (M) (3) | world: the first live thread appears | Something is tied to you now. Press M. Every thread tied to you hangs there, and it is all still yours. | lantern |
+| 22 | Chains and combos (4) | offer: the first pick with a COMBO card | Pull one thread three times and a combo joins your next pick. A fourth pull makes it bigger. Taking it unties the knot. | combo-streak |
+| 23 | Rooms and the carry (4) | resolved: the first room cleared | One room done. What you carry comes with you: your hurt, your debts, and whatever is behind you. | bolt |
+| 24 | The wave break (4) | offer: the first wave-break pick | Between rooms the door gives you two hearts and a full breath, then asks for a bargain. | wave-break |
+| 25 | Hoard's interest (4) | resolved: the first Hoard taken | What you hoard grows by half at the next break. So does what it costs. | hoard |
+| 26 | The Long Pause (4) | offer: the first take-2 pick | Not yet, not yet, now. This pick lets you take two. | combo-held |
+| 27 | Frenzy's bill (4) | world: the first breath tax after a frenzy | The frenzy is over. You pay for it in breath, as promised. | bite-tongue |
+
+A page shows the most important new thing, plus up to two more "Also new" lines when several are new at once. Never two pages back to back: 1 s of game time after a page closes (a new room starts fresh). World moments wait for that gap; a 3-card offer that is already gone is told the next time it shows.
+
+**Clean-profile order** (the scripted test player, seed 1 then on): Free walk (+ SAFE, LOOT) → The freeze (+ 3-card pick, Stances) → Shown plans (+ shadow, melee only) → The trail (+ web) → Strike → Gems (+ threads) → Steel yourself (+ breath, Hold the Knife) → Out of breath → Combos → COUNTERS → Long Pause → Rooms → Wave break → Hoard → Credit → Level up → Frenzy's bill (seed 5). Full list: `results/tales-order.txt`.
+
+## The decision signal (one shape)
+`{ id, phase: offer|resolved|world, kind, type, weight 1-5, hero, room, level, turn, offered, taken, skipped, shows, threads {born, pulled, settled, rotted, due}, dreadDelta, dreadAfter, tier, tags, stake, pouch, opportunity, tick, why, trigger, moved, quiet, text }`
+Weights: frozen-turn step / strike = T1; a pick (stance, kill, loot, gasp, shadow, steel) or Hold = T2; a level or wave-break pick = T3; a combo = T4; a room cleared / run won = T5. `dreadAfter` is 4.1's dread number (read only); `dreadDelta`, `tier`, `pouch`, `opportunity` are placeholders for 5.1+. Over the 9 bot runs: 943 decisions (T1 325, T2 115, T3 26, T4 28, T5 13).
+
+## Checks (`./verify.sh` — ALL PASS, 2026-12-06 CST)
+- tests/verify.mjs: pins (now 20 book files incl. Save system block 12), no Math.random(, audio only as coded glue, `slice-game.js` == slice 4, index.html == fresh Build and Export, Turn Checker verdicts, replay, all slice 1-4 rules, shots incl. tale cards, tales off in every harness.
+- tools/run-check.mjs + **tests/compare-4-1.mjs: bots identical to slice 4.1** (9 whole runs pro / rookie / idle x seeds 1-3, every room's outcome, turns, HP, end hash, Replay code; the 3 per-room verdicts) — `results/compare-4-1.txt`.
+- tests/audio.mjs (fanfare fed by the signal) and **tests/signal.mjs**: gameplay unchanged with the web + glue on one bus; the 5.0 play log equals 4.1's direct-call log (227 fanfares); signal shape and counts; web table; registry.
+- Headless Chrome: probe (0 page / console errors), live-cdp (title → Free walk tale → Space → play; room 1 → wave break → room 2), audio-cdp, and **tests/tales-cdp.mjs**: a clean profile sees all 27 tales exactly once with the right trigger (17 pages), none on 2 more runs, tales off = the same 13 rooms, Esc skips, the world waits in the real loop.
+
+## Shots
+Tale cards at 1280x720 and 1920x1080: `shots/tale-freeze-*`, `tale-strike-*`, `tale-hold-*`, `tale-shadow-*`, `tale-break-*`; in the real loop `tale-live-free-walk-1280x720.png`; the sound panel with the Tales row `audio-panel-run-1280x720.png`; normal play `free-*`, `turn-*`, `title-*` and the slice 4 set.
+
+## Play
+`index.html` (one self-contained file). WASD / arrows walk, Q strike, 1-4 pick, M web, O sound + tales, N mute. Add `#tales=off` to the address to play without tales, `#tales=on` to force them.
+
+---
+
+# Overthink Survivors — M1 slice 4.1: The Run + full coded audio (PROPOSED, not DONE)
+
+Slice 4.1 is slice 4 (3 rooms, wave breaks, thread combos) with **all the sound except the narrator**, which is on hold. Same rules, same seeds, same bot results (`src/slice-game.js` is byte-identical to slice 4's). Every sound is code (no recordings, no library sounds, no ElevenLabs, no TTS, no API calls). Audio starts after your first key press or click.
+
+**Sound controls:** `N` mutes, `O` (or the SOUND chip) opens Music and Effects sliders. The Voice slider is greyed out: "narrator coming later". Settings are saved in the browser. (`M` is still the web.)
+
+## What plays when
+| When | Sound |
+|---|---|
+| Walking | footsteps; the Sausage Link slithers (louder and panned as it nears); mice squeak |
+| Strike | cleaver whoosh then Cleave thunk; Skewer: whoosh then a stab; a mouse also squeaks as it is hit; a dodge swishes |
+| Taken a hit | hurt grunt (coded voice); Sausage lash crack, coil snap, mouse nibble; at 1-2 HP a low-breath gasp |
+| Kill | mouse death pop; Sausage Link splat |
+| The shadow | a low creeping step each time it closes in; its breath right behind you at 1 step |
+| A pick opens | card deal, then flip; a locked card thunks when you try it; Hold the Knife sheaths |
+| Freeze / thaw | freeze whoosh + ice crack; thaw drips |
+| Gems / level / combo | gem chime; level-up ding; combo sting when a combo joins your pick |
+| Door | creak and latch as you go through to the next room |
+| Dying / winning | death thud + sting; room cleared = T5 + a music-box sting; the run won = T5 + the full sting |
+
+## Fanfare on every decision (T1-T5) and its visual pop
+| Tier | Decision | Sound | Pop |
+|---|---|---|---|
+| T1 | a frozen-turn press; choosing a strike | tick + sparkle | sparkles at the Butcher |
+| T2 | a card pick; Hold the Knife | stamp + 3 brass notes | sparkles + a ring |
+| T3 | a level-up pick; the wave-break bargain | snare roll + 4-note brass | ring + confetti + small shake |
+| T4 | a combo card | roll + 9-note phrase + cymbal | pink double ring + confetti + flash + shake |
+| T5 | room cleared; run won | long roll + 13-note phrase + cymbal + chord | gold flash + a lot of confetti + rings + shake |
+As **dread** rises (room, shadow close, HP low, debt), T3 and T5 turn **soured** (flat notes, a held wrong chord) and the confetti turns to **ash**; the smaller tiers lean flat.
+
+## Music: a music-box waltz that spoils with dread
+Title: clean. Room 1: slightly off. Room 2: more detuned, slower, a missing note. Room 3: warped, dragging, the spring winds down at the end of each loop. Wave break: a slow sad version. The detune, wobble, tempo drag and dropped notes follow the live dread note by note.
+
+Details, which sound comes from block 9 (the frozen Audio System) and which from my own synth, and the honest limits are in `GAPS.md`. Tests: `./verify.sh` (adds `tests/audio.mjs` and `tests/audio-cdp.mjs`).
+
+---
+Below: the slice 4 README, unchanged.
+
+# Overthink Survivors — M1 slice 4: The Run (PROPOSED, not DONE)
+
+Built on slice 3.2 (Cartoon cards & new HUD) after Splaze agreed to both proposed directions (pt357u, "i agree with both ways you suggested"): **(1) threads pay off** and **(2) a 3-room run**. The cartoon HUD stays. Book only: every new rule is game-side glue in `src/slice-game.js`, every new visual is in `src/main.js`, logged in GAPS.md. The 17 book files are pinned byte-identical. No audio, mesh, rig or image-to-3D. Deterministic: the same seed and presses give the same run.
+
+## 1. Threads pay off: chains and COMBO cards
+Every pick pulls its thread (the card's seal). At **3 pulls on one thread** a COMBO card (pink double rim, COMBO tab) joins your next pick. Pull a **4th time** before you take it and it becomes the bigger **x4**. Taking it resets that chain.
+| Thread (what pulls it) | Combo | x3 | x4 | Cost |
+|---|---|---|---|---|
+| The Shadow (shadow-tagged cards) | **It Fights for You** | the shadow hits the nearest creature for 2 | hits the 2 nearest for 3 | the shadow comes back to 2 (x4: 1) steps behind, and its next step is a double |
+| On Credit (credit-tagged cards) | **Debt Collector** | the creditors smash the toughest creature for 4 | the 2 toughest for 4 | your debt doubles (at least 3 / 4) |
+| Red Streak (Red Apron, Show the Cleaver, Lean In) | **Butcher's Frenzy** | your next strike lands twice | your next 2 strikes land twice | the turn after: −2 (x4: −3) breath |
+| Held Knife (Hold the Knife) | **The Long Pause** | your next pick lets you take 2 cards | take 2 at stakes +1 | the shadow comes 2 (x4: 3) closer |
+- A combo goes **first** in the pick and is never locked by debt. It replaces the last card dealt, so the table stays at ≤5 cards. At least one regular card is always kept.
+- **Chain progress shows in two places.** On the HUD, the CHAINS block (top left) shows pips per thread and "COMBO READY". In the **M web** the four threads show as ripple-map cards: rings fill as you pull, with "COMBO READY x3/x4". Up to 2 other live threads sit beside them.
+
+## 2. The run: 3 rooms, wave breaks, everything carries over
+| Room | Name | Board (Level Format, 9x6) | Creatures |
+|---|---|---|---|
+| 1 | The Cold Room | the slice 3 locker | 1 Sausage Link + 4 blind mice |
+| 2 | The Hanging Hall | new layout, mice in the corners and a 3-mouse pack | 1 Sausage Link + **5** mice |
+| 3 | The Butcher's Block | new layout | **2** Sausage Links + 5 mice |
+- **Between rooms: a WAVE BREAK** (painted wave-break backdrop + banner, "Room x/3" pill on the HUD). At the door you get +2 HP, a full breath and +2 XP. Then you pick 1 of 3 bargain cards:
+  - **Restock**: refill breath, +3 gems. Cost: the shadow 1 closer.
+  - **Mend**: heal 3. Cost: 2 gems (or on credit).
+  - **Barter**: wipe your debt (or +4 gems). Cost: max HP −1.
+  - **Hoard**: +2 gems, and half again at the next break. Cost: the shadow 2 closer.
+  - **Whet the Blade**: strikes +1 for the run. Cost: 3 gems (or on credit).
+  - **Bolt the Door**: the shadow goes to the far end. Cost: 1 HP.
+- **Carried over:** HP and max HP, XP and level (level-ups now happen across the run: +1 XP per kill, +2 per room), gems, debt, the shadow's distance, strike bonuses, chains and ready combos, any held pick, and run totals. Each room is still one Turn Checker game and one Replay code. Its seed is `seed + 1000×(room−1)`.
+- **Keys:** Enter on ROOM CLEARED goes through the door. R replays the room you just played, with the same carry-in. Enter after the run starts a new run.
+- **Run summary** (win or loss): rooms, picks, threads pulled, combos fired, decisions, level, plus pulls per chain and every combo fired, with room numbers.
+
+## Checks (`./verify.sh` — ALL PASS, 2026-12-06 05:33 CST)
+- Turn Checker Bot v1 (pinned), per room, seeds 1-3. Each room is entered with the healthiest pro carry at that door. **Room 1 BEATABLE** (pro 3/3, rookie 2/3, idle 0/3, replay c89f9408). **Room 2 BEATABLE** (3/3, 2/3, 0/3, 3e5461e3). **Room 3 BEATABLE** (3/3, 2/3, 0/3, 8ec3067b). 0 violations, 0 re-sim mismatches.
+- **Full runs** (`tools/run-check.mjs`, `results/run-check.txt`): pro **3/3**, rookie **1/3**, idle **0/3**. Every per-room replay and every whole-run replay is the same.
+- **Decisions per full pro run** (picks + strikes + frozen-turn presses): **84, 78, 83** (about 30 picks, 18 strikes and 34 frozen turns).
+- Slice 4 unit checks: room shapes, wave break and carry-over, room 3, each of the 4 combos (x3 and x4 paths), chain pulls.
+- Chrome (headless, real time, window key events only): room 1 cleared → R replay (same end state) → Enter → WAVE BREAK (3 bargain cards, one taken by key) → room 2 played into its frozen turns. **0 console errors.** Every card text fits at 1280x720.
+
+## Shots (1280x720)
+`combo` (a COMBO card offered: It Fights for You x3 + Butcher's Frenzy x4), `web` (the M web with chain progress), `break` (wave break before room 2), `cleared` (room 1 of 3 cleared), `summary` (a won run: 3/3 rooms, 41 picks, 26 threads pulled, 8 combos, 96 decisions, level 6), `end` (a lost run's summary), plus `free/turn/title` at both sizes, `freeze`, `strike` and `art-contact-sheet.jpg`.
+**Shot set-up:** `break`, `cleared`, `summary` and `end` come from real play by the scripted player. `combo` and `web` start room 1 from a pre-pulled carry, so the chains are already full on screen. Those two are staged for the picture; the same states happen in play, shown by the full-run log.
+
+## New art (R2 cartoon, same Butcher)
+11 new paintings: the 6 bargain cards, the 4 combos and the wave-break backdrop. Anatomy was checked on each (two arms, no extra hands). **2 rerolls for anatomy:** It Fights for You and The Long Pause first came with extra hands on the Butcher's shoulders (kept in `art-source/rejected/`). Also re-painted in 3.2 and synced here: **Square the Ledger (scrap)**, which had an extra arm, and **Cleaver oil**, which had a floating bottle.
+
+## Known gaps / next
+The Long Pause is reached by the unit test but not by the bots (they rarely hold). It Fights for You fires most because many cards carry the shadow tag. See GAPS.md and NUMBERS.md.
