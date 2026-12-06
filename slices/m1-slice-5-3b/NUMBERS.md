@@ -1,0 +1,95 @@
+# Slice 5.3b numbers: the bundle (PROPOSED; source in `src/bundle.js`)
+| What | Value | Source |
+|---|---|---|
+| Forecast (doors into Rooms 2-5) | Nip +4 / bill 3; Hail 50%: +5 or bill 3; Big Freeze +7 / bill 6 (or a curse + 5 gems); Clear 0. Net +1 each; bill at turn 3 | SplazeMath (+1 net), INT |
+| Weather bill prices | gems, HP (never below 1), XP at the level's HP rate, or (Freeze) a curse + 5 gems | SplazeMath exchange rate |
+| Frost Breath | max breath -1 this room; Pry It Loose x1.5 gems (round up) for 1 breath | SplazeMath |
+| Sir Nibbles | trust 1-3; tip at turn 2 (about 1.5 ge); feed 1 gem = +1 trust; trust 3 gift +2 HP or +2 max breath | SplazeMath |
+| Coat Hook | Room 2 door; a hung card lasts 2 rooms; a hung pile up to 8 gems comes back x0.6 | SplazeMath |
+| Goodbye (Room 5 door) | gift 1 + 0.25 x trust ge; dread +0.1 + 0.1 x trust | SplazeMath gift; dread GUESSED |
+| Shelf Offer | Rooms 1 / 3 / 5 (GUESSED), base 4, +0.6 a tick, spoil 5% / 5% / 10%, up to 3 ticks (Room 1: 1 tick, no spoil) | SplazeMath |
+| Curses | Cold Hands max breath -1; Butterfingers knot -0.04 (hit rate -0.10, GUESSED); Heavy Pockets Stack at 5; Loud Boots 2 level-ups; Keep It +1 gem | SplazeMath; mapping GUESSED |
+| Wager | win = settled free; loss = the chain x2 (HP parts keep the 1 HP floor) | SplazeMath |
+| Ask It In nod | follow: Shadow 1 back; ignore: 1 closer; at Dread it nods at the worst card | SplazeMath S6 fix; 1-step size GUESSED |
+| Bosses and seats | unchanged from 5.3a | GUESSED |
+
+# Slice 5.3a numbers (PROPOSED; GUESSED unless marked)
+| What | Value | Source |
+|---|---|---|
+| Rooms | 5 (sausages 1 / 1 / 2 / 2 / 2 with +1 HP in R4, +2 in R5; mice +1 HP in R5) | Splaze t418u; mods GUESSED |
+| Dread ceiling / floor per room | 2.5 / 5 / 7 / 9 / 10 and 0 / 2.5 / 4.5 / 6.5 / 8.5 | re-spread (Room 5 darkest) |
+| Levels | curve extended past 12: 295, 335, 380, 430, 485, 545, 610, 680 XP | GUESSED |
+| Bosses (room / HP / blow / material) | Fred R1 6/1 rust; Chandelier R2 8/2 knuckle; Auctioneer R3 10/2 marrow; Hamhock R4 11/2 ash; Moth R5 12/3 salt; Overthinker final 14+2 per bad thread / 3 / lint | GUESSED |
+| Boss read rate | pro .8, average .65, rookie .45 (headless hands only; a person reads the tell) | GUESSED |
+| Slip Past | 6 + 2 x room gems (not for the final boss) | GUESSED |
+| Blow as gems | 1.5 gems per HP | SplazeMath (1 HP = 1.5 ge) |
+| Boss spoils | heal 2 / +3 gems / XP worth 2 HP; fanfare T4 (miniboss), T5 (final) | GUESSED |
+| Pouch | 6 slots, 2 copies a kind; death after Room 1 keeps 3; Room 1 death keeps 0; 2 seats a run | t378s1445 + GUESSED |
+| Seat worth | each <= 4 ge (salt 4, lint 4, fat 3, rust 3, tooth 3, ash 3, marrow 3, knuckle 2.5) | SplazeMath cap |
+| All on You bold | 65% (+2% a luck point, 60-69%); loss -4 HP (rest from gems, then an XP loan) + a curse | SplazeMath fix |
+| 1 HP in XP | max(3, 0.55 x the XP to the next level); Nag XP max(6, 1.1 x gap); Lender 2 HP's worth | SplazeMath fix |
+| HP prices at low HP | locked when HP - 1 < price (were free at 1 HP) | SplazeMath fix |
+
+# Slice 5.2.1 — new NUMBERS (PROPOSED, placeholders; songs in `src/room-songs-data.js`, curve in `src/room-songs.js`)
+| Number | Value |
+|---|---|
+| Room 1 / 2 / 3 song tempo | 168 / 180 / 196 bpm |
+| Room 1 / 2 / 3 loop length | 48 / 56 / 64 bars = 68.57 / 74.67 / 78.37 s |
+| Dread layers | 4 per song (Storybook / Off / Spoiled / Dread) = 12 MP3s, 80 kbps, 8.8 MB |
+| Layer tier edges (dial) | 3 / 6 / 8.5 (the dread.js tiers) |
+| Crossfade blend half-width | 0.75 dial points (a 1.5-wide blend around each edge), equal power |
+| Gain smoothing | 0.35 s time constant |
+| Frozen (card screen / frozen turn) | low-pass 2400 Hz, gain 0.8 |
+| Urgent (Shadow close) | playback rate 1.05 (5% faster and higher) |
+| Reaction line duck | music to 0.38 for the line + 0.25 s |
+| Fanfare duck (music level, hold seconds) | T2 0.7 / 0.8 s, T3 0.42 / 1.3 s, T4 0.36 / 1.7 s, T5 0.24 / 2.8 s |
+| Loudness | -18 LUFS per layer (-19 at Dread); true peaks -6.5 to -10 dBFS |
+| Card text orange (tier 0 to 3) | #ffa94d, #ffa243, #f79a40, #f0933f |
+| Shadow numbers (unchanged from 5.2) | start 6 steps back; each level-up pushes back 1; caught = 2 HP, a curse or 4 gems, then back to 3 |
+
+# Slice 5.2 — new NUMBERS (PROPOSED, placeholders; all in `src/seeds.js` unless named)
+| Number | Value | What it does |
+|---|---|---|
+| bad chains live | at most 3 | sprouting waits |
+| random bad sprout | 35% + 15% a dread tier | dread grows the bad news |
+| settle | dread -0.2, +2 decision XP | honesty pays a little |
+| the Nag | pay 6 XP / 2 HP / 3 gems; back in 3 turns, louder; after 2 returns a curse | |
+| the Mirror | reads the last 6 picks; Knows: admit 1 HP, lie louder 2 HP + 3 gems, smash = a curse | |
+| caught | 2 HP (never below 1) / a curse / 4 gems; the Shadow drops back | |
+| debt | x1.25 a wave (6 turns); the Collector in 3 waves; the Lender: 6 XP now, about 12 back | 1.25^3 = 1.95x |
+| It's All on You | sure +4 gems, or 40% for +10 (lose: -4 HP, never below 1, and a curse) | EV 1.0x of the sure road |
+| luck coin | 50%, +-10% a point, 15-85% | luck past +4 is wasted |
+| the Fall | at level 4; brace (3 strikes -1) / 2 HP / 4 gems | shows in Room 1 now (intended) |
+| the Stack | 8+ gems held 6 turns; drop half, or catch: -3 HP and a curse | |
+| curses | max breath -1 each until the next door; 3 max | |
+| the Second Guess | 3 s (180 ticks) after a T3+ pick; a swap +0.3 dread | |
+| the Loom | 3 throws, 2 hits wins; knots 0.20 / 0.15 / 0.10; win focus +1, +4 XP, a legend; loss = 25 decisions back | P(win) average 55%, pro 58%, rookie 35% |
+| decision XP | T1 0, T2 +2, T3 +3, T4 +4, T5 +5; settle +2; Loom win +3 | one level a turn |
+| level curve | 3 7 11 15 19 30 45 64 86 110 132 155 178 200 228 260 (`slice-game.js` `N.levels`) | about L7 Room 1, L10 Room 2, L13 Room 3 |
+| gem XP | `killXp` 2 (was 1) (`slice-game.js`) | |
+| level up for leveling up | at level 5, one free level, once a run, the next turn (T4) | |
+| level-up and the Shadow | each XP level-up pushes it back 1 step | keeps 3x the picks from walking it in |
+| level-6 dread floor | RETIRED (`dread.js` `levelFloorAt: Infinity`) | dread follows the doors only |
+| reaction lines | T3+ always, else 1 in 2 (`audio-glue.js` `reactEvery`) | |
+
+---
+
+# Slice 5.1 — new NUMBERS (PROPOSED, placeholders)
+| Number | Value | Where | What it does |
+|---|---|---|---|
+| dial range | 0-10 | `src/dread.js` | the dread number |
+| ceilings | Room 1 2.5, Room 2 6, Room 3 9.5 | `DREAD.ceiling` | it can't rush |
+| floors | Room 1 0, Room 2 3, Room 3 6; level 6 -> 6 | `DREAD.floor`, `levelFloor` | it can't be dodged forever (the bump at the door) |
+| tiers | Off 3, Spoiled 6, Dread 8.5 | `DREAD.tiers` | what the dial does (README table) |
+| moves | card value (-0.2..+0.5), Hold +0.1, chain ready +0.3, combo +0.6 / +1.0, It Fights for You +0.4 more, debt paid -0.3, clean room -0.4 | `DREAD`, `CARD_DREAD` | only choices move it |
+| nudge | below 1.5 / 4.5 / 7 after 3 picks in the room -> one card >= 0.3 in every pick | `nudgeBelow`, `nudgeAfter`, `nudgeDark` | the dial can't lag behind the chapter |
+| Shadow wants a pick at | 1 step; 2 steps at Dread | `slice-game.js` `shadowWantsAt` | TUNED: at Spoiled it cost the rookie a full run (1/3 -> 0/3) and Room 3 pro 3/3 -> 2/3 |
+| music tempo | 176 bpm (2x title 88); urgent x1.14 = 200.6 (2.28x) | `src/music51.js` `BPM`, `URGENT` | fast, not frantic |
+| urgent when | Shadow <= 2 steps, or breath <= 1 in a turn | `src/audio-glue.js` | the music pushes you to move |
+| detune | 0 up to 2.5, 8 cents at 3, 25 at 6, 60 at 8.5, 70 at 10 | `dread.js` `detuneCents` | the music box goes off |
+| tempo drag | 1 up to 3, 0.97 at 6, 0.91 at 8.5, 0.86 at 10 | `dread.js` `tempoDrag` | it slows like a tired spring |
+| fanfare sour / dip / early | sour T3 / T5 from 6; last-note dip from 3; stops early + late drum from 8.5 | `src/synth.js`, `audio-glue.js` `SOUR_AT` | the fanfare goes off with the dial |
+| scale | x 18, y 372, 78 x 162 (at 720p units) | `main.js` `scaleRect` | above the breath dial; the HUD does not move |
+
+---
+
