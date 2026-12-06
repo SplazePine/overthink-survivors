@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio samples — Overthink Survivors</title>
+<meta name="description" content="First audio samples for Overthink Survivors: Grok Voice narrator takes, coded sound effects, a music box, and a decision fanfare ladder.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #07090d;
+    --panel: rgba(16, 14, 18, 0.92);
+    --line: rgba(194, 178, 164, 0.14);
+    --text: #f3ece4;
+    --muted: #c2b2a4;
+    --dim: rgba(194, 178, 164, 0.62);
+    --accent: #f4a15a;
+    --rose: #ff9b8b;
+    --green: #7ed9a8;
+    --violet: #b9a6ff;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    --serif: Georgia, "DejaVu Serif", "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  body {
+    min-height: 100%;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(244, 161, 90, 0.10), transparent 55%),
+      radial-gradient(700px 420px at 85% 8%, rgba(185, 166, 255, 0.08), transparent 55%),
+      linear-gradient(180deg, #0a0d13 0%, #07090d 40%, #05070a 100%);
+  }
+  a { color: inherit; }
+  .wrap { width: min(880px, calc(100% - 40px)); margin: 0 auto; padding-bottom: 72px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0 8px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-name { font-size: 12px; letter-spacing: 0.2em; font-weight: 650; text-transform: uppercase; }
+  .badge {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+    color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px; font-weight: 650;
+  }
+  .badge b { color: var(--accent); font-weight: 750; }
+  .kicker { color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase; font-size: 11px; font-weight: 700; margin: 28px 0 14px; }
+  h1 { margin: 0 0 16px; font-size: clamp(36px, 6vw, 64px); line-height: 0.95; letter-spacing: -0.03em; }
+  .lede { max-width: 40rem; color: var(--muted); font-size: 17px; line-height: 1.55; margin: 0 0 18px; }
+  .quote { font-family: var(--serif); font-style: italic; font-size: 22px; color: #e9dccf; margin: 0 0 22px; font-weight: 500; }
+  .note { color: var(--dim); font-size: 13px; line-height: 1.55; margin: 0 0 8px; }
+  h2 { margin: 42px 0 8px; font-size: 22px; letter-spacing: -0.02em; }
+  h2 .tag { margin-left: 10px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .section-lede { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 16px; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto auto;
+    align-items: center; gap: 10px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 12px 14px;
+  }
+  .row.playing { border-color: rgba(244, 161, 90, 0.55); box-shadow: 0 0 0 1px rgba(244, 161, 90, 0.2); }
+  .meta { min-width: 0; }
+  .title { font-weight: 700; font-size: 15px; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 2px; line-height: 1.4; }
+  .dur { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 12px; min-width: 4.5em; text-align: right; }
+  button {
+    font: inherit; cursor: pointer; border-radius: 999px;
+    padding: 8px 14px; font-weight: 700; letter-spacing: 0.02em;
+    border: 1px solid transparent; color: #1a1108; background: var(--accent);
+  }
+  button:hover { background: #ffb56f; }
+  button.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  button.ghost:hover { border-color: var(--muted); }
+  button.stop { background: var(--rose); color: #2a1010; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .rank { margin: 0 0 16px; padding: 14px 16px; border-left: 3px solid var(--violet); color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .rank ol { margin: 8px 0 0; padding-left: 1.2em; }
+  .rank li { margin: 2px 0; }
+  footer { margin-top: 48px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+  footer a { color: var(--muted); }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr auto; }
+    .dur { display: none; }
+    .btns { grid-column: 1 / -1; }
+    header { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../">
+        <span class="brand-name">Overthink Survivors</span>
+      </a>
+      <span class="badge"><b>Samples</b> · first listen, not the full set</span>
+    </header>
+
+    <p class="kicker">Audio samples · slice 4.1 planning</p>
+    <h1>Listen first.</h1>
+    <p class="quote">Pick a card. Any card. It will remember.</p>
+    <p class="lede">These are first samples for Splaze to hear, not the finished bank. The narrator is Grok Voice (xAI text-to-speech). Every sound effect, the music box, and the fanfare ladder are written in code — no ElevenLabs, no library sounds, no outside audio tools.</p>
+    <p class="note">PROPOSED samples, not done, not in the playable slices yet. Press a Play button (audio starts after a click). Playing one clip stops the last. “From code” live-plays the Web Audio recipe; the file button is the rendered take.</p>
+
+    <h2>Narrator <span class="tag">Grok Voice</span></h2>
+    <p class="section-lede">Title line in all five public voices, styled like a grandparent reading a bedtime story that is going wrong: a pause, then a whisper on “It will remember.” For the two voices that feel closest to that, a real card rhyme from slice 4 — Count to Three: “One for the knife, two for the floor, three for the thing behind the door.”</p>
+    <div class="rank">
+      Suggested ranking for that bedtime-going-wrong tone, from official voice character (I can’t hear these the way you can — trust your ears):
+      <ol>
+        <li><b>Ara</b> — warm and friendly; the closest to a grandparent.</li>
+        <li><b>Sal</b> — smooth and balanced; a calm storyteller, a touch tighter on the title line.</li>
+        <li><b>Leo</b> — authoritative British; a stern grandparent, and the pause lands longest.</li>
+        <li><b>Eve</b> — energetic upbeat British; may fight the lullaby, but the whisper actually got quieter here.</li>
+        <li><b>Rex</b> — confident and clear; more announcer than storytime.</li>
+      </ol>
+    </div>
+    <div class="list" id="narrator"></div>
+
+    <h2>Sound effects <span class="tag">Coded</span></h2>
+    <p class="section-lede">A first batch of the everyday play sounds, synthesized, no recordings. Bold cartoon, a little storybook-creepy.</p>
+    <div class="list" id="sfx"></div>
+
+    <h2>Music box <span class="tag">Coded · original</span></h2>
+    <p class="section-lede">An original 8-bar waltz, about 18 seconds. The clean take is the title cue. The Room 3 take wobbles sharp, drops the high note in bar 3, and the spring slows as dread climbs.</p>
+    <div class="list" id="music"></div>
+
+    <h2>Fanfare <span class="tag">Coded · every decision</span></h2>
+    <p class="section-lede">A toy-orchestra ladder, not an epic film score. Every decision gets some level of fanfare, scaled by weight. T3 and T5 also have a soured high-dread take: same gesture, but a flat wrong note, a slowing tempo, and the celebration rots into the music-box tone.</p>
+    <div class="list" id="fanfare"></div>
+
+    <footer>
+      <p>Overthink Survivors is 17+. These clips are samples for a listen, not a finished audio pass, and they are not marked done.</p>
+      <p><a href="../">Back to the play site</a> · <a href="https://github.com/SplazePine/overthink-survivors">GitHub</a></p>
+    </footer>
+  </div>
+  <script src="src/synth.js"></script>
+  <script>
+    const ITEMS = {
+      narrator: [
+        { file: "narrator/title-eve.mp3", title: "Title line — Eve", sub: "Energetic, upbeat, British. “Pick a card. Any card. It will remember.”", dur: "4.4s" },
+        { file: "narrator/title-ara.mp3", title: "Title line — Ara", sub: "Warm and friendly. Suggested first pick.", dur: "4.4s" },
+        { file: "narrator/title-rex.mp3", title: "Title line — Rex", sub: "Confident and clear.", dur: "4.4s" },
+        { file: "narrator/title-sal.mp3", title: "Title line — Sal", sub: "Smooth and balanced. Suggested second pick.", dur: "4.0s" },
+        { file: "narrator/title-leo.mp3", title: "Title line — Leo", sub: "Authoritative, strong, British.", dur: "4.7s" },
+        { file: "narrator/rhyme-count-to-three-ara.mp3", title: "Card rhyme — Ara", sub: "Count to Three, from slice 4. Whisper on “three for the thing behind the door.”", dur: "4.7s" },
+        { file: "narrator/rhyme-count-to-three-sal.mp3", title: "Card rhyme — Sal", sub: "The same Count to Three line, in Sal.", dur: "5.8s" }
+      ],
+      sfx: [
+        { file: "sfx/card-deal.mp3", id: "card-deal", title: "Card deal", sub: "Soft air + two paper flaps.", dur: "0.3s" },
+        { file: "sfx/card-flip.mp3", id: "card-flip", title: "Card flip", sub: "Rising whoosh and a paper snap.", dur: "0.3s" },
+        { file: "sfx/card-pick-stamp.mp3", id: "card-pick-stamp", title: "Card pick stamp", sub: "The choice lands.", dur: "0.3s" },
+        { file: "sfx/gem-pickup-chime.mp3", id: "gem-pickup-chime", title: "Gem pickup chime", sub: "Little white gems, still warm.", dur: "0.6s" },
+        { file: "sfx/level-up-ding.mp3", id: "level-up-ding", title: "Level-up ding", sub: "Ascending C–E–G–C sparkle.", dur: "1.0s" },
+        { file: "sfx/cleaver-swing-whoosh.mp3", id: "cleaver-swing-whoosh", title: "Cleaver swing whoosh", sub: "Air and a thin steel ring.", dur: "0.4s" },
+        { file: "sfx/cleave-hit-thunk.mp3", id: "cleave-hit-thunk", title: "Cleave hit thunk", sub: "A cartoon meaty impact.", dur: "0.4s" },
+        { file: "sfx/freeze.mp3", id: "freeze", title: "Freeze", sub: "Cold whoosh, then ice crack.", dur: "0.9s" }
+      ],
+      music: [
+        { file: "music/music-box-clean.mp3", id: "music-box-clean", title: "Music box — title (clean)", sub: "Original 8-bar 3/4 lullaby, in tune, 18.3s.", dur: "18.3s" },
+        { file: "music/music-box-detuned-room3.mp3", id: "music-box-detuned-room3", title: "Music box — Room 3 dread", sub: "Pitch wobble, dropped high C in bar 3, slowing spring. 19.4s.", dur: "19.4s" }
+      ],
+      fanfare: [
+        { file: "fanfare/fanfare-t1-tiny.mp3", id: "fanfare-t1-tiny", title: "T1 tiny — micro choice", sub: "Bright tick + sparkle ping.", dur: "0.4s" },
+        { file: "fanfare/fanfare-t2-small.mp3", id: "fanfare-t2-small", title: "T2 small — card pick", sub: "Stamp + a quick 3-note toy-brass trill.", dur: "0.6s" },
+        { file: "fanfare/fanfare-t3-medium.mp3", id: "fanfare-t3-medium", title: "T3 medium — level-up / wave-break", sub: "Snare roll into a short major fanfare.", dur: "1.5s" },
+        { file: "fanfare/fanfare-t4-big.mp3", id: "fanfare-t4-big", title: "T4 big — combo fires", sub: "Full cartoon brass, cymbal on the last chord.", dur: "3.0s" },
+        { file: "fanfare/fanfare-t5-huge.mp3", id: "fanfare-t5-huge", title: "T5 huge — room clear / Reckoning", sub: "Drumroll into a long toy-orchestra fanfare.", dur: "6.0s" },
+        { file: "fanfare/fanfare-t3-soured.mp3", id: "fanfare-t3-soured", title: "T3 soured — high dread", sub: "Same fanfare, flat wrong note, slowing, ends in the music box.", dur: "3.2s" },
+        { file: "fanfare/fanfare-t5-soured.mp3", id: "fanfare-t5-soured", title: "T5 soured — high dread Reckoning", sub: "The long fanfare rots: wrong notes, ritard, music-box ending.", dur: "9.9s" }
+      ]
+    };
+
+    let current = { audio: null, row: null, btn: null };
+
+    function stopAll() {
+      if (current.audio) { current.audio.pause(); current.audio.currentTime = 0; current.audio = null; }
+      if (window.OverthinkAudio) try { OverthinkAudio.stop(); } catch (e) {}
+      if (current.row) current.row.classList.remove("playing");
+      if (current.btn) { current.btn.textContent = current.btn.dataset.label; current.btn.classList.remove("stop"); }
+      current = { audio: null, row: null, btn: null };
+    }
+
+    function arm(row, btn) {
+      stopAll();
+      row.classList.add("playing");
+      btn.dataset.label = btn.dataset.label || btn.textContent;
+      btn.textContent = "Stop";
+      btn.classList.add("stop");
+      current.row = row; current.btn = btn;
+    }
+
+    function playFile(row, btn, src) {
+      if (current.btn === btn && current.audio) { stopAll(); return; }
+      arm(row, btn);
+      const a = new Audio(src);
+      current.audio = a;
+      a.addEventListener("ended", () => { if (current.audio === a) stopAll(); });
+      a.addEventListener("error", () => { btn.textContent = "Missing"; });
+      a.play();
+    }
+
+    function playCode(row, btn, id) {
+      if (current.btn === btn && !current.audio) { stopAll(); return; }
+      arm(row, btn);
+      OverthinkAudio.play(id);
+      const ms = ({
+        "card-deal": 400, "card-flip": 400, "card-pick-stamp": 400,
+        "gem-pickup-chime": 700, "level-up-ding": 1100,
+        "cleaver-swing-whoosh": 450, "cleave-hit-thunk": 500, "freeze": 1000,
+        "music-box-clean": 19000, "music-box-detuned-room3": 20000,
+        "fanfare-t1-tiny": 500, "fanfare-t2-small": 650, "fanfare-t3-medium": 1800,
+        "fanfare-t4-big": 3200, "fanfare-t5-huge": 6500,
+        "fanfare-t3-soured": 3400, "fanfare-t5-soured": 10500
+      })[id] || 2000;
+      const token = btn;
+      setTimeout(() => { if (current.btn === token && !current.audio) stopAll(); }, ms);
+    }
+
+    function render(section, items) {
+      const host = document.getElementById(section);
+      items.forEach((it) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = '<div class="meta"><div class="title"></div><div class="sub"></div></div><div class="dur"></div><div class="btns"></div>';
+        row.querySelector(".title").textContent = it.title;
+        row.querySelector(".sub").textContent = it.sub;
+        row.querySelector(".dur").textContent = it.dur;
+        const btns = row.querySelector(".btns");
+        const fileBtn = document.createElement("button");
+        fileBtn.type = "button";
+        fileBtn.textContent = "Play";
+        fileBtn.addEventListener("click", () => playFile(row, fileBtn, it.file));
+        btns.appendChild(fileBtn);
+        if (it.id) {
+          const codeBtn = document.createElement("button");
+          codeBtn.type = "button";
+          codeBtn.className = "ghost";
+          codeBtn.textContent = "From code";
+          codeBtn.addEventListener("click", () => playCode(row, codeBtn, it.id));
+          btns.appendChild(codeBtn);
+        }
+        host.appendChild(row);
+      });
+    }
+
+    render("narrator", ITEMS.narrator);
+    render("sfx", ITEMS.sfx);
+    render("music", ITEMS.music);
+    render("fanfare", ITEMS.fanfare);
+  </script>
+</body>
+</html>
