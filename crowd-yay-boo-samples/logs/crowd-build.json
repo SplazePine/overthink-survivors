@@ -1,0 +1,459 @@
+[
+  {
+    "id": "crowd-yay-t2-small",
+    "label": "Small yay (T2)",
+    "layers": 6,
+    "recipe": [
+      {
+        "src": "yay-yay-eve",
+        "delay": 0.0,
+        "cents": 20,
+        "pan": -0.15,
+        "gain": 1.0,
+        "rate": 1.0116
+      },
+      {
+        "src": "yay-yay-ara",
+        "delay": 0.018,
+        "cents": 55,
+        "pan": 0.35,
+        "gain": 0.92,
+        "rate": 1.0323
+      },
+      {
+        "src": "yay-yay-rex",
+        "delay": 0.012,
+        "cents": -25,
+        "pan": -0.45,
+        "gain": 0.95,
+        "rate": 0.9857
+      },
+      {
+        "src": "yay-woo-eve",
+        "delay": 0.028,
+        "cents": 80,
+        "pan": 0.55,
+        "gain": 0.72,
+        "rate": 1.0473
+      },
+      {
+        "src": "yay-woo-ara",
+        "delay": 0.008,
+        "cents": 40,
+        "pan": -0.6,
+        "gain": 0.7,
+        "rate": 1.0234
+      },
+      {
+        "src": "yay-hooray-rex",
+        "delay": 0.035,
+        "cents": -10,
+        "pan": 0.2,
+        "gain": 0.8,
+        "rate": 0.9942
+      }
+    ],
+    "params": {
+      "dur": 0.55,
+      "decay": 0.22,
+      "hp": 350,
+      "lp": 9000,
+      "seed": 31,
+      "wet": 0.18,
+      "shelf": 4.5,
+      "drive": 1.25
+    },
+    "peak": 0.89,
+    "rms": 0.1947,
+    "active_s": 0.497,
+    "len_s": 1.039,
+    "wav": "crowd/crowd-yay-t2-small.wav",
+    "mp3": "crowd/crowd-yay-t2-small.mp3"
+  },
+  {
+    "id": "crowd-yay-t3-medium",
+    "label": "Medium yay (T3)",
+    "layers": 8,
+    "recipe": [
+      {
+        "src": "yay-yay-loud-eve",
+        "delay": 0.0,
+        "cents": 15,
+        "pan": -0.1,
+        "gain": 1.0,
+        "rate": 1.0087
+      },
+      {
+        "src": "yay-yay-loud-ara",
+        "delay": 0.022,
+        "cents": 45,
+        "pan": 0.4,
+        "gain": 0.9,
+        "rate": 1.0263
+      },
+      {
+        "src": "yay-yay-rex",
+        "delay": 0.016,
+        "cents": -30,
+        "pan": -0.5,
+        "gain": 0.95,
+        "rate": 0.9828
+      },
+      {
+        "src": "yay-yaaay-eve",
+        "delay": 0.04,
+        "cents": 25,
+        "pan": 0.25,
+        "gain": 0.7,
+        "rate": 1.0145
+      },
+      {
+        "src": "yay-yaaay-ara",
+        "delay": 0.055,
+        "cents": 70,
+        "pan": -0.35,
+        "gain": 0.68,
+        "rate": 1.0413
+      },
+      {
+        "src": "yay-woo-rex",
+        "delay": 0.03,
+        "cents": 10,
+        "pan": 0.62,
+        "gain": 0.75,
+        "rate": 1.0058
+      },
+      {
+        "src": "yay-hooray-eve",
+        "delay": 0.048,
+        "cents": 35,
+        "pan": -0.65,
+        "gain": 0.72,
+        "rate": 1.0204
+      },
+      {
+        "src": "yay-hooray-ara",
+        "delay": 0.012,
+        "cents": -15,
+        "pan": 0.15,
+        "gain": 0.78,
+        "rate": 0.9914
+      }
+    ],
+    "params": {
+      "dur": 0.75,
+      "decay": 0.32,
+      "hp": 300,
+      "lp": 8500,
+      "seed": 33,
+      "wet": 0.24,
+      "shelf": 4.0,
+      "drive": 1.22
+    },
+    "peak": 0.89,
+    "rms": 0.1719,
+    "active_s": 0.824,
+    "len_s": 1.545,
+    "wav": "crowd/crowd-yay-t3-medium.wav",
+    "mp3": "crowd/crowd-yay-t3-medium.mp3"
+  },
+  {
+    "id": "crowd-yay-t45-big",
+    "label": "Big cheer (T4/T5)",
+    "layers": 10,
+    "recipe": [
+      {
+        "src": "yay-yay-loud-eve",
+        "delay": 0.0,
+        "cents": 10,
+        "pan": -0.08,
+        "gain": 1.0,
+        "rate": 1.0058
+      },
+      {
+        "src": "yay-yay-loud-ara",
+        "delay": 0.02,
+        "cents": 40,
+        "pan": 0.38,
+        "gain": 0.92,
+        "rate": 1.0234
+      },
+      {
+        "src": "yay-yay-loud-rex",
+        "delay": 0.014,
+        "cents": -35,
+        "pan": -0.48,
+        "gain": 0.95,
+        "rate": 0.98
+      },
+      {
+        "src": "yay-woo-eve",
+        "delay": 0.032,
+        "cents": 90,
+        "pan": 0.7,
+        "gain": 0.7,
+        "rate": 1.0534
+      },
+      {
+        "src": "yay-woo-ara",
+        "delay": 0.026,
+        "cents": 60,
+        "pan": -0.72,
+        "gain": 0.68,
+        "rate": 1.0353
+      },
+      {
+        "src": "yay-hooray-rex",
+        "delay": 0.045,
+        "cents": 5,
+        "pan": 0.18,
+        "gain": 0.8,
+        "rate": 1.0029
+      },
+      {
+        "src": "yay-yaaay-eve",
+        "delay": 0.1,
+        "cents": 20,
+        "pan": -0.22,
+        "gain": 0.78,
+        "rate": 1.0116
+      },
+      {
+        "src": "yay-yaaay-ara",
+        "delay": 0.125,
+        "cents": 55,
+        "pan": 0.5,
+        "gain": 0.74,
+        "rate": 1.0323
+      },
+      {
+        "src": "yay-yay-laugh-rex",
+        "delay": 0.08,
+        "cents": -15,
+        "pan": -0.55,
+        "gain": 0.62,
+        "rate": 0.9914
+      },
+      {
+        "src": "yay-yay-laugh-eve",
+        "delay": 0.145,
+        "cents": 30,
+        "pan": 0.28,
+        "gain": 0.58,
+        "rate": 1.0175
+      }
+    ],
+    "params": {
+      "dur": 1.05,
+      "decay": 0.48,
+      "hp": 250,
+      "lp": 8000,
+      "seed": 35,
+      "wet": 0.3,
+      "shelf": 3.5,
+      "drive": 1.18
+    },
+    "peak": 0.89,
+    "rms": 0.1457,
+    "active_s": 2.063,
+    "len_s": 3.051,
+    "wav": "crowd/crowd-yay-t45-big.wav",
+    "mp3": "crowd/crowd-yay-t45-big.mp3"
+  },
+  {
+    "id": "crowd-boo-small",
+    "label": "Small boo",
+    "layers": 6,
+    "recipe": [
+      {
+        "src": "boo-boooo-eve",
+        "delay": 0.0,
+        "cents": -15,
+        "pan": -0.12,
+        "gain": 1.0,
+        "rate": 0.9914
+      },
+      {
+        "src": "boo-boooo-ara",
+        "delay": 0.024,
+        "cents": 25,
+        "pan": 0.4,
+        "gain": 0.9,
+        "rate": 1.0145
+      },
+      {
+        "src": "boo-boooo-rex",
+        "delay": 0.016,
+        "cents": -40,
+        "pan": -0.48,
+        "gain": 0.95,
+        "rate": 0.9772
+      },
+      {
+        "src": "boo-booo-eve",
+        "delay": 0.038,
+        "cents": 10,
+        "pan": 0.55,
+        "gain": 0.72,
+        "rate": 1.0058
+      },
+      {
+        "src": "boo-booo-ara",
+        "delay": 0.01,
+        "cents": 45,
+        "pan": -0.62,
+        "gain": 0.7,
+        "rate": 1.0263
+      },
+      {
+        "src": "boo-boo-loud-rex",
+        "delay": 0.032,
+        "cents": -20,
+        "pan": 0.18,
+        "gain": 0.8,
+        "rate": 0.9885
+      }
+    ],
+    "params": {
+      "dur": 0.7,
+      "decay": 0.28,
+      "hp": 200,
+      "lp": 7000,
+      "seed": 41,
+      "wet": 0.2,
+      "shelf": 2.0,
+      "drive": 1.15
+    },
+    "peak": 0.89,
+    "rms": 0.2022,
+    "active_s": 0.866,
+    "len_s": 1.572,
+    "wav": "crowd/crowd-boo-small.wav",
+    "mp3": "crowd/crowd-boo-small.mp3"
+  },
+  {
+    "id": "crowd-boo-big",
+    "label": "Big boo",
+    "layers": 10,
+    "recipe": [
+      {
+        "src": "boo-boo-loud-eve",
+        "delay": 0.0,
+        "cents": -10,
+        "pan": -0.1,
+        "gain": 1.0,
+        "rate": 0.9942
+      },
+      {
+        "src": "boo-boo-loud-ara",
+        "delay": 0.022,
+        "cents": 20,
+        "pan": 0.42,
+        "gain": 0.9,
+        "rate": 1.0116
+      },
+      {
+        "src": "boo-boo-loud-rex",
+        "delay": 0.014,
+        "cents": -45,
+        "pan": -0.5,
+        "gain": 0.95,
+        "rate": 0.9743
+      },
+      {
+        "src": "boo-boooo-eve",
+        "delay": 0.04,
+        "cents": 15,
+        "pan": 0.6,
+        "gain": 0.78,
+        "rate": 1.0087
+      },
+      {
+        "src": "boo-boooo-ara",
+        "delay": 0.055,
+        "cents": 40,
+        "pan": -0.65,
+        "gain": 0.74,
+        "rate": 1.0234
+      },
+      {
+        "src": "boo-boooo-rex",
+        "delay": 0.028,
+        "cents": -25,
+        "pan": 0.15,
+        "gain": 0.85,
+        "rate": 0.9857
+      },
+      {
+        "src": "boo-booo-eve",
+        "delay": 0.08,
+        "cents": -5,
+        "pan": -0.3,
+        "gain": 0.7,
+        "rate": 0.9971
+      },
+      {
+        "src": "boo-booo-rex",
+        "delay": 0.1,
+        "cents": -30,
+        "pan": 0.48,
+        "gain": 0.72,
+        "rate": 0.9828
+      },
+      {
+        "src": "boo-ewww-ara",
+        "delay": 0.07,
+        "cents": 35,
+        "pan": -0.55,
+        "gain": 0.55,
+        "rate": 1.0204
+      },
+      {
+        "src": "boo-ewww-eve",
+        "delay": 0.12,
+        "cents": 10,
+        "pan": 0.3,
+        "gain": 0.5,
+        "rate": 1.0058
+      }
+    ],
+    "params": {
+      "dur": 1.1,
+      "decay": 0.5,
+      "hp": 180,
+      "lp": 6500,
+      "seed": 43,
+      "wet": 0.32,
+      "shelf": 1.5,
+      "drive": 1.12
+    },
+    "peak": 0.89,
+    "rms": 0.183,
+    "active_s": 1.414,
+    "len_s": 1.966,
+    "wav": "crowd/crowd-boo-big.wav",
+    "mp3": "crowd/crowd-boo-big.mp3"
+  },
+  {
+    "id": "crowd-yay-dread-hollow",
+    "label": "Hollow, slow yay (high dread)",
+    "layers": "warped mix",
+    "peak": 0.78,
+    "rms": 0.0952,
+    "active_s": 1.938,
+    "len_s": 3.259,
+    "wav": "crowd/crowd-yay-dread-hollow.wav",
+    "mp3": "crowd/crowd-yay-dread-hollow.mp3"
+  },
+  {
+    "id": "crowd-boo-dread-dark",
+    "label": "Boo from the dark (high dread)",
+    "layers": "warped mix",
+    "peak": 0.77,
+    "rms": 0.1275,
+    "active_s": 3.602,
+    "len_s": 5.324,
+    "wav": "crowd/crowd-boo-dread-dark.wav",
+    "mp3": "crowd/crowd-boo-dread-dark.mp3"
+  }
+]

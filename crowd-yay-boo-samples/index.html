@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAY!s and Boos — Overthink Survivors</title>
+<meta name="description" content="Crowd YAY and Boo samples for Overthink Survivors fanfare: three Grok Voices layered in code. Samples only; not in the game yet.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #07090d;
+    --panel: rgba(16, 14, 18, 0.92);
+    --line: rgba(194, 178, 164, 0.14);
+    --text: #f3ece4;
+    --muted: #c2b2a4;
+    --dim: rgba(194, 178, 164, 0.62);
+    --accent: #f4a15a;
+    --rose: #ff9b8b;
+    --green: #7ed9a8;
+    --violet: #b9a6ff;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    --serif: Georgia, "DejaVu Serif", "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  body {
+    min-height: 100%;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(244, 161, 90, 0.10), transparent 55%),
+      radial-gradient(700px 420px at 12% 20%, rgba(255, 155, 139, 0.08), transparent 50%),
+      linear-gradient(180deg, #0a0d13 0%, #07090d 40%, #05070a 100%);
+  }
+  a { color: inherit; }
+  .wrap { width: min(880px, calc(100% - 40px)); margin: 0 auto; padding-bottom: 72px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0 8px; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-name { font-size: 12px; letter-spacing: 0.2em; font-weight: 650; text-transform: uppercase; }
+  .badge {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+    color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px; font-weight: 650;
+  }
+  .badge b { color: var(--accent); font-weight: 750; }
+  .kicker { color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase; font-size: 11px; font-weight: 700; margin: 28px 0 14px; }
+  h1 { margin: 0 0 16px; font-size: clamp(36px, 6vw, 64px); line-height: 0.95; letter-spacing: -0.03em; }
+  .lede { max-width: 42rem; color: var(--muted); font-size: 17px; line-height: 1.55; margin: 0 0 14px; }
+  .quote { font-family: var(--serif); font-style: italic; font-size: 22px; color: #e9dccf; margin: 0 0 22px; font-weight: 500; }
+  .note { color: var(--dim); font-size: 13px; line-height: 1.55; margin: 0 0 8px; }
+  h2 { margin: 42px 0 8px; font-size: 22px; letter-spacing: -0.02em; }
+  h3 { margin: 22px 0 10px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); font-weight: 700; }
+  h2 .tag { margin-left: 10px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .section-lede { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 16px; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto auto;
+    align-items: center; gap: 10px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 12px 14px;
+  }
+  .row.playing { border-color: rgba(244, 161, 90, 0.55); box-shadow: 0 0 0 1px rgba(244, 161, 90, 0.2); }
+  .row.boo.playing { border-color: rgba(255, 155, 139, 0.55); box-shadow: 0 0 0 1px rgba(255, 155, 139, 0.2); }
+  .meta { min-width: 0; }
+  .title { font-weight: 700; font-size: 15px; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 2px; line-height: 1.4; }
+  .dur { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 12px; min-width: 4.5em; text-align: right; }
+  button {
+    font: inherit; cursor: pointer; border-radius: 999px;
+    padding: 8px 14px; font-weight: 700; letter-spacing: 0.02em;
+    border: 1px solid transparent; color: #1a1108; background: var(--accent);
+  }
+  button:hover { background: #ffb56f; }
+  button.stop { background: var(--rose); color: #2a1010; }
+  .voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 16px 0 8px; }
+  .vcard { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .vcard .name { font-weight: 800; font-size: 18px; }
+  .vcard .who { color: var(--accent); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .vcard p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .picks { margin: 0 0 16px; padding: 14px 16px; border-left: 3px solid var(--violet); color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .picks ul { margin: 8px 0 0; padding-left: 1.2em; }
+  .picks li { margin: 4px 0; }
+  footer { margin-top: 48px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../">
+        <span class="brand-name">Overthink Survivors</span>
+      </a>
+      <span class="badge"><b>17+</b> Samples only · not in the game yet</span>
+    </header>
+
+    <p class="kicker">Fanfare crowd · Grok Voice + coded mix</p>
+    <h1>YAY!s and Boos</h1>
+    <p class="quote">A little crowd, judging every pick.</p>
+    <p class="lede">Three Grok Voices recorded short cheers and jeers, then code layered them into a crowd: small, medium and big cheers to match the fanfare ladder, a small boo and a big boo, plus the dread versions — a hollow, slow yay and a boo from the dark.</p>
+    <p class="note">Splaze asked for YAYs and Boos on the fanfare (t394u) and picked Grok Voice for a real-sounding crowd, then “not 10 just 3” (t396u). Zagan is reserved as the narrator and is not used here. The narrator is still on hold. These are samples only; they are not wired into any slice.</p>
+    <p class="note">I cannot hear the files. Levels, lengths and whether a take is silent are measured. Whether a “YAY!” sounds like a cheer or a spoken word is for your ears.</p>
+
+    <h2>The three voices</h2>
+    <p class="section-lede">Picked for contrast, not for being the “best” of the 28. Two women and one man, high / warm / low, so a stack of them reads as a crowd even before the code varies pitch and timing.</p>
+    <div class="voices">
+      <div class="vcard">
+        <div class="who">Female · energetic</div>
+        <div class="name">Eve</div>
+        <p>Bright and high — the excited cheer at the front of the mix.</p>
+      </div>
+      <div class="vcard">
+        <div class="who">Female · warm</div>
+        <div class="name">Ara</div>
+        <p>A softer timbre than Eve, so the second woman in the crowd isn’t a copy of the first.</p>
+      </div>
+      <div class="vcard">
+        <div class="who">Male · confident</div>
+        <div class="name">Rex</div>
+        <p>Lower body in a cheer or a boo. The one that keeps the stack from sounding like a chorus of the same person.</p>
+      </div>
+    </div>
+
+    <h2>Crowd mixes <span class="tag">coded layers</span></h2>
+    <p class="section-lede">Each mix is the three voices, stacked 6 to 10 times, with small timing offsets, pitch and speed variation, a little room reverb and a toy-cartoon brightness. No extra API calls. Stereo.</p>
+    <div class="list" id="crowd"></div>
+
+    <h2>Dread-warped <span class="tag">coded</span></h2>
+    <p class="section-lede">At high dread the crowd turns. The yay is stretched, thinned and washed in a longer room so it goes hollow and slow. The boo is pitched down, low-passed, pre-delayed and sent into a darker hall — as if it’s coming from the corners of the room.</p>
+    <div class="list" id="dread"></div>
+
+    <h2>Solo takes <span class="tag">Grok Voice</span></h2>
+    <p class="section-lede">The raw bricks, one voice at a time, trimmed of the short leading pad the API leaves on every file. Plain words first, then a few speech-tag variants (<span style="font-family:monospace">loud</span>, <span style="font-family:monospace">laugh</span>, <span style="font-family:monospace">fast</span> / <span style="font-family:monospace">higher-pitch</span>, <span style="font-family:monospace">lower-pitch</span> / <span style="font-family:monospace">slow</span>).</p>
+
+    <h3>YAY · Yaaay · Woo · Hooray</h3>
+    <div class="list" id="yays"></div>
+    <h3>Tagged yays</h3>
+    <div class="list" id="yay-tags"></div>
+    <h3>Boooo · Booo · Boo-hoo · Ewww</h3>
+    <div class="list" id="boos"></div>
+    <h3>Tagged boos</h3>
+    <div class="list" id="boo-tags"></div>
+
+    <h2>What I’d pick</h2>
+    <div class="picks">
+      <p>This is a measurement pick, not a listening pick. Your ears can throw any of it out.</p>
+      <ul>
+        <li><b>For the fanfare:</b> the five crowd mixes — T2 small yay, T3 medium yay, T4/T5 big cheer, small boo, big boo. Those are the sizes the ladder asked for.</li>
+        <li><b>For high dread:</b> the hollow yay and the boo from the dark, on top of (or instead of) the clean cheer.</li>
+        <li><b>Solo cores that measured punchy and short:</b> plain “YAY!” and “Woo!” from all three voices, “Hooray!” as a slightly longer word, “Yaaay!” when you want a held cheer. “Boooo!” is the jeer I’d start from.</li>
+        <li><b>Use sparingly:</b> the <span style="font-family:monospace">[laugh] Yay!</span> takes (about 2 seconds — the laugh tag clearly did something). They’re already a late layer in the big cheer only.</li>
+        <li><b>Maybe not a jeer:</b> “Boo-hoo!” may read as sad rather than a crowd booing. It’s here so you can decide. “Ewww!” is in the big boo as colour only.</li>
+      </ul>
+    </div>
+
+    <h2>How the TTS handled short exclamations</h2>
+    <p class="section-lede">All 39 requests returned valid MP3s. None were silent. After trimming, the plain cheers last 0.36–0.82 seconds and the plain boos 0.58–0.89 seconds, so the model did not turn them into spoken sentences. Every take had 0.10–0.22 seconds of leading pad, which is trimmed on this page and in the mixes.</p>
+    <p class="note">I cannot tell, without listening, whether a “YAY!” is shouted or politely spoken. Peaks were healthy (about 0.3–0.6 before loudness matching) but similar across plain and <span style="font-family:monospace">&lt;loud&gt;</span> takes, so “loud” changed the performance (the waveforms do not match) more than it changed the measured level.</p>
+    <p class="note">Speech tags were not spoken as words — if they had been, the files would be much longer. <span style="font-family:monospace">[laugh]</span> clearly added a long prefix (~2 s takes). <span style="font-family:monospace">&lt;lower-pitch&gt;&lt;slow&gt;</span> clearly lengthened the boos (1.1–1.8 s). Nested <span style="font-family:monospace">fast</span> / <span style="font-family:monospace">higher-pitch</span> stayed short, like a plain “Yay!”. The whisper tag was left unused; dread is a code warp, not a whispered cheer.</p>
+
+    <footer>
+      <p>555 characters sent to xAI TTS this job, about $0.0083 at $15 per 1M characters, well under the $0.10 cap. No ElevenLabs. Zagan was not used. Voices: Eve, Ara, Rex.</p>
+      <p>Work folder: <code>04-builds/crowd-yay-boo-samples/</code>. Source takes in <code>takes/</code>, trimmed solos in <code>takes/trimmed/</code>, crowd mixes in <code>crowd/</code>. These samples are not wired into a slice.</p>
+      <p><a href="../">Back to the play site</a> · <a href="../audio-samples/">Narrator and other audio samples</a> · <a href="../slices/m1-slice-5-1/">Play slice 5.1</a></p>
+    </footer>
+  </div>
+  <script>
+    const current = { audio: null, btn: null, row: null };
+    function stopAll() {
+      if (current.audio) { current.audio.pause(); current.audio = null; }
+      if (current.btn) { current.btn.textContent = "Play"; current.btn.classList.remove("stop"); }
+      if (current.row) current.row.classList.remove("playing");
+      current.btn = current.row = null;
+    }
+    function playFile(row, btn, src) {
+      if (current.btn === btn && current.audio) { stopAll(); return; }
+      stopAll();
+      current.row = row; current.btn = btn;
+      row.classList.add("playing");
+      btn.textContent = "Stop"; btn.classList.add("stop");
+      const a = new Audio(src);
+      current.audio = a;
+      a.addEventListener("ended", () => { if (current.audio === a) stopAll(); });
+      a.addEventListener("error", () => { btn.textContent = "Missing"; });
+      a.play();
+    }
+    function render(section, items, kind) {
+      const host = document.getElementById(section);
+      items.forEach((it) => {
+        const row = document.createElement("div");
+        row.className = "row" + (kind === "boo" ? " boo" : "");
+        row.innerHTML = '<div class="meta"><div class="title"></div><div class="sub"></div></div><div class="dur"></div><div class="btns"></div>';
+        row.querySelector(".title").textContent = it.title;
+        row.querySelector(".sub").textContent = it.sub;
+        row.querySelector(".dur").textContent = it.dur;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Play";
+        btn.addEventListener("click", () => playFile(row, btn, it.file));
+        row.querySelector(".btns").appendChild(btn);
+        host.appendChild(row);
+      });
+    }
+    const trio = (id, title, sub, durs) => ["eve","ara","rex"].map((v, i) => ({
+      file: "takes/trimmed/" + id + "-" + v + ".mp3",
+      title: title + " — " + ["Eve","Ara","Rex"][i],
+      sub: sub,
+      dur: durs[i]
+    }));
+    render("crowd", [
+      { file: "crowd/crowd-yay-t2-small.mp3", title: "Small yay (T2)", sub: "6 layers. Tight timing, short Woo and YAY from all three voices. For a card pick or Hold the Knife.", dur: "1.1s" },
+      { file: "crowd/crowd-yay-t3-medium.mp3", title: "Medium yay (T3)", sub: "8 layers, a little wider. Loud YAYs, a Yaaay, Woo and Hooray. For a level-up or wave-break pick.", dur: "1.6s" },
+      { file: "crowd/crowd-yay-t45-big.mp3", title: "Big cheer (T4 / T5)", sub: "10 layers in two waves, with the laugh takes arriving late. For a combo, a cleared room, or a run win.", dur: "3.1s" },
+      { file: "crowd/crowd-boo-small.mp3", title: "Small boo", sub: "6 layers of Boooo / Booo / loud boo, tight. A greedy or cowardly pick.", dur: "1.6s" },
+      { file: "crowd/crowd-boo-big.mp3", title: "Big boo", sub: "10 layers, a second wave, and a little Ewww as colour.", dur: "2.0s" }
+    ], "mix");
+    render("dread", [
+      { file: "crowd/crowd-yay-dread-hollow.mp3", title: "Hollow, slow yay", sub: "A medium yay, stretched and thinned, with a long thin room. High dread.", dur: "3.3s" },
+      { file: "crowd/crowd-boo-dread-dark.mp3", title: "Boo from the dark", sub: "The slow, low boos, pitched down further, distant, pre-delayed, a dark hall. High dread.", dur: "5.4s" }
+    ], "boo");
+    render("yays", [
+      ...trio("yay-yay", "YAY!", "Plain text, speed 1.15.", ["0.50s","0.53s","0.43s"]),
+      ...trio("yay-yaaay", "Yaaay!", "A held cheer, speed 1.05.", ["0.82s","0.77s","0.77s"]),
+      ...trio("yay-woo", "Woo!", "Shortest of the set, speed 1.20.", ["0.43s","0.48s","0.36s"]),
+      ...trio("yay-hooray", "Hooray!", "A slightly longer word, speed 1.10.", ["0.60s","0.53s","0.50s"])
+    ], "yay");
+    render("yay-tags", [
+      ...trio("yay-yay-loud", "YAY!  ·  loud", "Wrapped in <loud>. A different take from plain YAY, not a copy.", ["0.65s","0.67s","0.50s"]),
+      ...trio("yay-yay-laugh", "Yay!  ·  laugh", "[laugh] then Yay! About two seconds — the laugh tag clearly added a prefix.", ["1.94s","2.04s","1.70s"]),
+      ...trio("yay-yay-fast", "Yay!  ·  fast + higher-pitch", "Nested <fast><higher-pitch>. Stayed short, like a plain Yay.", ["0.50s","0.53s","0.53s"])
+    ], "yay");
+    render("boos", [
+      ...trio("boo-boooo", "Boooo!", "The long jeer, speed 0.90.", ["0.82s","0.72s","0.86s"]),
+      ...trio("boo-booo", "Booo!", "A little shorter, speed 0.95.", ["0.82s","0.70s","0.77s"]),
+      ...trio("boo-boohoo", "Boo-hoo!", "May read as sad rather than a crowd jeer. Your call.", ["0.89s","0.84s","0.77s"]),
+      ...trio("boo-ewww", "Ewww!", "Disgust, not a boo. Colour in the big-boo mix only.", ["0.72s","0.77s","0.58s"])
+    ], "boo");
+    render("boo-tags", [
+      ...trio("boo-boo-loud", "Boooo!  ·  loud", "Wrapped in <loud>.", ["0.74s","0.79s","0.89s"]),
+      ...trio("boo-boo-low", "Boooo!  ·  lower-pitch + slow", "Nested <lower-pitch><slow>. Clearly longer — these feed the dread boo.", ["1.44s","1.82s","1.08s"])
+    ], "boo");
+  </script>
+</body>
+</html>
