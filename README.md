@@ -4,10 +4,11 @@ A 17+ parody survivors game from Splazetown. Renamed from Autistic Survivors on 
 
 **Play in the browser:** [splazepine.github.io/overthink-survivors](https://splazepine.github.io/overthink-survivors/)
 
-This public repo is the playable GitHub Pages site. Slices are *PROPOSED*, not DONE. There is no sound yet (audio is on hold). Chrome or Edge work best.
+This public repo is the playable GitHub Pages site. Slices are *PROPOSED*, not DONE. Slice 4.1 has sound (all coded; no narrator yet, narration is on hold); slices 1-4 are silent. Chrome or Edge work best.
 
 ## Playable slices (newest first)
 
+- **[Slice 4.1 — The Run, with sound](https://splazepine.github.io/overthink-survivors/slices/m1-slice-4-1/)** — slice 4 unchanged (same rules, seeds and bot results) plus all coded audio except the narrator: effects, a fanfare on every decision (T1-T5, with a matching pop), and a music-box waltz that detunes with dread. Click or press a key to start the sound; N mutes, O opens the sound panel. Short link: [/m1-slice-4-1/](https://splazepine.github.io/overthink-survivors/m1-slice-4-1/).
 - **[Slice 4 — The Run](https://splazepine.github.io/overthink-survivors/slices/m1-slice-4/)** — three rooms per run (the Cold Room, the Hanging Hall, the Butcher's Block), a wave break between rooms with a bargain pick, everything carried over, combo cards when you pull one thread 3 times (4 = bigger), chain progress on the HUD and in the web, and a run summary.
 - **[Slice 3.2 — Cartoon cards & new HUD](https://splazepine.github.io/overthink-survivors/slices/m1-slice-3-2/)** — every card painted in the bold modern cartoon style (35 paintings of the same mustached Butcher: 33 picks + Cleave + Skewer), a gain | cost icon row and thread seal on every card, HP as a rail of hanging meat, breath as a butcher's scale dial. Same rules.
 - **[Slice 3.1 — Polish](https://splazepine.github.io/overthink-survivors/slices/m1-slice-3-1/)** — a title screen, rewritten cards with flavor lines and costs that tangle threads, juice (hit flash, shake, damage numbers, wind-ups, freeze beat, card deals) and a new look (lamp and rim light, floor mist).
@@ -19,7 +20,7 @@ Each slice folder has the one-file game (`index.html`), screenshots (`shots/`), 
 
 ## Controls
 
-WASD or arrows to move, Space to wait, Q to target, 1–6 to pick a card, M for the web (slice 3), Esc or right-click to back out, R to replay a finished fight.
+WASD or arrows to move, Space to wait, Q to target, 1–6 to pick a card, M for the web (slice 3), N to mute and O for the sound panel (slice 4.1), Esc or right-click to back out, R to replay a finished fight.
 
 ## Publishing
 
