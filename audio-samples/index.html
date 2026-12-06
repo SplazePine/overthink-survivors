@@ -49,6 +49,7 @@
   .quote { font-family: var(--serif); font-style: italic; font-size: 22px; color: #e9dccf; margin: 0 0 22px; font-weight: 500; }
   .note { color: var(--dim); font-size: 13px; line-height: 1.55; margin: 0 0 8px; }
   h2 { margin: 42px 0 8px; font-size: 22px; letter-spacing: -0.02em; }
+  h3.voice-group { margin: 22px 0 10px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); font-weight: 700; }
   h2 .tag { margin-left: 10px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
   .section-lede { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 16px; }
   .list { display: flex; flex-direction: column; gap: 8px; }
@@ -114,6 +115,13 @@
       </ol>
     </div>
     <div class="list" id="narrator"></div>
+
+    <h2>All 28 voices <span class="tag">Grok Voice</span></h2>
+    <p class="section-lede">Every built-in voice from the list endpoint, reading the same title line with the same settings as the first five (English, 0.9× speed, a pause, then a whisper tag on “It will remember.”). The whisper tag is still unreliable, but it was kept so these takes match the first five. The API gives each voice a name, a gender and “multilingual” — it does not return an official personality description, so none are invented here.</p>
+    <h3 class="voice-group" id="voices-female-h">Female · 9</h3>
+    <div class="list" id="voices-female"></div>
+    <h3 class="voice-group" id="voices-male-h">Male · 19</h3>
+    <div class="list" id="voices-male"></div>
 
     <h2>Sound effects <span class="tag">Coded</span></h2>
     <p class="section-lede">A first batch of the everyday play sounds, synthesized, no recordings. Bold cartoon, a little storybook-creepy.</p>
@@ -242,7 +250,182 @@
       });
     }
 
+    const VOICES_FEMALE = [
+        {
+                "file": "narrator/title-ara.mp3",
+                "title": "Ara",
+                "sub": "Female \u00b7 multilingual. Reused from the first sample set.",
+                "dur": "4.4s"
+        },
+        {
+                "file": "narrator/title-aurora.mp3",
+                "title": "Aurora",
+                "sub": "Female \u00b7 multilingual.",
+                "dur": "4.4s"
+        },
+        {
+                "file": "narrator/title-carina.mp3",
+                "title": "Carina",
+                "sub": "Female \u00b7 multilingual.",
+                "dur": "5.1s"
+        },
+        {
+                "file": "narrator/title-celeste.mp3",
+                "title": "Celeste",
+                "sub": "Female \u00b7 multilingual.",
+                "dur": "4.4s"
+        },
+        {
+                "file": "narrator/title-eve.mp3",
+                "title": "Eve",
+                "sub": "Female \u00b7 multilingual. Reused from the first sample set.",
+                "dur": "4.4s"
+        },
+        {
+                "file": "narrator/title-iris.mp3",
+                "title": "Iris",
+                "sub": "Female \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-liora.mp3",
+                "title": "Liora",
+                "sub": "Female \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-luna.mp3",
+                "title": "Luna",
+                "sub": "Female \u00b7 multilingual.",
+                "dur": "4.4s"
+        },
+        {
+                "file": "narrator/title-ursa.mp3",
+                "title": "Ursa",
+                "sub": "Female \u00b7 multilingual.",
+                "dur": "4.0s"
+        }
+];
+    const VOICES_MALE = [
+        {
+                "file": "narrator/title-altair.mp3",
+                "title": "Altair",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-atlas.mp3",
+                "title": "Atlas",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "3.6s"
+        },
+        {
+                "file": "narrator/title-castor.mp3",
+                "title": "Castor",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "3.6s"
+        },
+        {
+                "file": "narrator/title-cosmo.mp3",
+                "title": "Cosmo",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.4s"
+        },
+        {
+                "file": "narrator/title-helios.mp3",
+                "title": "Helios",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-helix.mp3",
+                "title": "Helix",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-kepler.mp3",
+                "title": "Kepler",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.7s"
+        },
+        {
+                "file": "narrator/title-leo.mp3",
+                "title": "Leo",
+                "sub": "Male \u00b7 multilingual. Reused from the first sample set.",
+                "dur": "4.7s"
+        },
+        {
+                "file": "narrator/title-lumen.mp3",
+                "title": "Lumen",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-lux.mp3",
+                "title": "Lux",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-naksh.mp3",
+                "title": "Naksh",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-orion.mp3",
+                "title": "Orion",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-perseus.mp3",
+                "title": "Perseus",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-rex.mp3",
+                "title": "Rex",
+                "sub": "Male \u00b7 multilingual. Reused from the first sample set.",
+                "dur": "4.4s"
+        },
+        {
+                "file": "narrator/title-rigel.mp3",
+                "title": "Rigel",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.7s"
+        },
+        {
+                "file": "narrator/title-sal.mp3",
+                "title": "Sal",
+                "sub": "Male \u00b7 multilingual. Reused from the first sample set.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-sirius.mp3",
+                "title": "Sirius",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-zagan.mp3",
+                "title": "Zagan",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "4.0s"
+        },
+        {
+                "file": "narrator/title-zenith.mp3",
+                "title": "Zenith",
+                "sub": "Male \u00b7 multilingual.",
+                "dur": "3.6s"
+        }
+];
+
     render("narrator", ITEMS.narrator);
+    render("voices-female", VOICES_FEMALE);
+    render("voices-male", VOICES_MALE);
     render("sfx", ITEMS.sfx);
     render("music", ITEMS.music);
     render("fanfare", ITEMS.fanfare);
