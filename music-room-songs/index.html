@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Songs: three Touhou-style songs, four dread layers each — Overthink Survivors</title>
+<meta name="description" content="The three room songs of Overthink Survivors slice 5.2.1. Each is coded, original, and plays in four dread layers (Storybook, Off, Spoiled, Dread) that crossfade as the dial moves. PROPOSED, not DONE.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#07090d; --panel:rgba(16,14,18,.92); --line:rgba(194,178,164,.14); --text:#f3ece4; --muted:#c2b2a4; --dim:rgba(194,178,164,.62); --accent:#f4a15a; --rose:#ff9b8b; --green:#7ed9a8; --violet:#b9a6ff; --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:var(--font); }
+  body { min-height:100%; background: radial-gradient(900px 500px at 50% -10%, rgba(244,161,90,.10), transparent 55%), radial-gradient(700px 420px at 85% 8%, rgba(185,166,255,.08), transparent 55%), linear-gradient(180deg,#0a0d13 0%,#07090d 40%,#05070a 100%); }
+  a { color:var(--accent); }
+  .wrap { width:min(900px, calc(100% - 40px)); margin:0 auto; padding-bottom:72px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0 8px; gap:16px; }
+  .brand { font-size:12px; letter-spacing:.2em; font-weight:650; text-transform:uppercase; text-decoration:none; color:var(--text); }
+  .badge { border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:6px 10px; border-radius:999px; font-weight:650; }
+  .badge b { color:var(--accent); }
+  .kicker { color:var(--accent); letter-spacing:.22em; text-transform:uppercase; font-size:11px; font-weight:700; margin:28px 0 14px; }
+  h1 { margin:0 0 16px; font-size:clamp(34px,5.4vw,56px); line-height:.98; letter-spacing:-.03em; }
+  h2 { margin:44px 0 6px; font-size:26px; letter-spacing:-.02em; }
+  h2 small { font-size:13px; color:var(--dim); font-weight:600; letter-spacing:.04em; margin-left:8px; }
+  .lede { max-width:46rem; color:var(--muted); font-size:17px; line-height:1.55; margin:0 0 18px; }
+  p, li { color:var(--muted); font-size:15px; line-height:1.6; }
+  .note { color:var(--dim); font-size:13px; line-height:1.55; }
+  .panel { margin:14px 0; padding:16px 18px; background:var(--panel); border:1px solid var(--line); border-radius:18px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  button { font:inherit; cursor:pointer; border-radius:999px; padding:8px 14px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); font-weight:650; }
+  button:hover { border-color:rgba(244,161,90,.45); background:rgba(244,161,90,.10); }
+  button.primary { background:var(--accent); color:#1a1108; border-color:transparent; }
+  button.on { border-color:rgba(244,161,90,.7); color:var(--accent); }
+  .tiers button[data-t="0"].on { color:#ffd9a0; border-color:#ffd9a0; } .tiers button[data-t="1"].on { color:#f4a15a; border-color:#f4a15a; }
+  .tiers button[data-t="2"].on { color:#c98fd8; border-color:#c98fd8; } .tiers button[data-t="3"].on { color:#ff7d7d; border-color:#ff7d7d; }
+  .time { margin-left:auto; color:var(--dim); font-variant-numeric:tabular-nums; font-size:13px; }
+  canvas { width:100%; height:84px; display:block; margin-top:12px; border-radius:10px; background:rgba(255,255,255,.03); cursor:pointer; }
+  .facts { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:14px 0; }
+  @media (max-width:700px){ .facts{ grid-template-columns:1fr 1fr; } }
+  .fact { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 12px; }
+  .fact b { display:block; color:var(--dim); font-size:10px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:3px; }
+  .fact span { color:var(--text); font-size:15px; font-weight:650; }
+  .dial { display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px; }
+  .dial input[type=range] { width:100%; accent-color:var(--accent); }
+  .tiernames { display:flex; justify-content:space-between; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+  .meter { display:grid; grid-template-columns:90px 1fr 44px; gap:8px; align-items:center; font-size:12px; color:var(--muted); }
+  .meter i { display:block; height:8px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; } .meter i em { display:block; height:100%; width:0; }
+  .opts { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:var(--muted); } .opts label { display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .warn { margin:16px 0; padding:14px 16px; border-left:3px solid var(--violet); background:rgba(185,166,255,.06); border-radius:0 12px 12px 0; }
+  .warn p { color:#e6e0f6; margin:4px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; } th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); color:var(--muted); }
+  th { color:var(--dim); font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+  footer { margin-top:48px; color:var(--dim); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">Overthink Survivors</a>
+    <span class="badge">Slice 5.2.1 · <b>PROPOSED</b>, not done</span>
+  </header>
+
+  <p class="kicker">Music · slice 5.2.1</p>
+  <h1>Room Songs</h1>
+  <p class="lede">One original Touhou-style song per room: fast, melodic, danmaku-flavoured, with a driving bass, a bright lead and busy arpeggios. Each one is written once and played in <b>four dread layers</b> that share one grid. In the game, the dread dial (0 to 10, moved only by your choices) crossfades between them: bright and major at Storybook, detuned and slipping at Off, minor and dropping notes at Spoiled, dark with low drones at Dread.</p>
+  <p class="note">Everything here is coded (a Python synth, no samples, no outside music, no ElevenLabs) and no real Touhou tune is copied. I can't hear audio, so these were checked by measurement (tempo, key, bass energy, brightness, loop seam), not by ear. Please listen and tell me what is wrong.</p>
+
+  <div class="warn">
+    <p><b>How it plays in the game.</b> The four layers of a room loop together, in step. The dial sets each layer's volume with equal-power curves around the tier edges 3, 6 and 8.5. A card screen or a frozen turn low-passes the music (time has stopped). When the Shadow is close it speeds up 5%, which lifts the pitch a little. The reaction voice lines and the fanfares duck it. The title and the wave-break keep the old synth cues.</p>
+    <p><b>Room dial ranges.</b> Room 1 never goes above 2.5 on the dial, so it plays mostly Storybook; Room 2 sits between 3 and 6, so it plays mostly Off; Room 3 never goes below 6, so it plays Spoiled and Dread and its Storybook layer is never heard in play. The page lets you hear all of them anyway.</p>
+  </div>
+
+  <div id="rooms"></div>
+
+  <h2>What was measured</h2>
+  <p class="note" id="tempo">From <code>music-src/check.py</code> in the slice (82 checks, all PASS). Tempo, measured from the kick band: ${TEMPO}. Then, per layer: bass energy under 120 Hz (it rises with dread), brightness (it falls with dread) and how much of the spectrum sits on the major or the minor third (major at Storybook, minor at Spoiled).</p>
+  <div class="panel"><table id="meas"></table></div>
+
+  <footer>Songs, engine and this page are part of <a href="../slices/m1-slice-5-2-1/">slice 5.2.1</a>. PROPOSED, not DONE. 17+.</footer>
+</div>
+<script type="module">
+import { SONGS, tierWeights, TIER_NAMES, TIER_EDGES, createRoomSongs } from "./room-songs.js";
+import { PEAKS } from "./peaks.js";
+import { MEAS, TEMPO } from "./meas.js";
+document.getElementById("tempo").innerHTML = document.getElementById("tempo").innerHTML.replace("${TEMPO}", TEMPO);
+const COL = ["#ffd9a0", "#f4a15a", "#c98fd8", "#ff7d7d"], NAMES = ["Storybook", "Off", "Spoiled", "Dread"], RANGE = { 1: "dial 0 to 2.5", 2: "dial 3 to 6", 3: "dial 6 to 9.5" };
+const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+const $ = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstChild; };
+let AC = null, ENGINE = null, liveRoom = 0, liveBtn = null;
+const audios = []; window.__songs = () => ENGINE;
+function stopAll(except) { audios.forEach((a) => { if (a !== except) a.pause(); }); if (ENGINE && except !== "live") { ENGINE.stop(0.3); liveRoom = 0; if (liveBtn) { liveBtn.textContent = "Play live crossfade"; liveBtn.classList.remove("on"); } } }
+for (const r of [1, 2, 3]) {
+  const s = SONGS["room" + r], tot = s.loop + 2 * s.pre, loopA = s.pre / tot, loopB = (s.pre + s.loop) / tot;
+  const el = $(`<section class="room"><h2>Room ${r}: ${s.title}<small>${s.roomName} · ${RANGE[r]}</small></h2>
+    <div class="facts"><div class="fact"><b>Tempo</b><span>${s.bpm} bpm</span></div><div class="fact"><b>Length (loop)</b><span>${fmt(s.loop)} (${s.loop.toFixed(1)} s)</span></div><div class="fact"><b>Bars</b><span>${s.bars}</span></div><div class="fact"><b>Layers</b><span>4 MP3s, 80 kbps</span></div><div class="fact"><b>Sections</b><span>${s.sections.map((x) => x.name).join(" · ")}</span></div></div>
+    <div class="panel"><div class="row"><b>One layer at a time</b><span class="note">pick a layer, play it, click the waveform to seek. The green marks are the loop window the game uses.</span></div>
+      <div class="row tiers" style="margin-top:10px">${NAMES.map((n, i) => `<button type="button" data-t="${i}" class="${i === 0 ? "on" : ""}">${n}</button>`).join("")}
+        <button type="button" class="primary play">Play</button><button type="button" class="loopb">Loop the window</button><span class="time">0:00 / ${fmt(tot)}</span></div>
+      <canvas width="1800" height="168"></canvas><audio preload="none"></audio></div>
+    <div class="panel"><div class="row"><b>The dial, live</b><span class="note">the real game engine: four layers looping gaplessly, crossfaded by the dial.</span></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="primary live">Play live crossfade</button>
+        <div class="opts"><label><input type="checkbox" class="frozen"> frozen (card screen, low-pass)</label><label><input type="checkbox" class="urgent"> urgent (Shadow close, +5%)</label></div></div>
+      <div class="dial"><input type="range" class="dial-r" min="0" max="10" step="0.05" value="${r === 1 ? 1 : r === 2 ? 4.5 : 8}"><div class="tiernames"><span>0 Storybook</span><span>3 Off</span><span>6 Spoiled</span><span>8.5 Dread</span><span>10</span></div>
+      <div class="row"><b class="dv">dial 0.0</b></div>
+      ${NAMES.map((n, i) => `<div class="meter"><span>${n}</span><i><em style="background:${COL[i]}"></em></i><span class="mv">0.00</span></div>`).join("")}</div></div></section>`);
+  document.getElementById("rooms").appendChild(el);
+  // ---- one layer at a time
+  const a = el.querySelector("audio"), cv = el.querySelector("canvas"), ctx = cv.getContext("2d"), time = el.querySelector(".time"), play = el.querySelector(".play"), loopb = el.querySelector(".loopb");
+  let tier = 0, looping = false; audios.push(a);
+  const draw = () => { const W = cv.width, H = cv.height, pk = PEAKS["r" + r + "-" + TIER_NAMES[tier]]; ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(126,217,168,.07)"; ctx.fillRect(loopA * W, 0, (loopB - loopA) * W, H);
+    ctx.fillStyle = COL[tier]; pk.forEach((v, i) => { const x = i / pk.length * W, h = Math.max(2, v / 99 * H * 0.9); ctx.fillRect(x, (H - h) / 2, W / pk.length - 1, h); });
+    ctx.fillStyle = "#7ed9a8"; ctx.fillRect(loopA * W - 1, 0, 3, H); ctx.fillRect(loopB * W - 1, 0, 3, H);
+    s.sections.forEach((x) => { const px = (s.pre + x.bar * 240 / s.bpm) / tot * W; ctx.fillStyle = "rgba(243,236,228,.45)"; ctx.font = "22px sans-serif"; ctx.fillText(x.name, px + 6, 24); ctx.fillRect(px, 0, 1, 34); });
+    const p = (a.currentTime || 0) / tot * W; ctx.fillStyle = "#fff"; ctx.fillRect(p - 1, 0, 3, H); };
+  const setTier = (t) => { tier = t; const was = !a.paused, at = a.currentTime || 0; a.src = "music/r" + r + "-" + TIER_NAMES[t] + ".mp3"; a.currentTime = at; if (was) a.play(); el.querySelectorAll(".tiers button[data-t]").forEach((b) => b.classList.toggle("on", +b.dataset.t === t)); draw(); };
+  a.src = "music/r" + r + "-storybook.mp3";
+  el.querySelectorAll(".tiers button[data-t]").forEach((b) => b.addEventListener("click", () => setTier(+b.dataset.t)));
+  play.addEventListener("click", () => { if (a.paused) { stopAll(a); if (!(a.currentTime > 0)) a.currentTime = looping ? s.pre : 0; a.play(); play.textContent = "Pause"; } else { a.pause(); play.textContent = "Play"; } });
+  a.addEventListener("pause", () => { play.textContent = "Play"; });
+  loopb.addEventListener("click", () => { looping = !looping; loopb.classList.toggle("on", looping); if (looping && a.currentTime < s.pre) a.currentTime = s.pre; });
+  a.addEventListener("timeupdate", () => { if (looping && a.currentTime >= s.pre + s.loop - 0.03) a.currentTime = s.pre; time.textContent = fmt(a.currentTime) + " / " + fmt(tot); draw(); });
+  a.addEventListener("ended", () => { play.textContent = "Play"; });
+  cv.addEventListener("click", (e) => { const rc = cv.getBoundingClientRect(); a.currentTime = (e.clientX - rc.left) / rc.width * tot; draw(); });
+  draw();
+  // ---- the live dial
+  const live = el.querySelector(".live"), rng = el.querySelector(".dial-r"), fz = el.querySelector(".frozen"), ur = el.querySelector(".urgent"), dv = el.querySelector(".dv"), bars = [...el.querySelectorAll(".meter em")], mvs = [...el.querySelectorAll(".mv")];
+  const paint = () => { const w = tierWeights(+rng.value); dv.textContent = "dial " + (+rng.value).toFixed(2) + " · " + NAMES[w.indexOf(Math.max(...w))]; w.forEach((v, i) => { bars[i].style.width = (v * 100) + "%"; mvs[i].textContent = v.toFixed(2); }); };
+  const push = () => { paint(); if (ENGINE && liveRoom === r) ENGINE.update({ mode: fz.checked ? "frozen" : "free", urgent: ur.checked, dread: +rng.value }); };
+  [rng, fz, ur].forEach((x) => x.addEventListener("input", push));
+  live.addEventListener("click", () => {
+    if (liveRoom === r) { ENGINE.stop(0.4); liveRoom = 0; live.textContent = "Play live crossfade"; live.classList.remove("on"); return; }
+    stopAll("live");
+    if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); const master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination); ENGINE = createRoomSongs(AC, master); }
+    AC.resume(); if (liveBtn) { liveBtn.textContent = "Play live crossfade"; liveBtn.classList.remove("on"); }
+    liveRoom = r; liveBtn = live; live.textContent = "Loading the four layers…"; live.classList.add("on");
+    ENGINE.update({ mode: fz.checked ? "frozen" : "free", urgent: ur.checked, dread: +rng.value }); ENGINE.start(r);
+    ENGINE.load(r).then((ok) => { live.textContent = ok ? "Stop live crossfade" : "Could not load (see console)"; push(); });
+  });
+  paint();
+}
+document.getElementById("meas").innerHTML = "<tr><th>Room</th><th>Layer</th><th>Bass share under 120 Hz</th><th>Brightness (centroid, Hz)</th><th>Major third</th><th>Minor third</th><th>True peak (dBFS)</th></tr>" + MEAS.map((m) => `<tr><td>${m.room}</td><td>${m.tier}</td><td>${m.low}</td><td>${m.centroid}</td><td>${m.maj}</td><td>${m.min}</td><td>${m.tp}</td></tr>`).join("");
+</script>
+</body>
+</html>
