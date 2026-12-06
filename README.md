@@ -4,10 +4,11 @@ A 17+ parody survivors game from Splazetown. Renamed from Autistic Survivors on 
 
 **Play in the browser:** [splazepine.github.io/overthink-survivors](https://splazepine.github.io/overthink-survivors/)
 
-This public repo is the playable GitHub Pages site. Slices are *PROPOSED*, not DONE. Slice 4.1 has sound (all coded; no narrator yet, narration is on hold); slices 1-4 are silent. Chrome or Edge work best.
+This public repo is the playable GitHub Pages site. Slices are *PROPOSED*, not DONE. Slice 5.0 explains each mechanic the first time it shows up (storybook tale pages); slices 4.1 and 5.0 have sound (all coded; no narrator yet, narration is on hold); slices 1-4 are silent. Chrome or Edge work best.
 
 ## Playable slices (newest first)
 
+- **[Slice 5.0 — New bones + first-time tales](https://splazepine.github.io/overthink-survivors/slices/m1-slice-5-0/)** — slice 4.1 unchanged (same rules, seeds and bot results) on new bones: one decision signal for every choice and a web table of every thread tied to you (the fanfare now listens to the signal). The first time each of the 27 mechanics shows up, a painted storybook page explains it while the world waits; any key turns the page, Esc skips, O has Tales on/off and Reset tales. Short link: [/m1-slice-5-0/](https://splazepine.github.io/overthink-survivors/m1-slice-5-0/).
 - **[Slice 4.1 — The Run, with sound](https://splazepine.github.io/overthink-survivors/slices/m1-slice-4-1/)** — slice 4 unchanged (same rules, seeds and bot results) plus all coded audio except the narrator: effects, a fanfare on every decision (T1-T5, with a matching pop), and a music-box waltz that detunes with dread. Click or press a key to start the sound; N mutes, O opens the sound panel. Short link: [/m1-slice-4-1/](https://splazepine.github.io/overthink-survivors/m1-slice-4-1/).
 - **[Slice 4 — The Run](https://splazepine.github.io/overthink-survivors/slices/m1-slice-4/)** — three rooms per run (the Cold Room, the Hanging Hall, the Butcher's Block), a wave break between rooms with a bargain pick, everything carried over, combo cards when you pull one thread 3 times (4 = bigger), chain progress on the HUD and in the web, and a run summary.
 - **[Slice 3.2 — Cartoon cards & new HUD](https://splazepine.github.io/overthink-survivors/slices/m1-slice-3-2/)** — every card painted in the bold modern cartoon style (35 paintings of the same mustached Butcher: 33 picks + Cleave + Skewer), a gain | cost icon row and thread seal on every card, HP as a rail of hanging meat, breath as a butcher's scale dial. Same rules.
