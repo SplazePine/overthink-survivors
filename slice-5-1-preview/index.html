@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slice 5.1 preview — Overthink Survivors</title>
+<meta name="description" content="Samples for slice 5.1: a painted Cold Room and cutout creatures, the dread scale, and the fast music box. For review only.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#07090d; --panel:rgba(16,14,18,.92); --line:rgba(194,178,164,.14); --text:#f3ece4; --muted:#c2b2a4; --dim:rgba(194,178,164,.62); --accent:#f4a15a; --rose:#ff9b8b; --green:#7ed9a8; --violet:#b9a6ff; --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif; --serif:Georgia,"DejaVu Serif","Times New Roman",serif; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:var(--font); }
+  body { min-height:100%; background: radial-gradient(900px 500px at 50% -10%, rgba(244,161,90,.10), transparent 55%), radial-gradient(700px 420px at 85% 8%, rgba(185,166,255,.08), transparent 55%), linear-gradient(180deg,#0a0d13 0%,#07090d 40%,#05070a 100%); }
+  a { color:var(--accent); }
+  .wrap { width:min(1040px, calc(100% - 40px)); margin:0 auto; padding-bottom:72px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0 8px; gap:16px; }
+  .brand { font-size:12px; letter-spacing:.2em; font-weight:650; text-transform:uppercase; text-decoration:none; color:var(--text); }
+  .badge { border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:6px 10px; border-radius:999px; font-weight:650; }
+  .badge b { color:var(--accent); }
+  .kicker { color:var(--accent); letter-spacing:.22em; text-transform:uppercase; font-size:11px; font-weight:700; margin:28px 0 14px; }
+  h1 { margin:0 0 16px; font-size:clamp(34px,5.4vw,58px); line-height:.98; letter-spacing:-.03em; }
+  h2 { margin:48px 0 8px; font-size:24px; letter-spacing:-.02em; }
+  h3 { margin:26px 0 8px; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--violet); font-weight:700; }
+  .lede { max-width:46rem; color:var(--muted); font-size:17px; line-height:1.55; margin:0 0 18px; }
+  p, li { color:var(--muted); font-size:15px; line-height:1.6; }
+  .note { color:var(--dim); font-size:13px; line-height:1.55; }
+  figure { margin:14px 0 22px; } figure img { width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line); background:#000; }
+  figcaption { color:var(--dim); font-size:13px; line-height:1.5; margin-top:8px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:760px){ .grid2{ grid-template-columns:1fr; } }
+  .cut { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; } .cut img { width:100%; background:repeating-conic-gradient(#222a36 0 25%, #2c3644 0 50%) 0 0/24px 24px; border-radius:12px; border:1px solid var(--line); padding:6px; }
+  .read { margin:16px 0; padding:14px 16px; border-left:3px solid var(--green); background:rgba(126,217,168,.05); border-radius:0 12px 12px 0; }
+  .read p, .read li { color:#dfe9e2; }
+  .ask { margin:16px 0; padding:14px 18px; border-left:3px solid var(--accent); background:rgba(244,161,90,.06); border-radius:0 12px 12px 0; } .ask li { color:#f3e3d2; margin:6px 0; }
+  .list { display:flex; flex-direction:column; gap:10px; }
+  .row { display:grid; grid-template-columns:1fr auto; gap:10px 14px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+  .row .meta { grid-column:1 / 2; } .row .dur { grid-column:2 / 3; color:var(--dim); font-size:12px; text-align:right; } .row .btns { grid-column:1 / 3; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .row.playing { border-color:rgba(244,161,90,.55); }
+  .title { font-weight:700; font-size:16px; } .sub { color:var(--muted); font-size:13px; margin-top:3px; line-height:1.45; } .sub em { color:var(--dim); }
+  audio { height:36px; max-width:100%; } button { font:inherit; cursor:pointer; border-radius:999px; padding:8px 14px; font-weight:700; border:1px solid var(--line); color:var(--text); background:transparent; } button:hover { border-color:var(--muted); } button.on { background:var(--rose); color:#2a1010; border-color:transparent; }
+  code { background:rgba(255,255,255,.06); padding:1px 6px; border-radius:6px; font-size:13px; color:#e9dccf; }
+  footer { margin-top:48px; color:var(--dim); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="../">Overthink Survivors</a><span class="badge">Slice 5.1 · <b>samples for your OK</b></span></header>
+
+<div class="kicker">Slice 5.1 · step 1 of 3 · PROPOSED, not built, not done</div>
+<h1>Fast music, a painted world, and a dread meter.</h1>
+<p class="lede">You asked for all three together. Before I build anything into the game, here are samples of each so you can say yes, no, or "change this." Nothing on this page is the slice. The real board, the real info layer and the real HUD code are used in the mockups, so what you see is what the game would show.</p>
+
+<h2>A) The painted world</h2>
+<p>Everything is painted in the R2 bold cartoon look (thick outlines, candy colors, the stout mustached Butcher), made with Grok image tools only. The info layer on top of the paint is still <b>code</b>: red striped danger blocks, green SAFE rings, gold LOOT, plan labels, HP pips and the HUD.</p>
+
+<h3>The four creatures as cutouts (transparent, at the game's view angle)</h3>
+<figure><img src="img/cutouts-sheet.jpg" alt="Butcher, blind mouse, Sausage Link and Shadow cutouts on dark and light backgrounds, then at in-game size"><figcaption>Top two rows: the cutouts on dark and light. Bottom row: true size on the painted floor, at 1080p (tile 136 px) and at 720p (tile 82 px).</figcaption></figure>
+<div class="cut"><img src="img/cutout-butcher.png" alt="Butcher"><img src="img/cutout-mouse.png" alt="Blind mouse"><img src="img/cutout-sausage.png" alt="Sausage Link"><img src="img/cutout-shadow.png" alt="Shadow"></div>
+<p class="note">The mouse has pale blind eyes in the paint; the white cane that taps ahead of it stays in code. The Sausage Link has 4 links (the game draws 5), a bigger head and a shorter shape than my first paint, so the face still reads at tile size. Code keeps the HP pips, the wind-up glow and the "!" on them.</p>
+
+<h3>The Cold Room: two floors</h3>
+<figure><img src="img/floors-A-vs-B.jpg" alt="Floor A (cream and teal checker) and Floor B (dark slate)"><figcaption>Both floors are painted on the game's exact 9 x 6 tile grid, so painted tiles line up with the game's tiles. Floor A was my first paint; it was too busy and too bright for the markers, so I painted Floor B.</figcaption></figure>
+<figure><img src="img/cold-room-walls.jpg" alt="The painted Cold Room walls: tile walls, hanging meat, steel door, lantern"><figcaption>The wall backdrop around the board: hanging meat, steel pipes, the locker door, the lantern. It sits behind the HUD, so only the side walls and a strip at the bottom show.</figcaption></figure>
+
+<h3>The mockup: painted room + cutouts on real tiles + the coded info layer</h3>
+<figure><img src="img/frame-B-dread-low.jpg" alt="Mockup frame on floor B at low dread"><figcaption><b>Floor B, dread 1 (Storybook).</b> A real frozen turn from the game: the Butcher on a red danger block, mice with plan labels, the Sausage Link above, a SAFE ring, two LOOT blocks, the Shadow behind him. Spring-scale dread meter on the left wall above the breath dial.</figcaption></figure>
+<div class="grid2">
+<figure><img src="img/frame-B-dread-mid.jpg" alt="Floor B at mid dread"><figcaption><b>Dread 4.6 (Off).</b> The paint cools and loses a little color; the Shadow steps closer; the scale tarnishes and a dark drop sits in the pan.</figcaption></figure>
+<figure><img src="img/frame-B-dread-high.jpg" alt="Floor B at high dread"><figcaption><b>Dread 9.2.</b> The room goes teal-gray and darker; the Shadow is on top of him; the scale is stained teal, the pan hangs heavy and the pointer sits a notch low.</figcaption></figure>
+</div>
+<figure><img src="img/frame-A-busy-dread-low.jpg" alt="Mockup on floor A for comparison"><figcaption><b>Floor A, for comparison.</b> Same frame on the first paint. This is the one that hurts readability.</figcaption></figure>
+<div class="grid2">
+<figure><img src="img/board-crop-B.jpg" alt="Floor B board at native pixels"><figcaption>Floor B board, real pixels (1920x1080).</figcaption></figure>
+<figure><img src="img/board-crop-A.jpg" alt="Floor A board at native pixels"><figcaption>Floor A board, real pixels.</figcaption></figure>
+</div>
+<figure><img src="img/frame-code-only-5-0.jpg" alt="The same frame with the current code-drawn look"><figcaption>The same frame drawn the way slice 5.0 draws it today (all code), so you can compare.</figcaption></figure>
+
+<div class="read"><p><b>My honest read on readability over the paint:</b></p>
+<ul>
+<li><b>Floor B works.</b> Red striped danger blocks, green SAFE rings and gold LOOT all pop on the dark slate, the Butcher's red apron and white shirt stay the brightest thing on the board, and the mice read as gray against dark. I can find every marker in under a second.</li>
+<li><b>Floor A does not.</b> On the cream tiles the green SAFE ring nearly disappears, gold LOOT washes out, and red over teal turns purple-ish. The high-contrast checker also competes with the plan labels. That is why I redid it.</li>
+<li><b>The creatures stay readable, with one size fix.</b> The Butcher is fine at both sizes. My first cutouts made the mice and the Sausage Link too small at 720p (the Sausage Link's face was the weakest read), so in these mockups I drew them about 15 percent bigger and gave the Sausage Link the chunkier shape. The Sausage Link is still the creature I'd watch.</li>
+<li><b>The Shadow is the one that suffers on dark.</b> Far away and faint, it nearly vanishes on Floor B (that is partly the point, it is meant to be faint), but its glowing eyes are the only cue. I'd give it a pale rim light before it gets close.</li>
+<li><b>The painted frame costs nothing:</b> the board edge, tile grid and all coded layers line up, because the painted tiles are cut to the game's 9 x 6 grid (about 2 to 4 px of drift across the board).</li>
+<li><b>Dread tint is a code filter</b> over the paint (less color, a cold hue shift, darker), so it moves smoothly with the dial instead of needing separate paintings.</li>
+</ul></div>
+
+<h2>The dread meter: a hanging brass spring scale</h2>
+<p>Drawn in code, next to the meat-cut HP rail and the brass breath dial, at three dread levels. Ten notches, 0 at the top, and you can always count the step. The spring stretches and the pan lowers as dread climbs.</p>
+<figure><img src="img/dread-scale-3-levels.jpg" alt="The HP rail, breath dial and dread spring scale at dread 1, 4.6 and 9.2"><figcaption><b>Left:</b> Storybook, bright brass, empty pan. <b>Middle:</b> Off, tarnished, a dark drop in the pan, one notch below. <b>Right:</b> Dread, teal stains, smeared numerals, a numeral that is a hook, a heavy dark pan, the pointer hanging a notch low and a thicker outline. You can still count 0 to 10.</figcaption></figure>
+<p class="note">In the game mockups the scale hangs on the left wall above the breath dial. That spot is free on the screen today. If you'd rather have it up top next to the HP rail, I'd move the room pill.</p>
+
+<h2>B) The fast music box</h2>
+<p>Coded only: music-box tones, a toy bass and a noise hi-hat, no recordings. <b>The melody is ours, note for note</b> (the same 8 bars as the slow waltz, checked by a test). What changed is the groove: about twice the speed, in march time, swung and bouncy. For comparison, the old slow waltz: <audio controls preload="none" src="../audio-samples/music/music-box-clean.mp3"></audio></p>
+<div class="list">
+<div class="row" data-mode="free"><div class="meta"><div class="title">1. Free walk (full)</div><div class="sub">The full groove: swung music-box riff, marching toy bass, off-beat sparkles, ticking hi-hat. 176 beats/min, exactly 2x the old waltz.<br><em>Plays when: the room is open and you are moving.</em></div></div><div class="dur">26.4s</div><div class="btns"><audio controls preload="none" src="music/music-fast-1-free-walk.mp3"></audio><button class="ghost live" data-mode="free">Play live (Web Audio)</button></div></div>
+<div class="row" data-mode="frozen"><div class="meta"><div class="title">2. Frozen turns (riff + tick only)</div><div class="sub">Same tempo, same riff, but no bass or hi-hat: just the riff and a tick-tock clock, so you feel the clock while you think.<br><em>Plays when: the room freezes into turns.</em></div></div><div class="dur">26.4s</div><div class="btns"><audio controls preload="none" src="music/music-fast-2-frozen-turns.mp3"></audio><button class="ghost live" data-mode="frozen">Play live (Web Audio)</button></div></div>
+<div class="row" data-mode="urgent"><div class="meta"><div class="title">3. Urgent (shadow near / low breath)</div><div class="sub">About 14% faster (200 beats/min), sparkles and a 16th-note hi-hat from the first bar. Still the same tune.<br><em>Plays when: the Shadow is close or your breath is low.</em></div></div><div class="dur">23.4s</div><div class="btns"><audio controls preload="none" src="music/music-fast-3-urgent.mp3"></audio><button class="ghost live" data-mode="urgent">Play live (Web Audio)</button></div></div>
+<div class="row" data-mode="dread"><div class="meta"><div class="title">4. High dread (same tune, detuned and wrong)</div><div class="sub">The same fast groove, but flat and wobbling, a few notes missing, ticks that go missing or come late, the tempo dragging, and the spring winding down at the end.<br><em>Plays when: dread 8.5+.</em></div></div><div class="dur">29.9s</div><div class="btns"><audio controls preload="none" src="music/music-fast-4-high-dread.mp3"></audio><button class="ghost live" data-mode="dread">Play live (Web Audio)</button></div></div>
+</div>
+<p class="note">"Play live" runs the same note list through Web Audio in your browser, the way the game would. The MP3s are the offline Python render of the same list; their loudness shapes match (0.91 to 0.93 correlation). I can't listen to these myself: I checked tempo, melody, length and loudness by measurement, so the feel is for your ears to judge.</p>
+
+<h2>What I need from you</h2>
+<div class="ask"><ol>
+<li><b>The floor:</b> Floor B (dark slate) as the Cold Room, or paint a third try somewhere between A and B?</li>
+<li><b>Painted creatures:</b> OK to build all four as painted cutouts that code moves and squashes?</li>
+<li><b>Music:</b> is 2x the old tempo right? Too fast, too busy, or just right? Which clip is the best (and which is too much)?</li>
+<li><b>The dread scale:</b> good where it is (left wall, above the breath dial), or move it up beside the HP rail?</li>
+<li><b>The Shadow:</b> OK to give it a pale rim light so it does not vanish on the dark floor?</li>
+</ol></div>
+
+<footer>Overthink Survivors · slice 5.1 preview · samples only; the real slice 5.1 is not built. Art by Grok image tools, music coded (Web Audio + offline Python). 17+.</footer>
+</div>
+<script type="module">
+import { playEvents } from "./js/music51-voices.js";
+let ac = null, cur = null;
+async function stop() { if (cur) { try { cur.master.gain.setTargetAtTime(0, ac.currentTime, 0.03); setTimeout(() => cur && cur.close && 0, 60); } catch {} cur.btn.classList.remove("on"); cur.btn.textContent = "Play live (Web Audio)"; cur.row.classList.remove("playing"); clearTimeout(cur.timer); try { cur.ctx.close(); } catch {} cur = null; } }
+for (const b of document.querySelectorAll("button.live")) b.addEventListener("click", async () => {
+  const same = cur && cur.btn === b; await stop(); if (same) return;
+  document.querySelectorAll("audio").forEach((a) => a.pause());
+  const spec = await (await fetch("music/events/" + b.dataset.mode + ".json")).json();
+  const ctx = new (window.AudioContext || window.webkitAudioContext)(); const master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+  const dur = playEvents(ctx, master, spec, ctx.currentTime + 0.1, 51);
+  const row = b.closest(".row"); b.classList.add("on"); b.textContent = "Stop"; row.classList.add("playing");
+  cur = { ctx, master, btn: b, row, timer: setTimeout(stop, (dur + 0.3) * 1000) };
+});
+document.querySelectorAll("audio").forEach((a) => a.addEventListener("play", () => { stop(); document.querySelectorAll("audio").forEach((o) => { if (o !== a) o.pause(); }); }));
+</script>
+</body>
+</html>
