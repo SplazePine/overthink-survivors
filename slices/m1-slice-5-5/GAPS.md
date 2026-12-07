@@ -8,6 +8,7 @@
 - [x] 5 crafting payoff (pouch.js: 3 seats, 2 charges, +1 max HP keepsake) + multi-run 30 starts = +1.93
 - [x] 6 K4 thaw ticks: NOT built (not cheap, see below)
 - [x] 7 tests: verify.sh ALL PASS on the gameplay build (2026-12-06 ~20:35 CST); after the last main.js / text edits a rerun passed every node + probe stage, then live-cdp timed out once under box load (exit 124) and passed alone (47 s), as did audio-cdp, world-cdp and the tales tour; bot sanity, shots-55/
+- [x] 9 push verified complete (HEAD = origin/main a2413d3; slice, short link, Latest card, title 5.5 all 200); live headless probe 0 console errors, run starts, 1268 generated cards 0 trimmed; fresh results saved in results/ (chain-fairness.txt, bot-sanity-5-5.txt, multi-run-5-5.txt)
 - [x] 8 publish (05-site: slices/m1-slice-5-5/, short link m1-slice-5-5/, Latest card, READMEs; 5.4 stays live)
 
 - Book only: no new blocks, BLOCKS.md not edited; the chain maker is game glue (`src/chain-maker.js`) and its tools are written up in `TOOLS.md` (this folder). /workspace/gametools not opened. No mesh, rig or image-to-3D. No new paintings (generated cards reuse painted card art by WHO / twist), no new voice lines.
