@@ -10,7 +10,7 @@
 - [x] 6 music: 5 songs x 4 layers (music-src pipeline)
 - [x] 7 main.js (browser-checked in shots-60 and world-cdp: Hearth switch -> toll -> the Bakery is open -> Room 6 as the Baker; title hero select; Act 2 HUD; fixes: room pill, toasts wrap, explain strip wraps, long Act 2 boss titles)
 - [x] 8 tests (2026-12-07 ~04:40 CST): bakery60 PASS; bot-sanity-60 450 runs (6 cases x 3 profiles x seeds 1-25) 0 crashes 0 soft-locks after 3 fixes (dough/burnt wall waits for a shown creature step; Bakery mice with no trail come for you; Bakery free-walk creatures path round walls); shots-60 (16); docs. NEXT: full verify.sh, then publish
-- [ ] 9 publish
+- [x] 9 publish (2026-12-07 ~04:45 CST): full ./verify.sh ALL PASS (EXIT 0, 04:14-04:33 CST run, no step needed a rerun); pushed as SplazePine b408e9d; /slices/m2-slice-6-0/, short link /m2-slice-6-0/, Latest card, title "M2 slice 6.0: Act 2, the Bakery" all 200; 5.5 still 200; live headless check: 0 console errors/warnings, a run starts as the Baker (5 HP, Oven meter), music + shots 200
 
 ## 6.0b (not in 6.0; listed honestly)
 - In-run Combine (the Baker combines only at the Block between runs, not mid-room).
