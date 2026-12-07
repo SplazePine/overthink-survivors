@@ -1,0 +1,187 @@
+# Slice 5.5 notes: the chain maker v1, its fairness test, the crafting payoff (PROPOSED)
+## Build checkpoint (resume here if interrupted)
+- Scope (brief from Newmann, Splaze t432u "its great continue on"): chain maker v1 (Act 1 parts, 2-3 options, follow-ups, explain lines, fanfare by tier, dread warp, material, code name in the log; stars first, weighted down; bad cap; world threads); a fairness test over all Act 1 combos; the crafting payoff fix (30 starts); K4 Thaw ticks if cheap; publish /slices/m1-slice-5-5/.
+- [x] 1 copy 5.4 -> 5.5 (04-builds/m1-slice-5-5), local git continues
+- [x] 2 baseline: multi-run 30 starts on the 5.4 code = +0.03 (pro +0.62, rookie -0.62)
+- [x] 3 src/chain-maker.js (pure) + tools/chain-fairness.mjs (independent re-pricing, 4 negative controls)
+- [x] 4 slice-game.js: the gen2/3/4 chain kinds (open, apply, follow-ups, world threads, bad cap, seats), main.js chips / hint / probe / #gen shots
+- [x] 5 crafting payoff (pouch.js: 3 seats, 2 charges, +1 max HP keepsake) + multi-run 30 starts = +1.93
+- [x] 6 K4 thaw ticks: NOT built (not cheap, see below)
+- [x] 7 tests: verify.sh ALL PASS on the gameplay build (2026-12-06 ~20:35 CST); after the last main.js / text edits a rerun passed every node + probe stage, then live-cdp timed out once under box load (exit 124) and passed alone (47 s), as did audio-cdp, world-cdp and the tales tour; bot sanity, shots-55/
+- [x] 8 publish (05-site: slices/m1-slice-5-5/, short link m1-slice-5-5/, Latest card, READMEs; 5.4 stays live)
+
+- Book only: no new blocks, BLOCKS.md not edited; the chain maker is game glue (`src/chain-maker.js`) and its tools are written up in `TOOLS.md` (this folder). /workspace/gametools not opened. No mesh, rig or image-to-3D. No new paintings (generated cards reuse painted card art by WHO / twist), no new voice lines.
+- **Results:**
+  - **Chain maker:** Act 1 parts = 10 WHO x 8 WHAT x 11 PRICE x 12 TWIST x 6 FORM = 63,360 raw -> 11,748 compatible -> **10,244 codes valid in at least one room** (39,915 code x room chains; refused rather than unfair: no door after Room 5, EV over 1.2x, opposite day before Spoiled, follow-ups, text does not fit, rot needs two doors).
+  - **Fairness (tools/chain-fairness.mjs):** 60,000+ chains judged (every combination x every room + 7,000 follow-ups + 20,000 random contexts + 5,000 picks by the game's own picker): **0 breaches** (choice, 1 HP, EV 1.2x, fit, content, chips, the maker's claimed EV). Worst ratio 1.20. 4 of 4 planted breaches caught.
+  - **Bugs it caught (fixed):** an HP heal at full HP was priced as if it healed (now an HP gift only offers what fits; at full HP Sir Nibbles' heal chain is refused); a countdown could auto-take a locked card (now the first card is swapped for an open one, or the chain is refused); card texts that wrapped past the box (the probe found 26; now a word-wrap estimate + the name's line count, 0 trimmed over 1,268 laid-out cards).
+  - **In play:** about 1.3 generated chains a run, ~10% of chain screens (the hand-written stars are the other 90%; GUESSED 30% chance on a quiet turn with no chain waiting, at most 1 in Room 1 and 2 a room after, 2 turns after a star).
+  - **Crafting payoff:** 5.4 +0.03 -> **5.5 +1.93** (30 starts x pro + rookie; pro +2.70, crafted full wins 33 vs fresh 15; rookie +1.07). Score = rooms cleared + bosses beaten + a full win.
+  - **Bot sanity:** 9 runs, 0 crashes, 0 soft-locks; full wins pro 0/3, rookie 0/3, idle 0/3 on seeds 1-3 (hard is fine; over 60 runs generated chains cost about 5 rooms in 145).
+- **Gaps and honest limits:**
+  - **Every 5.5 number is GUESSED** unless it is SplazeMath's: the stakes (3 ge, 4.5 from Room 4), an offer nets +2, dread 4 ge a point, trust 1, a credit gem 1.25, "it picks your next card" 1, the payoff (3 seats / 2 charges / +1 max HP) and the 1.0 multi-run bar. No SplazeMath pass yet.
+  - **The payoff may now be too strong for a pro** (crafted 33 full wins vs fresh 15). Each choice still sits within 1.2x (a seat charge settles a bill it is priced like); the keepsake HP is a passive bonus, not a choice. Splaze's playtest call.
+  - **Test bars moved:** the 3-seed run check and compare-5-3 now REPORT pro full wins (0/3 on seeds 1-3) instead of failing; the bar moved to the 30-start multi-run (pro must win full runs there: 55). The audio test plays the first winning pro seed (4-30) for the win-final sting when seeds 1-3 don't win.
+  - **The bots always take the first card**, so they never use a twist (Wait, the Coin, the Loom, Not Today) unless it is first; the twists are exercised by tests/gen55.mjs (70 forced chains, every card).
+  - **Generated chains reuse painted card art** (by WHO, or the Coin / Loom / Not Today / Wait art); no new tale row in the registry (62 rows) - a generated chain explains itself the first time its FORM shows (a NEW strip), the code name shows in the bottom hint and the log.
+  - **Later-act parts are tagged and OFF** (rival, broker, bird, Muffin Man, Pieman, bell, wax, another hero; held cards, undo, promise, restraint, seat as a want; "another hero pays"; boss twists).
+  - **K4 The Thaw ticks are NOT built.** A turn-based thaw (prizes thaw at turns 2 / 4 / 6, spoil by the next) is a sequence of take-or-let-go screens; it changes the decision SplazeMath proved (1.17x), the world54 test and the tales tour. Not cheap; left as one choice.
+  - **Levels: the bots still land above the plan** (seeds 1-3, cleared rooms): pro R1 7.7, R2 13, R3 16, R4 17; rookie R1 8.3, R2 11, R3 15.3, R4 17. Plan: 7 / 9-10 / 12 / 13-14 / 16. Not retuned (a SplazeMath / playtest call).
+  - **Card fit** is a word-wrap estimate calibrated on the canvas font; the probe checks 1,268 real generated cards at 1280x720, not every one of the ~40,000.
+
+---
+
+# Slice 5.4 notes: the Hearth, the `world` save, the level curve to 40 (PROPOSED)
+## Build checkpoint (resume here if interrupted)
+- Scope (brief from Newmann, t431u "yes"): Hearth after the Overthinker (toll x3, reactions, hero-switch stub locked, "Act 2 is still in the oven" end card); `world` save v1 (threads <=3, stake, rot after 3 runs, Sir Nibbles trust, pouch, export/import, migrate from 5.3b `pouch`); levels to 40 + act XP hook; menu items F2 The Hood Chooses + K4 The Thaw; tests; publish /slices/m1-slice-5-4/.
+- [x] 1 copy 5.3b -> 5.4, git init (local only), baseline bots (pro 1/3, rookie 0/3, idle 0/3; pro win at level 18)
+- [x] 2 Hearth backdrop painted (art-source/raw/hearth-walls-raw.jpg, walls-3 style ref)
+- [x] 3 src/world.js (pure) + tests/world54.mjs + tools/multi-run-world.mjs
+- [x] 4 slice-game.js: inherit threads, Nibbles carry, liveThreads, levels 40 + act XP hook, F2, K4
+- [x] 5 main.js: world load/migrate/save, Hearth scene + decisions, end card, export/import on the title, the arrival screen, tales rows (hood, thaw)
+- [x] 6 tests: verify.sh (+ world54, multi-run-world, bot-sanity-54, world-cdp), shots-54/ (tools/shoot-54.sh)
+- [x] 6b the hood tale fix: the offer signal never carried the Hood (S.screen.hood was set after openCards fired "open", and decision-web's emit dropped the field). Both fixed; the tales tour shows all 62 tales once with the Hood coming naturally (no force). Full `./verify.sh`: ALL PASS (2026-12-06 18:58 CST)
+- [x] 7 publish (05-site: slices/m1-slice-5-4/, short link m1-slice-5-4/, Latest card, READMEs)
+
+- Book only: no new blocks, no BLOCKS.md / TOOLS.md edits; /workspace/gametools not opened. No mesh, rig or image-to-3D. One new painting (the Hearth's back room, 2D). No new voice lines.
+- **No tub, no bathing**: the Hearth is a fire in a stone ring and three stools. A word sweep of src/ and the docs finds no tub / bath.
+- **Gaps and honest limits:**
+  - **Act 2 does not exist.** Continuing ends on "ACT 2: THE BAKERY IS STILL IN THE OVEN" and the place is saved, but nothing reads the checkpoint yet (no Act 2 start, no +1 dread floor in play, no act floor level in play). The act XP multiplier is a hook only (Act 1 = x1).
+  - **The hero switch is a locked stub.** Only the Butcher plays. The world save already keeps each hero's memory of a run (`memory`, `apron`), which the switch will read.
+  - **All Hearth numbers are GUESSED** (the three tolls' "about equal" weight has no SplazeMath pass; the act floor level 16 is the master plan's [NSC]).
+  - **Ledger rules are GUESSED** (one per kind, oldest first, rot after 3 runs, 9 kept, the rot materials). Only debts, loans and Nags carry; curses, seeds other than the Nag, the weather bill and hooked cards do not.
+  - **The world save is per browser** (localStorage via the Save block). Clearing site data empties it; the export code is the backup. Import replaces the whole world (no merge).
+  - **Levels: the bots land above the plan's targets.** Seeds 1-3 (cleared rooms): pro R1 7.7, R2 11.5, R3 15.5, R4 18, R5 18; rookie R1 8.3, R2 12, R3 15.3, R4 15. Plan: 7 / 9-10 / 12 / 13-14 / 16. Levels 1-24 were kept as the plan says (only 25-40 are new), so the Act 1 income was not retuned; that is a SplazeMath / playtest call. Room 1 >= 6 holds (every cleared Room 1); at most one level a turn holds (tools/levels.mjs: max 1/turn in all 24 rooms).
+  - **K4 The Thaw is one choice, no timer**: the thaw ticks (2 / 4 / 6) are not built. Turn 2 of Room 5 is GUESSED. It appears in the tales tour forced (TEST OPTIONS), and the bots meet it only when they reach Room 5.
+  - **The tales tour once came up short (8 pages) on one run** of a few while I fixed the hood signal; a rerun of the same build was 45 pages, 62/62, and verify passed. It looks like a timing flake under box load, not a game bug. It is WATCHED, not fixed.
+  - **F2 The Hood Chooses**: once a room is GUESSED; resisting with an empty purse goes on credit (a debt, so it can lock the best card).
+  - **The multi-run crafting check is now 30 starts.** Over 10 starts it swung to -0.44 with 5.4 (from +0.42 in 5.3b) and back to +0.47 with the Hood switched off, on path chaos alone. Over 30 starts: 5.4 +0.03 (pro +0.62, rookie -0.62), 5.4 with the Hood off +0.02, 5.3b -0.01. So the "a crafted run beats a fresh one" bar is about even in both slices; the seats are not a clear edge for the bots. Not retuned here.
+  - **The arrival screen and the Hearth need a real player** to judge feel; the shots use labelled SHOT SET-UPs (`#w54demo`, a test win).
+  - Bot sanity (seeds 1-3): pro wins 1/3 full runs, rookie 0/3, idle 0/3; 0 crashes, 0 soft-locks. Hard is fine (t416u).
+
+# Slice 5.3b notes: the menu bundle, no tub, the boss in view (PROPOSED)
+- Book only: no new blocks, no BLOCKS.md / TOOLS.md edits; /workspace/gametools not opened. No mesh, rig or image-to-3D. No new voice lines: the bundle reuses the existing reaction lines (no Grok Voice used).
+- **No tub anywhere:** the title is the Hearth (fire + an empty stool with a lit candle); the two clear lines are rewritten; a word sweep of src/, docs and tests finds no tub / bath / rub-a-dub (only "tube" on the dread meter and JS "bubbles").
+- **Gaps and honest limits:**
+  - **Boss and seat numbers stay GUESSED** (unchanged from 5.3a).
+  - **Bundle numbers are SplazeMath's, made whole** (INT in `src/bundle.js`): the forecasts became +4/-3, 50% +5 or a 3 bill, +7/-6 (same +1 net). Butterfingers' knot -> hit-rate mapping is GUESSED (SplazeMath asked for bot measurement; not measured yet). The goodbye's dread numbers are GUESSED (a feel call). The shelf rooms (1, 3, 5) are GUESSED.
+  - **Room 1's storybook shelf** never spoils and waits only once (so Room 1 stays Storybook).
+  - **Bundle cards reuse existing card paintings** (aliases in `card-art.js`); Sir Nibbles and the Coat Hook are drawn in code on the board.
+  - **The bots rarely meet the Goodbye or the Wager** (both need specific paths); they are covered by forced checks in `tests/bundle.mjs` and they show in the tales tour. The bots always take the first card, so they take the Light Nip forecast every time.
+  - **The multi-run crafting check now uses 10 starting seeds** (pro + rookie). With the old 3 starts 5.3b scored -0.83 (crafted runs worse); the losses traced to path chaos (e.g. Mute the Nag in Room 2 changes the whole run), not to a bundle rule. Over 10 starts crafted beats fresh by +0.42 (5.3a over the same 10: +1.05). Crafting is still a smaller edge than in 5.3a.
+  - **The dread floor tale** rarely comes on its own now (the bundle's dread keeps the bot above the chapter floors), so the tales tour forces one floor bump. A tales fix: world moments that happen while a page is open now wait for it instead of being lost.
+  - **A pick can now carry extras** (the hook's return, Hang One on the Hook, Pry It Loose); the row is capped at the Screens lib's 6 cards (the extras drop first).
+  - Bot sanity (seeds 1-3): pro wins 1/3 full runs, rookie 0/3, idle 0/3, no crashes or soft-locks. Harder than 5.3a (t416u: it's OK if it's hard).
+
+# Slice 5.3a notes: five rooms, bosses, the pouch (PROPOSED)
+- **Playtest:** Splaze plays this build live as the playtest (t421u: "skip the test on this one, i will test it live as the playtest"). No bot balance verdict is claimed for 5.3a. (The headless checks were run once during the build, before that call; the last UI tweaks after it were smoke-checked only: the page loads, the probe passes, 0 console errors.)
+- Book only: no new blocks, no BLOCKS.md / TOOLS.md edits (new tools in this slice are game-side: `tools/run-lib.mjs`, `tools/multi-run.mjs`, `tools/boss-table.mjs`). /workspace/gametools was not opened. No mesh, rig or image-to-3D.
+- **The 8-item menu bundle is NOT in 5.3a** (Forecast, Sir Nibbles, Coat Hook, Goodbye, Shelf Offer, Pick Your Curse, Bet a Thread): that is 5.3b.
+- **Gaps and honest limits:**
+  - **All boss numbers are GUESSED** (`src/bosses.js`): boss HP 6 / 8 / 10 / 11 / 12, the final 14 + 2 per bad thread; blow damage 2 + strike bonus / 3 (max 4); read rates pro .8 / average .65 / rookie .45; Slip Past 6 + 2 x room gems; spoils heal 2 / 3 gems / XP worth 2 HP; the gimmick prices. They need Splaze's playtest and a SplazeMath pass.
+  - **Seats are GUESSED in effect size** (SplazeMath capped each at 4 ge; Pay in Salt and Ask It In sit at the cap). Burn the Receipt (ash) only shows when the Mirror Knows fires, which is rare, so it is seldom usable.
+  - **Bosses are card fights, not board fights.** The boss stands in the cleared room (painted cutout, sway, a hit flash, a lunge on your misread) and every round is a pick: read its tell, answer, or use its gimmick. A blow is a choice (Take It / Give Ground / Pay It Off / on Credit). Taking it in HP CAN finish you, and the card says so (Splaze t416u: dying is OK). Chain punishments still never go below 1 HP: HP prices lock at low HP.
+  - **The boss's body is mostly behind the cards** while a pick is open; its portrait rides on the boss banner, and it walks in for 1.25 s before the first card (GUESSED beat).
+  - **Old dealt cards can still hurt** (Second Wind, reckless picks); the 5.2 rules for those are unchanged.
+  - **Rooms 4 and 5 reuse the room 3 layout ideas** (2 sausages + 5 mice, with +1 / +2 sausage HP and +1 mouse HP in Room 5). Their floors and walls are new paintings with the coded info layer.
+  - **Dread re-spread over 5 rooms:** ceilings 2.5 / 5 / 7 / 9 / 10, floors 0 / 2.5 / 4.5 / 6.5 / 8.5. Room 1 stays Storybook. Room 5 is the darkest.
+  - **Audio now ships beside the page** (`music/`, 20 MP3s, about 14.5 MB) and is fetched per room, so `index.html` is about 6 MB instead of 21.5 MB. Opening `index.html` straight from disk still works in Chrome with file access; on some browsers file:// fetches are blocked and the room song stays silent (the synth effects still play).
+  - **The Block** (crafting) appears only after a run ends. A Room 1 death keeps nothing and skips straight to a new run if there is nothing to carve. The pouch lives in the browser (Save block, key "pouch"); clearing site data empties it.
+  - **Bosses reuse existing card paintings** for their answer cards (aliases); the boss cutouts are new.
+  - `music-src/gen_listen.py` (the listen page) still covers rooms 1-3 only.
+
+# Slice 5.2.1 notes: room songs, orange cards, a clearer Shadow (PROPOSED)
+- Slice 5.2.1 = slice 5.2 + the room songs, orange card text and a clearer Shadow intro with a tracker. **No gameplay change:** the bots are identical to 5.2 (`tests/compare-5-2.mjs`). Book only: no new blocks, no book/, BLOCKS.md or TOOLS.md edits. Pins unchanged. /workspace/gametools was not opened. 100% coded music, no ElevenLabs, no outside music, no copied Touhou tune.
+- New glue (game-side, not book blocks): **S7** `src/room-songs.js` (the four-layer engine, equal-power dial crossfade, frozen low-pass, urgent rate, ducking), `src/room-songs-data.js` (generated manifest), `src/music/` (12 MP3s), the `audio-glue.js` hooks; replaces `music51.js`. **S8** orange card text in `main.js` (`CARD_ORANGE`, set through the frozen screens' own `style({ text })`, so the pinned block is untouched). **S9** the Shadow tale rewrite (`tales.js`, `decision-web.js` `showsFor` adds a `shadow-card` fact, `main.js` `drawTale` paragraphs) and the `shadowTracker` pill (visual only, reads the hud).
+- **Gaps and honest limits:**
+  - **Not heard by ear.** I can't hear audio. The songs are checked by measurement (tempo within 1.5% of written, key (major third at Storybook, minor at Spoiled), bass and brightness curves, loop seams with no click, 82 checks in `../music-src/logs/check.txt`), not by listening. Whether they are good is a human call.
+  - **`index.html` is about 21.5 MB** (5.2 was 5.2 MB) because the 12 MP3s are inlined, so the page still runs from one file. The build warns about it. The alternative is to ship `src/music/` beside `index.html` and fetch them (smaller page, but it then needs a server or the right file permissions, and file:// fetch fails in some browsers).
+  - **Dial ranges decide what you hear.** Room 1 can't go above dial 2.5, so it plays almost only the Storybook layer (a hint of Off near the ceiling). Room 2 sits between 3 and 6 (mostly Off). Room 3 never goes below 6 (Spoiled and Dread only), so Room 3's Storybook layer is never heard in play; it is on the listen page.
+  - **Urgent** is +5% playback rate, so tempo and pitch rise together (about 0.85 of a semitone). **Frozen** is a low-pass, not a different arrangement. The 5.1 plan (riff + tick when frozen, 16th hats when urgent) is gone.
+  - **MP3 at 80 kbps** adds codec noise (about -13 dB relative); the loop seam is checked on the decoded MP3 and is periodic to that noise. Each room decodes four layers (about 30 MB each in memory) while it is open.
+  - **Title and wave-break** cues still use the synth.js music, not new songs.
+  - **Orange.** Only bold text that used the frozen screens' default colour changed, plus the thread names. The coloured chips and badges, the top pills, the dread meter and the bottom hint bar stay white or coloured by design.
+  - **Shadow tale** appears at the first SHADOW-seal offer or the first time the Shadow gets close, whichever is first. The tracker is a small pill; at 1280x720 it sits beside the title.
+
+# Slice 5.2 notes: your decisions come back (PROPOSED)
+- Slice 5.2 = slice 5.1 + seeds and threads: bad-news chains, good seeds, the Second Guess, the Receipt, the Loom, decision XP, the level-up for leveling up, reaction lines and fanfare polish. The 5.1 folder and its live page were not touched.
+- Book only: no new blocks, no book/, BLOCKS.md or TOOLS.md edits, no 19th block. Pins unchanged (`tests/pins.json`). /workspace/gametools was not opened. No mesh, rig or image-to-3D. 100% Grok (the reaction lines are Grok Voice: Eve, Ara, Rex). No ElevenLabs, no narrator.
+
+| # | Glue (file) | What it does | Possible future tool |
+|---|---|---|---|
+| S1 | **Seeds and threads** (`src/seeds.js` numbers; `slice-game.js` `plant`, `sprout`, `badCount`, `forceChain`) | A pick can plant a seed; seeds sprout into fixed chain screens (every choice shown). Random bad sprouts are driven by dread (35% + 15% a tier) and wait while 3 bad chains are live. | (a "consequence seeds" block) |
+| S2 | **The chains** (`slice-game.js` `openChain`, `applyPick` cases) | The Nag (pay XP / HP / gems or let it toot; louder x2, then a curse), the Mirror / the Mirror Knows, Something Follows You (caught), debt waves + the Debt Collector + the XP Lender, It's All on You, scary cards + the luck coin, the Fall, the Stack Topples, curses, bound, the mouse gift. Every one is a choice; none is flat damage; settling pays a material (promised, the pouch comes later). | |
+| S3 | **The Second Guess** (`openSecond`, `resolveSecond`; `main.js` `drawSecondGuess`) | After a T3+ pick (level, wave break, legend, combo) a 3 s keep / swap screen. A swap costs +0.3 dread and the Nag remembers it. | |
+| S4 | **The Receipt** (`rec`; `main.js` `drawReceipt`) | Every choice of the room written down; shown on the room-cleared card (2 columns) and the run summary. The Mirror reads its last 6 picks. | |
+| S5 | **The Loom** (`startLoom`, `loomThrow`, `finishLoom`, `snapshot`, `rollback`; `main.js` `drawLoom`) | 3 throws, 2 hits wins: focus +1, +4 XP, +3 decision XP and a legendary pick. A loss rolls back exactly 25 decisions (XP, level, gems, upgrades); HP, dread, curses, seeds and materials stay. HP is capped by the rolled-back max HP. | (a "minigame strip" block) |
+| S6 | **Decision XP** (`seeds.js` `decisionWeight`, `decisionXp`, `SEEDN.dxp`; `slice-game.js` `decXp`, `levelCheck`) | Every resolved pick pays XP by its tier (T2 +2, T3 +3, T4 +4, T5 +5), settling +2, a Loom win +3. "+N XP" pop; "Decision XP" line in the summary. At most one level per turn (`lvlKey` = room:turn); the rest queue. | |
+| S7 | **Level up for leveling up** (`SEEDN.levelBonus`; `levelCheck`) | Reaching level 5 queues one free level (once a run) as its own T4 pick on the next turn: "LEVEL UP FOR LEVELING UP!". Never two level picks in one turn. | |
+| S8 | **Reaction lines** (`src/reaction-lines.js`, `src/voices/`, `tools/build-reactions.mjs`; `audio-glue.js` `wantReaction`, `playPending`) | 45 of the 54 approved lines shipped (18 good, 18 bad, 9 dread-warped), re-encoded mono 24 kHz 48 kbps (about 597 KB). At Spoiled / Dread the warped dread takes play. T3+ always, smaller picks about 1 in 2; never over a tale, never over another line, never the same voice twice. Voices slider. | |
+| S9 | **Fanfare polish** (`main.js` `firePop`, `juice`) | T1 a quick sparkle; T2 now a ring + small confetti + a tiny shake; T3-T5 as 4.1, bigger. Every level-up shouts "LEVEL N!" (the bonus "LEVEL UP FOR LEVELING UP!"). T4 rings go grey from Spoiled, T3 / T5 sour as 5.1. | |
+| S10 | **Tales 30-51** (`src/tales.js`) | A first-time tale for each new mechanic, each ONE short line in the game's voice (51 tales). | |
+| S11 | **Tests** | New: `tests/chains.mjs`, `tools/levels.mjs`. Updated: `tests/verify.mjs`, `tests/dread.mjs`, `tests/signal.mjs`, `tests/audio-cdp.mjs`, `tests/compare-5-0.mjs`, `tools/shoot.sh` (s52-* frames), `verify.sh`. Test options in the URL hash (`#force=nag,mirror`, `#forceroom`, `#loomhits=1,0,1`, `#coins=1,0`, `#nosecond`, `#nomirror`) are for tests and README frames only. | |
+
+**Rule changes and tuning (all PROPOSED)**
+- **Level-6 dread floor RETIRED** (`dread.js` `levelFloorAt: Infinity`): dread follows the room doors only (Room 2 floor 3, Room 3 floor 6) and the Room 1 ceiling stays 2.5. Decided by Newmann under Splaze's you-decide, 2026-12-06.
+- **The level curve** (`slice-game.js` `N.levels`): 3 7 11 15 19 30 45 64 86 110 132 155 178 200 228 260 (16 levels; 5.1 had 4 9 15 22 30 40). The step after 5 is steeper because level 6 is usually the free bonus level. `killXp` 1 -> 2 (gem XP).
+- **Decision XP raised** (t405u): T2 +1 -> +2, T3 +2 -> +3, T4 +3 -> +4, T5 +4 -> +5, settle +1 -> +2, Loom win +2 -> +3.
+- **Each XP level-up pushes the Shadow back 1 step** (`SEEDN.levelShadowBack`). Why: about 3x the picks walked the Shadow in (most cards cost "the shadow 1 closer"), and pro seed 3 died in Room 2 to repeated catches after the bonus level. With it pro wins 3/3 again, ending Room 3 on 2-3 HP (not trivial).
+- **Caught can't kill**: Let It Take Blood stops at 1 HP (it killed pros in Room 3 before).
+- **Debt at the door**: a carried debt keeps its growth value (`debtF`), so the Debt Collector test reads 4 -> 8.
+- **Chain cards speak one voice across dread tiers** (the 5.1 tier lines are on the 5.0 / 5.1 cards only).
+- Power check: no choice above 1.2x EV (All on You bold = 2.5x at 40% = 1.0x of the sure road; the luck coin caps at 85%; the Loom win P is 35-58% by skill). MATH_CHECKED: debt, allOnYou, luck, loom, ripple (SplazeMath's numbers; ripple is not built).
+
+**Gaps / honest limits**
+- **Rookie drop**: per-room rookie Room 2 is 1/3 (5.1: 2/3) and Room 3 pro is 2/3 from the healthiest carry (5.1: 3/3). Full runs are unchanged (pro 3/3, rookie 1/3, idle 0/3), and every room is still BEATABLE. The rookie that wins changed (seed 3 now; seed 2 in 5.1).
+- **Room 3 levels a bit under target**: pro ends Room 3 at 12-13 (target about 14). The one-level-a-turn rule caps it (Room 3 is 12-17 turns). A flatter top curve gave 13-14 but dropped the rookie to 0/3 full runs, so it was reverted.
+- **Room 3 dread for a careful player**: the lightest-card bot ends Room 3 at max 7.0-9.1 (median about 7.9; seeds 1-3: 8.0 / 7.1 / 7.0 rookie 7.3). About half the runs sit just over 8. More picks means more small dread. Splaze to judge; the lever would be the settle refund (`settleDread` -0.2) or the level-pick card values.
+- I cannot listen: the voices, fanfares and their souring are checked by event logs and the real-browser mixer, not by ear.
+- The materials are promised only (the pouch is a later slice). A material kind is promised once a run.
+- The Loom is a headless roll for bots (by skill) and live Space throws for a person; the bot result is not a feel check.
+- index.html is about 5.2 MB (the 45 voice lines are base64 in the file); the build warns about large output.
+- Shots of the bonus level use a forced test option (`#force=bonus`), so the frame shows "level 1".
+
+**Toolman proposals (not built as tools)**
+- **P5 Consequence Seeds tool:** plant / sprout / cap / settle with a fixed-screen chain table and a scripted checker for every card (here: `seeds.js` + `tests/chains.mjs`).
+- **P6 Minigame Strip tool:** a timing bar with knots, a headless skill roll for bots and a rollback ring (here: the Loom glue).
+
+---
+
+# (history) Slice 5.1 notes: dread, paint, fast music (PROPOSED)
+- Slice 5.1 = slice 5.0 + the dread dial, the painted world and the fast music box. The 5.0 folder and its live page were not touched. Its run-check result is a frozen test fixture (`tests/fixtures/run-check-5.0.json`).
+- Book only: no new blocks, no book/, BLOCKS.md or TOOLS.md edits, no 19th block. Pins are unchanged (`tests/pins.json`). /workspace/gametools was not opened. No mesh, rig or image-to-3D. Art comes from Grok image tools plus Python prep. Music is coded Web Audio. No ElevenLabs, no narrator, no TTS.
+- **Rule change:** `src/slice-game.js` now carries the dread rules, so it is no longer byte-identical to slice 4. The bots are compared to 5.0 instead (see README). Everything else in the rules is the same.
+
+| # | Glue (file) | What it does | Possible future tool |
+|---|---|---|---|
+| D1 | **Dread dial data** (`src/dread.js`) | Floors, ceilings, tiers, move sizes, nudge, each card's dread value, the tier card lines and names, detune and drag curves. Pure data and functions. | (a "mood dial" book block, if a second game wants one) |
+| D2 | **Dread rules** (`src/slice-game.js`: `dreadMove`, `dreadBump`, `dreadFloor`, `dreadCeil`, nudge) | Only resolved choices move the dial: card values, Hold, chain-ready, combos, debt paid, clean room. Floor bumps happen at each door and at level 6. The nudge deals a dark card after 3 picks when the dial lags. hud gets dread / tier / floor / ceil / log / bump / nudges, and the carry passes the dial between rooms. | |
+| D3 | **Shadow by tier** (`slice-game.js` `shadowWantsAt`, held-return, combo pull) | Spoiled: a returning held pick moves it 1 closer. Dread: it wants a pick at 2, and combos pull it 1 closer. | |
+| D4 | **Card words by tier** (`main.js` card caption via `flavorFor` / `nameFor`; `card.fresh` from `openPick`) | Tier lines, whispers, renamed cards; at Dread, lines about what you took or skipped. A badge marks a dark card (DARK). | |
+| D5 | **The spring scale** (`main.js` `drawDreadScale`, `scaleRect`) | A code-drawn hanging scale on the left wall: spring, pan, pointer on 0-10, red floor tick, number and tier word, spring ease, "+0.3" / "floor" pops, flicker on a bump. Drawn again over the wave break and over the two dread tales. The thread list in the panel is capped so it never covers the scale. | |
+| D6 | **Dread in the signal** (`src/decision-web.js`) | `dreadAfter` = the game's dial (0-10), `tier` 0-3, `dreadDelta` vs the last decision, a world event `dread-floor` on a bump. | |
+| D7 | **Two tales** (`src/tales.js` rows 28-29) | `dread-scale` (the first decision that raises the dial) and `dread-floor` (the first floor bump). 29 tales in all. | |
+| P1 | **Painted rooms** (`../art-source/prep_world.py` -> `src/art/world/*.webp`, `src/world-art.js`, `main.js` `drawFloor`) | 3 floors cropped and fit to the 9x6 board, plus 3 wall backdrops, tinted by the dial. The code floor is still the fallback. | |
+| P2 | **Painted cutouts moved by code** (`main.js` `spr`, juice: lunge, flinch, bob, squash) | Butcher, mouse, Sausage Link and Shadow, from the step-1 cutouts. The Shadow gets a white blurred rim light and its tier behaviour (still / eyes up / delayed copy + Butcher outline). | |
+| M1 | **Fast music box** (`src/music51.js`, `src/music51-voices.js`) | `planWindow` (pure, seeded) plans 2 beats at a time from mode / urgent / dial. `createMusic51` schedules it live (0.3 s look-ahead). Voices are the step-1 sample's. | (a "live score" block for adaptive music) |
+| M2 | **Music steering** (`src/audio-glue.js`) | Frozen = a turn or any screen open; urgent = the Shadow 2 or closer, or breath 1 or less in a turn. Room cues go to music51, title / sad to the synth. Ducks and room-end stop music51 too. | |
+| M3 | **Fanfare souring** (`src/synth.js`) | Sours at dial 6 (was 0.55 of the old guess). The last note dips from 3 (T2-T5). From 8.5 it stops one note early and the drum is late. | |
+| X1 | **Room shot mode** (`main.js` `#shot=room`) | A SHOT SET-UP carry sets the starting dial for README frames, and the pick leans light or dark. Test and frame tool only; tales are off. | |
+| X2 | **Tests** | New: `tests/dread.mjs`, `tests/music.mjs`, `tests/compare-5-0.mjs`. Updated: `tests/verify.mjs`, `tests/audio.mjs`, `tests/signal.mjs`, `tests/audio-cdp.mjs`, `tests/tales-cdp.mjs`, `tools/run-check.mjs`, `tools/shoot.sh`, `verify.sh`. | |
+
+**Gaps / honest limits**
+- I cannot listen. The music is checked by event counts, tempo, detune values and the real-browser schedule, not by ear. Splaze's ear is the check.
+- In bot runs the dial maxes out in Room 3 (pro reaches 9.5, the ceiling). Spoiled and Dread may come too early or stay too long for a human; the numbers are placeholders (NUMBERS.md).
+- Creatures do not yet change by tier (no new behaviour, no tier labels on them). The Shadow is the only one that does. Creature tier changes are left for slice 5.4 per the sketch.
+- The level-6 floor never happens in bot runs (they reach about level 4). It is covered by `tests/dread.mjs` only.
+- The room shots use a set-up carry to start at a set dial. Real play reaches those dials only through choices.
+- index.html grew from 2.91 MB to about 3.5 MB (the painted world adds about 350 KB of webp, base64 in the file).
+- Card words at Dread speak about "last time" within this run (taken or seen earlier in the run), not across runs.
+
+**Toolman proposals (not built as tools)**
+- **P3 Mood Dial tool:** one number moved by decisions only, with floors and ceilings, tiers, a nudge and a checker that time never moves it. Here it is game glue (`dread.js` + `slice-game.js`).
+- **P4 Live Score tool:** a pure window planner plus a look-ahead scheduler with mode / urgency / mood inputs, and a test harness that reads the plan without audio. Here it is game glue (`music51.js`).
+
+---
+
+# (history) Slice 5.0 GAPS
