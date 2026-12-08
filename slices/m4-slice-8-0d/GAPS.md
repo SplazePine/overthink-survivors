@@ -1,4 +1,6 @@
 # Slice 8.0d notes: ACT 4, THE LIGHTER OPTION (SplazeMath ADDENDUM C, Splaze t518u "lets do lighter option") (PROPOSED, never DONE)
+- [x] PUBLISH (site 4a621af, pushed to main, Dec 8 2026 America/Chicago): /slices/m4-slice-8-0d/ added as Latest (8.0c set to Previous; 8.0, 8.0b, 8.0c kept live); short link /m4-slice-8-0d/ added; no zips. LIVE CHECK (about 5:25 AM CST): Pages build "built"; /slices/m4-slice-8-0d/ and /m4-slice-8-0d/ return 200; 8.0, 8.0b and 8.0c return 200 (slices and short links); the landing shows 8.0d as Latest and 8.0c as Previous; the headless probe on the live slice: 0 errors, clipped [], chipBad [], chipless [], replay identical.
+
 ## 8.0d checkpoint (resume here if interrupted) — top of file
 - Copy of 04-builds/m4-slice-8-0c/game (8.0, 8.0b and 8.0c untouched and live). Copied without the 1.4 GB music-src folder (not needed to build; the drive is tight).
 - [x] C1 (lighter option) TURN BACK (gentle loss, no restart) on the lethal screen with nothing open at the Fat Pig, Simple Simon and the Reckoning (ACT4N.reckon.turnBackBosses). FALL BACK (cap 1 a run, restart at 5 HP, R1/R2) stays at the Toll Keeper, the Bell-Ringers and the Grand Old Duke. Explain text and the Turn Back line made general ("the gate", not "the Reckoning").
